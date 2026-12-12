@@ -1,0 +1,268 @@
+<!-- ============================ PROCESS · brief to handover ============================
+     Desktop (>=1000px, motion OK): the .process__stage is pinned by ScrollTrigger; the drawing sheet builds as you scroll.
+     Mobile / tablet / reduced motion: no pin. Steps stack; each gets a snapshot of the sheet at that stage (cloned by JS).
+     No JS: steps stack and the finished sheet sits below them.   Script: assets/js/sections/process.js  -->
+<section class="section section--paper process" id="process" data-theme="light" aria-labelledby="process-title">
+  <div class="container">
+    <div class="process__head">
+      <div class="process__head-body">
+        <h2 class="h2" id="process-title" data-split="lines">From brief to handover</h2>
+        <p class="lede" data-reveal="up">We take a project from concept design through to commissioning, working with the owner, architect and planner at each stage.</p>
+      </div>
+    </div>
+
+    <div class="process__stage">
+      <div class="process__layout">
+
+        <div class="process__list">
+          <div class="process__rail" aria-hidden="true">
+            <i class="process__track"></i><i class="process__fill"></i>
+            <i class="process__dot" style="--i:0"></i><i class="process__dot" style="--i:1"></i><i class="process__dot" style="--i:2"></i><i class="process__dot" style="--i:3"></i><i class="process__dot" style="--i:4"></i>
+          </div>
+          <ol class="process__steps" role="list">
+        <li class="process__step" data-step>
+          <span class="process__num" aria-hidden="true">1</span>
+          <h3 class="process__title">Feasibility &amp; concept design</h3>
+          <div class="process__body">
+            <p>We read the brief, study the site constraints and prepare a preliminary design report with budget estimates, so the approach is agreed before drawing starts.</p>
+            <ul class="process__tags" role="list"><li>Feasibility study</li><li>Load assessment</li><li>Budget estimate</li></ul>
+          </div>
+        </li>
+        <li class="process__step" data-step>
+          <span class="process__num" aria-hidden="true">2</span>
+          <h3 class="process__title">Schematic &amp; detailed design</h3>
+          <div class="process__body">
+            <p>Schematic and detailed drawings for every discipline, with specifications and a schedule of quantities. We check the drawings against each other for clashes before issue.</p>
+            <ul class="process__tags" role="list"><li>Working drawings</li><li>Specifications</li><li>BOQ</li></ul>
+          </div>
+        </li>
+        <li class="process__step" data-step>
+          <span class="process__num" aria-hidden="true">3</span>
+          <h3 class="process__title">Tendering &amp; procurement</h3>
+          <div class="process__body">
+            <p>We prepare the notice inviting tender, compare bids on technical and commercial grounds, and help finalise the contract.</p>
+            <ul class="process__tags" role="list"><li>NIT</li><li>Bid analysis</li><li>Contract</li></ul>
+          </div>
+        </li>
+        <li class="process__step" data-step>
+          <span class="process__num" aria-hidden="true">4</span>
+          <h3 class="process__title">Construction &amp; site supervision</h3>
+          <div class="process__body">
+            <p>We verify shop drawings, supervise on site at intervals and audit quality, so the installation follows the design and the applicable codes.</p>
+            <ul class="process__tags" role="list"><li>Shop drawings</li><li>QA / QC</li><li>Supervision</li></ul>
+          </div>
+        </li>
+        <li class="process__step" data-step>
+          <span class="process__num" aria-hidden="true">5</span>
+          <h3 class="process__title">Testing, commissioning &amp; handover</h3>
+          <div class="process__body">
+            <p>We take part in testing and commissioning and help prepare the operation and maintenance manuals before handover.</p>
+            <ul class="process__tags" role="list"><li>T&amp;C</li><li>O&amp;M manuals</li><li>Handover</li></ul>
+          </div>
+        </li>
+          </ol>
+        </div>
+
+        <figure class="psheet" id="process-sheet">
+          <div class="psheet__frame" role="img" aria-label="An illustrative MEP drawing sheet that builds up as the project advances: site boundary and structural grid, zoning, HVAC, electrical, plumbing and fire layers, clash coordination, dimensions and a drawing schedule, an issued-for-construction stamp and finally an as-built stamp.">
+<svg class="psheet__svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<rect class="ps-bg" x="0" y="0" width="800" height="600"/>
+<g class="ps-frame" data-b="frame">
+<rect class="ln w14" x="20" y="20" width="760" height="560"/>
+<path class="ln w08" d="M534 36V470"/>
+<path class="ln w14" d="M520 484H780"/>
+<path class="ln w14" d="M520 484V580"/>
+<path class="ln w08" d="M520 516H780"/>
+<path class="ln w08" d="M520 548H780"/>
+<path class="ln w08" d="M664 484V516"/>
+<path class="ln w08" d="M600 516V548"/>
+<path class="ln w08" d="M690 516V548"/>
+</g>
+<path class="ln w08" data-b="fticks" d="M190 20V11M400 20V11M610 20V11M190 580V589M400 580V589M610 580V589M20 150H11M20 300H11M20 450H11M780 150H789M780 300H789M780 450H789"/>
+<g class="ps-tb" data-b="tblock" data-fine>
+<text class="t t-lab" x="528" y="494">PROJECT</text>
+<text class="t t-val" x="528" y="509">MEP DESIGN SET</text>
+<text class="t t-lab" x="672" y="494">FIRM</text>
+<text class="t t-val" x="672" y="509">PROLIFIC MEP</text>
+<text class="t t-lab" x="528" y="526">SCALE</text>
+<text class="t t-val" x="528" y="541">1 : 200</text>
+<text class="t t-lab" x="608" y="526">SHEET</text>
+<text class="t t-val" x="608" y="541">A-106</text>
+<text class="t t-lab" x="698" y="526">REV</text>
+<text class="t t-lab" x="528" y="558">STATUS</text>
+<text class="t t-val" x="698" y="541" data-swap data-from="1" data-to="1">P1</text>
+<text class="t t-val" x="698" y="541" data-swap data-from="2" data-to="2">P2</text>
+<text class="t t-val" x="698" y="541" data-swap data-from="3" data-to="3">T1</text>
+<text class="t t-val" x="698" y="541" data-swap data-from="4" data-to="4">C1</text>
+<text class="t t-val" x="698" y="541" data-swap data-from="5">AB</text>
+<text class="t t-val t-stat" x="528" y="573" data-swap data-from="1" data-to="1">FEASIBILITY</text>
+<text class="t t-val t-stat" x="528" y="573" data-swap data-from="2" data-to="2">DESIGN</text>
+<text class="t t-val t-stat" x="528" y="573" data-swap data-from="3" data-to="3">FOR TENDER</text>
+<text class="t t-val t-stat" x="528" y="573" data-swap data-from="4" data-to="4">FOR CONSTRUCTION</text>
+<text class="t t-val t-stat" x="528" y="573" data-swap data-from="5">AS-BUILT</text>
+</g>
+<g class="ps-notes" data-b="notes" data-fine>
+<text class="t t-title" x="36" y="492">TYPICAL FLOOR — MEP COORDINATION PLAN</text>
+<text class="t t-lab" x="36" y="506">SCALE 1 : 200</text>
+<text class="t t-lab" x="36" y="532">GENERAL NOTES</text>
+<text class="t" x="36" y="546">1. ALL DIMENSIONS IN MM UNLESS NOTED.</text>
+<text class="t" x="36" y="558">2. SERVICES COORDINATED BEFORE ISSUE.</text>
+<text class="t" x="36" y="570">3. READ WITH ARCHITECTURAL SET.</text>
+</g>
+<g data-from="1">
+<path class="ln w16" data-b="boundary" d="M52 98 L330 52 L516 120 L522 382 L290 462 L58 402 Z"/>
+<g data-b="corners"><rect class="ps-fill" x="49" y="95" width="6" height="6"/><rect class="ps-fill" x="327" y="49" width="6" height="6"/><rect class="ps-fill" x="513" y="117" width="6" height="6"/><rect class="ps-fill" x="519" y="379" width="6" height="6"/><rect class="ps-fill" x="287" y="459" width="6" height="6"/><rect class="ps-fill" x="55" y="399" width="6" height="6"/></g>
+<text class="t t-lab" data-b="blabel" data-fine transform="translate(174 424) rotate(14.5)" text-anchor="middle">SITE BOUNDARY</text>
+<g data-b="axes">
+<line class="axis" data-ax="v" x1="120" y1="136" x2="120" y2="396"/>
+<line class="axis" data-ax="v" x1="220" y1="136" x2="220" y2="396"/>
+<line class="axis" data-ax="v" x1="320" y1="136" x2="320" y2="396"/>
+<line class="axis" data-ax="v" x1="420" y1="136" x2="420" y2="396"/>
+<line class="axis" data-ax="h" x1="94" y1="180" x2="440" y2="180"/>
+<line class="axis" data-ax="h" x1="94" y1="280" x2="440" y2="280"/>
+<line class="axis" data-ax="h" x1="94" y1="380" x2="440" y2="380"/>
+</g>
+<g data-b="bubbles">
+<g data-bub><circle class="ln w10 ps-bgfill" cx="120" cy="126" r="10"/><text class="t t-bub" x="120" y="129.2" text-anchor="middle">A</text></g>
+<g data-bub><circle class="ln w10 ps-bgfill" cx="220" cy="126" r="10"/><text class="t t-bub" x="220" y="129.2" text-anchor="middle">B</text></g>
+<g data-bub><circle class="ln w10 ps-bgfill" cx="320" cy="126" r="10"/><text class="t t-bub" x="320" y="129.2" text-anchor="middle">C</text></g>
+<g data-bub><circle class="ln w10 ps-bgfill" cx="420" cy="126" r="10"/><text class="t t-bub" x="420" y="129.2" text-anchor="middle">D</text></g>
+<g data-bub><circle class="ln w10 ps-bgfill" cx="84" cy="180" r="10"/><text class="t t-bub" x="84" y="183.2" text-anchor="middle">1</text></g>
+<g data-bub><circle class="ln w10 ps-bgfill" cx="84" cy="280" r="10"/><text class="t t-bub" x="84" y="283.2" text-anchor="middle">2</text></g>
+<g data-bub><circle class="ln w10 ps-bgfill" cx="84" cy="380" r="10"/><text class="t t-bub" x="84" y="383.2" text-anchor="middle">3</text></g>
+</g>
+<g data-b="north"><circle class="ln w10" cx="482" cy="76" r="13"/><path class="ps-fill" d="M482 65L487.2 83L482 79.5L476.8 83Z"/><text class="t t-lab" x="482" y="59" text-anchor="middle">N</text></g>
+<g data-b="scale" data-fine><rect class="ps-fill" x="396" y="445" width="50" height="4"/><rect class="ln w10" x="446" y="445" width="50" height="4"/><text class="t t-lab" x="396" y="459" text-anchor="middle">0</text><text class="t t-lab" x="446" y="459" text-anchor="middle">3</text><text class="t t-lab" x="496" y="459" text-anchor="middle">6 m</text></g>
+<g data-b="zones">
+<rect class="zone zone--a" x="120" y="180" width="180" height="120"/>
+<rect class="zone zone--core" x="300" y="180" width="120" height="120"/>
+<rect class="zone zone--a" x="120" y="300" width="180" height="80"/>
+<rect class="zone zone--plant" x="300" y="300" width="120" height="80"/>
+</g>
+<rect class="ln w24" data-b="footprint" x="120" y="180" width="300" height="200"/>
+<g data-b="coredet">
+<rect class="ln w10" x="306" y="186" width="28" height="38"/>
+<path class="ln w06" d="M306 191H334M306 196H334M306 202H334M306 207H334M306 213H334M306 218H334"/>
+<path class="ln w10" d="M352 186h16v16h-16zM352 186l16 16M368 186l-16 16M372 186h16v16h-16zM372 186l16 16M388 186l-16 16"/>
+</g>
+<g data-b="zlabels" data-fine>
+<text class="t t-zone" x="128" y="194">WORKSPACE</text>
+<text class="t t-zone" x="308" y="292">CORE</text>
+<text class="t t-zone" x="128" y="374">WORKSPACE</text>
+<text class="t t-zone" x="308" y="374">PLANT</text>
+</g>
+</g>
+<g data-from="2">
+<g data-b="duct"><path class="duct-o" d="M330 336H140"/><path class="duct-o" d="M170 336V300"/><path class="duct-o" d="M250 336V196"/><path class="duct-i" d="M330 336H140"/><path class="duct-i" d="M170 336V300"/><path class="duct-i" d="M250 336V196"/></g>
+<g data-b="ahu"><rect class="ln w16 c-hvac ps-bgfill" x="330" y="322" width="40" height="28"/><circle class="ln w12 c-hvac" cx="350" cy="336" r="7"/><path class="ln w10 c-hvac" d="M345 331L355 341M355 331L345 341"/></g>
+<g data-b="diff">
+<path class="ln w12 c-hvac ps-bgfill" d="M165 290h10v10h-10zM165 290l10 10M175 290l-10 10"/>
+<path class="ln w12 c-hvac ps-bgfill" d="M245 186h10v10h-10zM245 186l10 10M255 186l-10 10"/>
+<path class="ln w12 c-hvac ps-bgfill" d="M129 331h10v10h-10zM129 331l10 10M139 331l-10 10"/>
+</g>
+<g data-b="tray"><path class="ln w14 c-elec" d="M376 228H132"/><path class="ln w14 c-elec" d="M376 236H132"/></g>
+<g data-b="rungs"><path class="ln w08 c-elec" d="M372 228V236"/><path class="ln w08 c-elec" d="M363 228V236"/><path class="ln w08 c-elec" d="M354 228V236"/><path class="ln w08 c-elec" d="M345 228V236"/><path class="ln w08 c-elec" d="M336 228V236"/><path class="ln w08 c-elec" d="M327 228V236"/><path class="ln w08 c-elec" d="M318 228V236"/><path class="ln w08 c-elec" d="M309 228V236"/><path class="ln w08 c-elec" d="M300 228V236"/><path class="ln w08 c-elec" d="M291 228V236"/><path class="ln w08 c-elec" d="M282 228V236"/><path class="ln w08 c-elec" d="M273 228V236"/><path class="ln w08 c-elec" d="M264 228V236"/><path class="ln w08 c-elec" d="M255 228V236"/><path class="ln w08 c-elec" d="M246 228V236"/><path class="ln w08 c-elec" d="M237 228V236"/><path class="ln w08 c-elec" d="M228 228V236"/><path class="ln w08 c-elec" d="M219 228V236"/><path class="ln w08 c-elec" d="M210 228V236"/><path class="ln w08 c-elec" d="M201 228V236"/><path class="ln w08 c-elec" d="M192 228V236"/><path class="ln w08 c-elec" d="M183 228V236"/><path class="ln w08 c-elec" d="M174 228V236"/><path class="ln w08 c-elec" d="M165 228V236"/><path class="ln w08 c-elec" d="M156 228V236"/><path class="ln w08 c-elec" d="M147 228V236"/><path class="ln w08 c-elec" d="M138 228V236"/></g>
+<g data-b="db"><rect class="ln w16 c-elec ps-bgfill" x="376" y="222" width="18" height="20"/><path class="ln w10 c-elec" d="M379 226L391 238M391 226L379 238"/></g>
+<path class="ln w26 c-plumb" data-b="pipe" d="M342 205V250H312"/>
+<g data-b="riser"><circle class="ln w16 c-plumb ps-bgfill" cx="342" cy="205" r="6"/><circle class="ln w16 c-plumb ps-bgfill" cx="310" cy="250" r="4"/></g>
+<path class="ln w34 c-fire" data-b="firemain" d="M398 268H150"/>
+<g data-b="fireriser"><circle class="ln w16 c-fire ps-bgfill" cx="404" cy="268" r="6"/></g>
+<g data-b="stubs"><path class="ln w14 c-fire" d="M166 268V256M166 268V280"/><path class="ln w14 c-fire" d="M208 268V256M208 268V280"/><path class="ln w14 c-fire" d="M292 268V256M292 268V280"/><path class="ln w14 c-fire" d="M376 268V256M376 268V280"/></g>
+<g data-b="heads">
+<circle class="ln w14 c-fire ps-bgfill" cx="166" cy="252" r="3.6"/><circle class="ln w14 c-fire ps-bgfill" cx="166" cy="284" r="3.6"/>
+<circle class="ln w14 c-fire ps-bgfill" cx="208" cy="252" r="3.6"/><circle class="ln w14 c-fire ps-bgfill" cx="208" cy="284" r="3.6"/>
+<circle class="ln w14 c-fire ps-bgfill" cx="292" cy="252" r="3.6"/><circle class="ln w14 c-fire ps-bgfill" cx="292" cy="284" r="3.6"/>
+<circle class="ln w14 c-fire ps-bgfill" cx="376" cy="252" r="3.6"/><circle class="ln w14 c-fire ps-bgfill" cx="376" cy="284" r="3.6"/>
+<circle class="ln w14 c-fire ps-bgfill" cx="150" cy="268" r="3.6"/>
+</g>
+<g data-b="lg-title" data-fine><text class="t t-lab" x="548" y="48">LAYERS</text><path class="ln w08" d="M548 54H764"/></g>
+<g data-b="lg-hvac">
+<path class="duct-o" d="M548 72 H578"/><path class="duct-i" d="M548 72 H578"/>
+<text class="t" x="590" y="75" data-fine>HVAC · DUCTS</text>
+</g>
+<g data-b="lg-elec">
+<path class="ln w14 c-elec" d="M548 90H578M548 98H578"/><path class="ln w08 c-elec" d="M554 90V98M562 90V98M570 90V98"/>
+<text class="t" x="590" y="97" data-fine>ELECTRICAL · TRAY</text>
+</g>
+<g data-b="lg-plumb">
+<path class="ln w26 c-plumb" d="M548 116 H578"/>
+<text class="t" x="590" y="119" data-fine>PLUMBING · PIPE</text>
+</g>
+<g data-b="lg-fire">
+<path class="ln w34 c-fire" d="M548 138 H578"/><circle class="ln w12 c-fire ps-bgfill" cx="558" cy="131" r="3"/><circle class="ln w12 c-fire ps-bgfill" cx="570" cy="131" r="3"/>
+<text class="t" x="590" y="141" data-fine>FIRE · SPRINKLER</text>
+</g>
+<g data-b="clash" data-tl>
+<g data-clash><circle class="clash-ring" cx="250" cy="232" r="12"/></g>
+<g data-clash><circle class="clash-ring" cx="250" cy="268" r="12"/></g>
+<g data-clash><circle class="clash-ring" cx="342" cy="232" r="12"/></g>
+</g>
+<g data-b="clashlab" data-tl data-fine>
+<text class="t t-clash" x="263" y="221">C1</text>
+<text class="t t-clash" x="263" y="257">C2</text>
+<text class="t t-clash" x="355" y="221">C3</text>
+</g>
+</g>
+<g data-from="2" data-to="2" data-b="ok">
+<g data-ok><circle class="ln w14 ok-ring" cx="250" cy="232" r="12"/><path class="ln w16 ok-tick" d="M246 232L249 235.4L255 228"/></g>
+<g data-ok><circle class="ln w14 ok-ring" cx="250" cy="268" r="12"/><path class="ln w16 ok-tick" d="M246 268L249 271.4L255 264"/></g>
+<g data-ok><circle class="ln w14 ok-ring" cx="342" cy="232" r="12"/><path class="ln w16 ok-tick" d="M338 232L341 235.4L347 228"/></g>
+</g>
+<g data-from="3">
+<g data-b="dims">
+<path class="ln w08" data-d="line" d="M120 156H420"/>
+<path class="ln w10" data-d="tick" d="M116 160L124 152M216 160L224 152M316 160L324 152M416 160L424 152"/>
+<path class="ln w08" data-d="line" d="M108 180V380"/>
+<path class="ln w10" data-d="tick" d="M104 184L112 176M104 284L112 276M104 384L112 376"/>
+</g>
+<g data-b="dimtext" data-fine>
+<text class="t t-dim" x="170" y="153" text-anchor="middle">6000</text>
+<text class="t t-dim" x="270" y="153" text-anchor="middle">6000</text>
+<text class="t t-dim" x="370" y="153" text-anchor="middle">6000</text>
+<text class="t t-dim" transform="translate(103.5 230) rotate(-90)" text-anchor="middle">6000</text>
+<text class="t t-dim" transform="translate(103.5 330) rotate(-90)" text-anchor="middle">6000</text>
+</g>
+<g data-b="tags" data-fine>
+<g data-tag><path class="ln w08" d="M394 232H450"/><g data-tagbox><rect class="ln w10 ps-bgfill" x="450" y="224" width="50" height="16"/><rect class="tagdot-elec" x="454" y="229" width="4" height="6"/><text class="t" x="462" y="235">DB-01</text></g></g>
+<g data-tag><path class="ln w08" d="M410 268H450"/><g data-tagbox><rect class="ln w10 ps-bgfill" x="450" y="260" width="62" height="16"/><rect class="tagdot-fire" x="454" y="265" width="4" height="6"/><text class="t" x="462" y="271">SPK-MAIN</text></g></g>
+<g data-tag><path class="ln w08" d="M370 336H450"/><g data-tagbox><rect class="ln w10 ps-bgfill" x="450" y="328" width="50" height="16"/><rect class="tagdot-hvac" x="454" y="333" width="4" height="6"/><text class="t" x="462" y="339">AHU-01</text></g></g>
+<g data-tag><path class="ln w08" d="M348 205H450"/><g data-tagbox><rect class="ln w10 ps-bgfill" x="450" y="197" width="58" height="16"/><rect class="tagdot-plumb" x="454" y="202" width="4" height="6"/><text class="t" x="462" y="208">RISER-P1</text></g></g>
+</g>
+<g data-b="sched" data-fine>
+<g data-sch="head"><text class="t t-lab" x="548" y="182">DRAWING SCHEDULE</text><path class="ln w08" d="M548 188H764"/><text class="t t-lab" x="548" y="201">NO.</text><text class="t t-lab" x="596" y="201">TITLE</text><text class="t t-lab" x="764" y="201" text-anchor="end">REV</text><path class="ln w08" d="M548 207H764"/></g>
+<g data-sch="row"><text class="t" x="548" y="221">M-201</text><text class="t" x="596" y="221">HVAC layout</text><text class="t" x="764" y="221" text-anchor="end">T1</text><path class="ln w06" d="M548 228H764"/></g>
+<g data-sch="row"><text class="t" x="548" y="243">E-301</text><text class="t" x="596" y="243">Electrical layout</text><text class="t" x="764" y="243" text-anchor="end">T1</text><path class="ln w06" d="M548 250H764"/></g>
+<g data-sch="row"><text class="t" x="548" y="265">P-401</text><text class="t" x="596" y="265">Plumbing layout</text><text class="t" x="764" y="265" text-anchor="end">T1</text><path class="ln w06" d="M548 272H764"/></g>
+<g data-sch="row"><text class="t" x="548" y="287">F-501</text><text class="t" x="596" y="287">Fire protection layout</text><text class="t" x="764" y="287" text-anchor="end">T1</text><path class="ln w06" d="M548 294H764"/></g>
+<g data-sch="row"><text class="t" x="548" y="309">C-601</text><text class="t" x="596" y="309">Coordination overlay</text><text class="t" x="764" y="309" text-anchor="end">T1</text><path class="ln w06" d="M548 316H764"/></g>
+<g data-sch="row"><text class="t" x="548" y="331">B-001</text><text class="t" x="596" y="331">Schedule of quantities</text><text class="t" x="764" y="331" text-anchor="end">T1</text><path class="ln w06" d="M548 338H764"/></g>
+</g>
+</g>
+<g data-from="4">
+<path class="cloud" data-b="cloud" d="M298 302A10.4 10.4 0 0 1 314.2 302A10.4 10.4 0 0 1 330.5 302A10.4 10.4 0 0 1 346.8 302A10.4 10.4 0 0 1 363 302A10.4 10.4 0 0 1 379.2 302A10.4 10.4 0 0 1 395.5 302A10.4 10.4 0 0 1 411.8 302A10.4 10.4 0 0 1 428 302A9.6 9.6 0 0 1 428 317A9.6 9.6 0 0 1 428 332A9.6 9.6 0 0 1 428 347A9.6 9.6 0 0 1 428 362A9.6 9.6 0 0 1 428 377A9.6 9.6 0 0 1 428 392A10.4 10.4 0 0 1 411.8 392A10.4 10.4 0 0 1 395.5 392A10.4 10.4 0 0 1 379.2 392A10.4 10.4 0 0 1 363 392A10.4 10.4 0 0 1 346.8 392A10.4 10.4 0 0 1 330.5 392A10.4 10.4 0 0 1 314.2 392A10.4 10.4 0 0 1 298 392A9.6 9.6 0 0 1 298 377A9.6 9.6 0 0 1 298 362A9.6 9.6 0 0 1 298 347A9.6 9.6 0 0 1 298 332A9.6 9.6 0 0 1 298 317A9.6 9.6 0 0 1 298 302Z"/>
+<g data-b="revtag"><path class="rev-tri" d="M436 286L447 306L425 306Z"/><text class="t t-rev" x="436" y="303.6" text-anchor="middle">1</text></g>
+</g>
+<g transform="translate(656 424) rotate(-6)">
+<g data-b="stamp-ifc" class="stamp stamp--ifc" data-from="4" data-to="4"><rect class="stamp-o" x="-98" y="-32" width="196" height="64" rx="3"/><rect class="stamp-i" x="-92" y="-26" width="184" height="52" rx="1.5"/><text class="stamp-s" x="0" y="-8" text-anchor="middle">ISSUED FOR</text><text class="stamp-b" x="0" y="15" text-anchor="middle">CONSTRUCTION</text></g>
+</g>
+<g data-from="5">
+<g data-b="lg-comm" data-fine><text class="t t-lab" x="764" y="48" text-anchor="end">COMMISSIONED</text></g>
+<g data-b="ticks">
+<path class="ln w16 tick-hvac" data-tick d="M745 72.5L749.5 76.8L758 68"/>
+<path class="ln w16 tick-elec" data-tick d="M745 94.5L749.5 98.8L758 90"/>
+<path class="ln w16 tick-plumb" data-tick d="M745 116.5L749.5 120.8L758 112"/>
+<path class="ln w16 tick-fire" data-tick d="M745 138.5L749.5 142.8L758 134"/>
+</g>
+<g transform="translate(656 424) rotate(-3)">
+<g data-b="stamp-ab" class="stamp stamp--ab"><rect class="stamp-o" x="-98" y="-32" width="196" height="64" rx="3"/><rect class="stamp-i" x="-92" y="-26" width="184" height="52" rx="1.5"/><path class="ln w20 stamp-tick" d="M-80 4L-73 11L-59 -6"/><text class="stamp-b" x="12" y="-2" text-anchor="middle">AS-BUILT</text><text class="stamp-s" x="12" y="16" text-anchor="middle">HANDED OVER</text></g>
+</g>
+</g>
+</svg>
+          </div>
+          <figcaption class="psheet__cap">Illustrative sheet, not a project drawing.</figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </div>
+</section>

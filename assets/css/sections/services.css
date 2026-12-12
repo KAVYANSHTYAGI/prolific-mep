@@ -1,0 +1,251 @@
+/* ==========================================================================
+   services.css — Services page
+   hero + discipline list · sticky discipline nav · six discipline sections ·
+   document register (real table) · CTA.
+   Flat surfaces, 1px hairlines, no blur/shadow. Discipline colour only inside the
+   drawings and as a 3px rule at the top of each discipline's own section.
+   ========================================================================== */
+
+section[tabindex="-1"]:focus{outline:none}
+
+/* shared section head (no eyebrow: the h2 is the label) */
+.svc-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);row-gap:var(--s4);margin-bottom:clamp(36px,5vw,64px)}
+.svc-head > h2{grid-column:1 / span 5;margin:0}
+.svc-head > .lede{grid-column:7 / span 6;margin:0;max-width:60ch}
+@media (max-width:899.98px){.svc-head > h2,.svc-head > .lede{grid-column:1 / -1}}
+
+/* ==========================================================================
+   HERO (ink)
+   ========================================================================== */
+.svc-hero{
+  padding-top:calc(var(--header-h) + clamp(40px,6vw,96px));
+  padding-bottom:clamp(40px,5vw,72px);
+}
+.svc-hero__grid{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:var(--col-gap);row-gap:var(--s8);align-items:end;
+}
+.svc-hero__copy{
+  grid-column:1 / span 7;min-width:0;
+  display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5);
+}
+.svc-hero__copy > *{margin:0}
+.svc-hero__title{max-width:20ch}
+.svc-hero__lede{max-width:52ch}
+.svc-hero__cta{margin-top:var(--s3)}
+
+/* discipline list (hero navigation) */
+.svc-index{grid-column:9 / span 4;min-width:0}
+.svc-index__list{margin:0;padding:0;list-style:none;border-bottom:1px solid var(--ln)}
+.svc-index__row{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
+  min-height:52px;padding:12px 0;border-top:1px solid var(--ln);
+  font-size:1rem;font-weight:500;color:var(--fg);
+  transition:color .25s var(--ease);
+}
+.svc-index__row:hover,.svc-index__row:focus-visible{color:var(--accent-text)}
+.svc-index__row .btn__arrow{color:var(--fg-2);flex:none}
+
+.svc-facts{
+  display:grid;grid-template-columns:1fr 1fr 2fr;column-gap:var(--col-gap);
+  margin:clamp(40px,6vw,88px) 0 0;padding:0;
+}
+.svc-facts > div{padding:var(--s4) 0 0;border-top:1px solid var(--ln-2);min-width:0}
+.svc-facts dt{margin:0 0 6px;font-size:.8125rem;font-weight:500;color:var(--fg-3)}
+.svc-facts dd{margin:0;font-size:1rem;line-height:1.45;color:var(--fg)}
+
+@media (max-width:899.98px){
+  .svc-hero__grid{row-gap:var(--s7)}
+  .svc-hero__copy,.svc-index{grid-column:1 / -1}
+  .svc-facts{grid-template-columns:minmax(0,1fr);row-gap:var(--s4)}
+}
+
+/* ==========================================================================
+   STICKY DISCIPLINE NAV
+   Fixed zero-height wrapper (fixed, not sticky: focusing a link must never make the
+   browser scroll because of html's scroll-padding-top). The bar is moved with
+   transform only: under the header pill while it is showing, flush to the top once
+   the pill hides on scroll-down. Shown only over the six sections.
+   Solid surface and hairline; no blur.
+   ========================================================================== */
+.dnav{position:fixed;top:0;left:0;right:0;height:0;z-index:70;pointer-events:none}
+.dnav__bar{
+  --dn-y:calc(var(--header-h) + 2px);
+  position:absolute;left:0;right:0;top:0;pointer-events:auto;
+  background:var(--paper);
+  border-block:1px solid var(--line-2);
+  transform:translateY(var(--dn-y));
+  transition:transform .6s var(--ease-out),opacity .35s var(--ease),visibility 0s;
+}
+html.js .dnav__bar{
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(calc(var(--dn-y) - 14px));
+  transition:transform .6s var(--ease-out),opacity .35s var(--ease),visibility 0s linear .35s;
+}
+html.js .dnav.is-on .dnav__bar{
+  opacity:1;visibility:visible;pointer-events:auto;transform:translateY(var(--dn-y));
+  transition:transform .6s var(--ease-out),opacity .35s var(--ease),visibility 0s;
+}
+.dnav.is-hd-hidden .dnav__bar{--dn-y:0px}
+
+.dnav__in{display:flex;align-items:center;min-height:48px}
+.dnav__list{
+  position:relative;flex:1 1 auto;min-width:0;margin:0;padding:0;list-style:none;
+  display:flex;align-items:stretch;gap:clamp(16px,2.4vw,32px);
+  overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+}
+.dnav__list::-webkit-scrollbar{display:none}
+.dnav__chip{
+  display:inline-flex;align-items:center;min-height:48px;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  font-size:.9375rem;font-weight:500;white-space:nowrap;color:var(--fg-2);
+  transition:color .25s var(--ease),border-color .25s var(--ease);
+}
+.dnav__chip:hover{color:var(--fg)}
+.dnav__chip[aria-current="location"]{color:var(--fg);border-bottom-color:var(--orange)}
+@media (pointer:coarse){.dnav__chip{min-height:48px}}
+
+/* ==========================================================================
+   DISCIPLINE SECTIONS  (#hvac #electrical #plumbing #fire #elv #industrial)
+   ========================================================================== */
+.dsc{padding-block:clamp(64px,8vw,112px)}
+.dsc__grid{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:var(--col-gap);align-items:start;
+}
+.dsc__copy{
+  grid-column:1 / span 6;grid-row:1;min-width:0;
+  display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5);
+}
+.dsc__copy::before{ /* discipline rule: the only place the colour appears outside the drawing */
+  content:"";display:block;width:48px;height:3px;background:var(--disc);
+}
+.dsc__copy > *{margin:0;max-width:100%}
+.dsc__copy > div{width:100%}
+.dsc__fig{
+  grid-column:8 / span 5;grid-row:1;margin:0;min-width:0;
+  position:sticky;top:calc(var(--header-h) + 76px);
+}
+.dsc--flip .dsc__fig{grid-column:1 / span 5}
+.dsc--flip .dsc__copy{grid-column:7 / span 6}
+.dsc__lede{max-width:50ch}
+.dsc__sub{margin-top:var(--s3)!important;font-family:var(--sans);font-size:.8125rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--fg-3)}
+
+/* ---------- scope list: hairline rows, title / description ---------- */
+.scope{width:100%;margin:0;padding:0;list-style:none;border-bottom:1px solid var(--ln-2)}
+.scope__i{
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:var(--s5);
+  align-items:baseline;padding:16px 0;border-top:1px solid var(--ln-2);
+}
+.scope__tx{display:contents}
+.scope__t{margin:0;font-family:var(--sans);font-size:1rem;font-weight:600;line-height:1.35;color:var(--fg)}
+.scope__d{margin:0;color:var(--fg-2);font-size:.9375rem;line-height:1.55}
+
+/* standards / outputs */
+.dsc__meta{width:100%;margin:var(--s2) 0 0;border-top:1px solid var(--ln-2)}
+.dsc__m{
+  display:grid;grid-template-columns:8.6rem minmax(0,1fr);column-gap:var(--s4);
+  align-items:baseline;padding:12px 0;border-bottom:1px solid var(--ln);
+}
+.dsc__m dt{font-family:var(--sans);font-size:.8125rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--fg-3)}
+.dsc__m dd{margin:0;font-size:.9rem;line-height:1.5;color:var(--fg)}
+
+/* ---------- drawing plate ---------- */
+.plate{
+  position:relative;border:1px solid var(--ln-2);background-color:var(--card-bg);
+  background-image:linear-gradient(var(--grid-minor) 1px,transparent 1px),linear-gradient(90deg,var(--grid-minor) 1px,transparent 1px);
+  background-size:24px 24px;background-position:-1px -1px;
+}
+.plate::before{content:"";position:absolute;left:-1px;top:-1px;width:48px;height:3px;background:var(--disc);z-index:1}
+.plate .dwg{padding:clamp(10px,2.2vw,22px) clamp(10px,2.2vw,22px) 0}
+.plate__tb{
+  display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);
+  padding:12px 16px 11px;border-top:1px solid var(--ln-2);background:var(--bg);
+  font-size:.8125rem;font-weight:500;color:var(--fg-3);
+}
+.plate__tb b{font-family:var(--mono);font-weight:500;color:var(--fg);margin-right:.5em}
+
+/* drawing linework (inline SVG; --disc comes from the section's data-disc) */
+.dwg{display:block;width:100%;height:auto;color:var(--fg-2)}
+.dwg .n{fill:none;stroke:var(--fg-2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dwg .nf{fill:var(--bg);stroke:var(--fg-2);stroke-width:1.5;stroke-linejoin:round}
+.dwg .h{stroke-width:1}
+.dwg .k{fill:none;stroke:var(--disc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.dwg .k3{fill:none;stroke:var(--disc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dwg .k2{fill:none;stroke:var(--disc);stroke-width:3;stroke-linecap:round;stroke-dasharray:1 7}
+.dwg .kd{fill:none;stroke:var(--disc);stroke-width:2;stroke-linecap:round;stroke-dasharray:7 6}
+.dwg .kf{fill:var(--disc);stroke:none}
+.dwg .t{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:0;fill:var(--fg-3);stroke:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:899.98px){
+  .dsc__grid{grid-template-columns:minmax(0,1fr);row-gap:var(--s7)}
+  .dsc .dsc__copy,.dsc .dsc__fig{grid-column:1 / -1;grid-row:auto}
+  .dsc .dsc__fig{position:static}
+}
+@media (max-width:599.98px){
+  .scope__i{grid-template-columns:minmax(0,1fr);row-gap:4px}
+  .dsc__m{grid-template-columns:minmax(0,1fr);row-gap:4px}
+}
+
+/* ==========================================================================
+   DOCUMENT REGISTER (real table)
+   ========================================================================== */
+.reg-wrap{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);row-gap:var(--s8);align-items:start;
+}
+.reg-scroll{grid-column:1 / span 8;min-width:0}
+.reg{width:100%;border-collapse:collapse;border-top:2px solid var(--fg);text-align:left}
+.reg thead th{
+  padding:12px 0;border-bottom:1px solid var(--ln-2);
+  font-size:.8125rem;font-weight:500;color:var(--fg-3);text-align:left;
+}
+.reg__grp th{
+  padding:32px 0 10px;border-bottom:1px solid var(--ln-2);
+  font-family:var(--display);font-size:1.125rem;font-weight:500;letter-spacing:-.01em;color:var(--fg);text-align:left;
+}
+.reg td{padding:14px 0;border-bottom:1px solid var(--ln);vertical-align:baseline}
+.reg td + td,.reg th + th{padding-left:var(--col-gap)}
+.reg__no{width:4.2rem;font-family:var(--mono);font-size:.8125rem;font-weight:500;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.reg__doc b{display:block;font-weight:600;font-size:1rem;line-height:1.35;color:var(--fg)}
+.reg__doc small{display:block;margin-top:3px;max-width:56ch;font-size:.875rem;line-height:1.5;color:var(--fg-2)}
+.reg__ty{width:8rem;font-size:.875rem;color:var(--fg-2)}
+
+.reg-notes{grid-column:10 / span 3;display:flex;flex-direction:column;gap:var(--s6);min-width:0}
+.reg-note{border-top:1px solid var(--ln-2);padding-top:var(--s4);min-width:0}
+.reg-note h3{margin:0 0 var(--s3);font-family:var(--sans);font-size:.8125rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--fg-3)}
+.reg-note ul{margin:0;padding:0;list-style:none}
+.reg-note li{padding:10px 0;border-bottom:1px solid var(--ln);font-size:.9375rem;line-height:1.45;color:var(--fg)}
+
+@media (max-width:1099.98px){
+  .reg-scroll{grid-column:1 / -1}
+  .reg-notes{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--col-gap)}
+}
+@media (max-width:699.98px){
+  .reg thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .reg,.reg tbody,.reg tr,.reg th,.reg td{display:block}
+  .reg tr:not(.reg__grp){display:grid;grid-template-columns:3.6rem minmax(0,1fr);row-gap:4px;padding:14px 0;border-bottom:1px solid var(--ln)}
+  .reg td{padding:0;border:0}
+  .reg td + td{padding-left:0}
+  .reg__no{width:auto}
+  .reg__ty{grid-column:2;width:auto}
+  .reg-notes{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ==========================================================================
+   CTA (orange, compact)
+   ========================================================================== */
+.svc-cta{padding-block:clamp(56px,7vw,104px)}
+.svc-cta__grid{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:var(--col-gap);row-gap:var(--s6);align-items:end;
+}
+.svc-cta__head{grid-column:1 / span 6;min-width:0;margin:0}
+.svc-cta__body{grid-column:8 / span 5;min-width:0;display:flex;flex-direction:column;gap:var(--s5)}
+.svc-cta__body p{margin:0;font-size:1.0625rem;line-height:1.55}
+.svc-cta .cluster{gap:var(--s5)}
+.svc-cta .btn--ink::before{background:var(--paper)}
+.svc-cta .btn--ink:hover,.svc-cta .btn--ink:focus-visible{color:var(--ink);border-color:var(--paper)}
+@media (max-width:899.98px){
+  .svc-cta__head,.svc-cta__body{grid-column:1 / -1}
+}

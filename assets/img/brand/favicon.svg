@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="13" fill="#0A1622"/>
+  <g transform="skewX(-16)">
+    <rect x="13" y="17" width="6" height="30" rx="1.5" fill="#C8412A"/>
+    <rect x="22" y="17" width="6" height="30" rx="1.5" fill="#E5531C"/>
+  </g>
+  <text x="33" y="47" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="600" fill="#EEF2F6">P</text>
+</svg>

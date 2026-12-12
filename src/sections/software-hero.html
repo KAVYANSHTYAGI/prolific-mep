@@ -1,0 +1,49 @@
+<!-- SOFTWARE · hero. Copy left, command-palette strip right (real v1 command names; the <ul> is the real content,
+     software-page.js only animates which row is active). -->
+<section class="section section--ink swp-hero" id="top" data-theme="dark" aria-labelledby="swp-hero-title">
+  <div class="container">
+    <div class="swp-hero__grid">
+
+      <div class="swp-hero__copy">
+        <h1 class="h1 swp-hero__title" id="swp-hero-title" data-split="lines" data-delay=".1">MEP drafting commands for AutoCAD and ZWCAD</h1>
+        <p class="lede swp-hero__lede" data-reveal="up" data-delay=".4">The Prolific MEP LISP Toolkit is the AutoLISP library our studio draws with every day: ducts, sprinklers, pipes, cable trays and the calculations between them. More than 180 commands, built on 90+ projects and now available to other engineers and draughtsmen.</p>
+        <div class="swp-hero__cta" data-reveal="up" data-delay=".55">
+          <a class="btn btn--primary btn--lg" href="#pricing">See pricing <span class="btn__arrow" aria-hidden="true"></span></a>
+          <a class="btn btn--ghost btn--lg" href="toolkit.html">Read the command reference</a>
+        </div>
+        <p class="swp-hero__note" data-reveal="fade" data-delay=".7">Prices are in USD per user. There is no online checkout: licences are issued after you contact us.</p>
+      </div>
+
+      <figure class="swp-term" id="swp-term" data-reveal="up" data-delay=".25" aria-labelledby="swp-term-cap">
+        <figcaption class="swp-term__bar">
+          <span id="swp-term-cap">AutoCAD / ZWCAD command line</span>
+          <button class="swp-term__pause" type="button" id="swp-term-pause" aria-pressed="false" hidden>Pause</button>
+        </figcaption>
+        <div class="swp-term__screen" aria-hidden="true">
+          <p class="swp-term__prompt"><span class="swp-term__ps">Command:</span> <span class="swp-term__typed" id="swp-typed">SPRAUTO2</span><span class="swp-term__caret"></span></p>
+          <div class="swp-term__out" id="swp-out">
+            <p class="dim">; Prolific MEP &middot; Fire Protection Pack</p>
+            <p>Select sprinkler blocks by window/crossing: <b>12 found</b></p>
+            <p class="ok">&#10003; grid detected &mdash; 3 columns &times; 4 rows</p>
+            <p class="ok">&#10003; branch + main piping drawn</p>
+            <p class="ok">&#10003; &Oslash;25 / &Oslash;32 / &Oslash;40 / &Oslash;50 &mdash; colour-coded + labelled</p>
+            <p class="ok">&#10003; feed header set</p>
+            <p>Sprinkler piping created successfully.</p>
+          </div>
+        </div>
+        <ul class="swp-term__list" id="swp-list">
+          <li class="swp-cmd" data-cmd="SPRAUTO2" data-disc="fire"><code>SPRAUTO2</code><span>Auto sprinkler piping from a window-select of heads.</span></li>
+          <li class="swp-cmd" data-cmd="CFM@ACPH" data-disc="hvac"><code>CFM@ACPH</code><span>Ventilation airflow from room area at 6&ndash;60 air changes an hour.</span></li>
+          <li class="swp-cmd" data-cmd="MHTAG" data-disc="plumb"><code>MHTAG</code><span>Tags manhole invert levels and the fall along a sewer run.</span></li>
+          <li class="swp-cmd" data-cmd="CABLETRAY" data-disc="elec"><code>CABLETRAY</code><span>Draws cable tray by picking points, with width and layer control.</span></li>
+          <li class="swp-cmd" data-cmd="LDB" data-disc="elec"><code>LDB</code><span>Builds a load-distribution-board schedule as a table.</span></li>
+          <li class="swp-cmd" data-cmd="TAPER" data-disc="hvac"><code>TAPER</code><span>Round-to-round, round-to-square and square-to-round transitions.</span></li>
+          <li class="swp-cmd" data-cmd="SPRGRID5" data-disc="fire"><code>SPRGRID5</code><span>Lays out a sprinkler grid from a sample head.</span></li>
+          <li class="swp-cmd" data-cmd="FU" data-disc="plumb"><code>FU</code><span>Sums fixture units across selected fixtures for pipe sizing.</span></li>
+          <li class="swp-cmd" data-cmd="TFAULT" data-disc="elec"><code>TFAULT</code><span>Transformer and fault-current calculation.</span></li>
+        </ul>
+      </figure>
+
+    </div>
+  </div>
+</section>

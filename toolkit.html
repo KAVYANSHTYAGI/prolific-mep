@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEP LISP Toolkit — Command Reference | Prolific MEP Consultant</title>
+<meta name="description" content="Full command reference for the Prolific MEP LISP Toolkit — 180+ AutoLISP commands for AutoCAD & ZWCAD across HVAC, fire (auto sprinkler piping), plumbing and electrical, with what each command does, what's included and system requirements.">
+<meta name="theme-color" content="#F4F1EA"><link rel="icon" href="assets/img/brand/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="MEP LISP Toolkit — Command Reference"><meta property="og:description" content="What you get: 180+ AutoLISP commands across HVAC, fire, plumbing & electrical for AutoCAD & ZWCAD."><meta property="og:image" content="assets/img/brand/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/legacy/styles.css"></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="site-header__pill">
+    <a class="brand" href="index.html" aria-label="Prolific MEP Consultant — home">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(7.4 0) skewX(-18)"><rect x="3" y="1" width="5.2" height="22" rx="1" fill="#C8412A"/><rect x="10.6" y="1" width="5.2" height="22" rx="1" fill="#E5531C"/></g></svg>
+      <span class="brand__wm"><b>Prolific</b><span>MEP Consultant</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="services.html">Services</a><a href="projects.html">Projects</a><a href="experience.html">Track record</a><a href="insights.html">Insights</a><a href="about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn header-cta" href="contact.html">Start a project</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu" aria-label="Site menu">
+  <nav class="m-links" aria-label="Mobile">
+    <a href="services.html">Services</a><a href="projects.html">Projects</a><a href="experience.html">Track record</a><a href="insights.html">Insights</a><a href="about.html">About</a><a href="software.html">Software</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="m-foot">
+    <a class="btn primary" href="contact.html">Start a project</a>
+    <a href="tel:+911204560670">+91 120 4560670</a>
+    <a href="mailto:Prolificconsulting1@gmail.com">Prolificconsulting1@gmail.com</a>
+    <span>Office 3331, Angel Mega Mall, Kaushambi, Ghaziabad</span>
+  </div>
+</div>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <p class="crumb"><a href="index.html">Home</a> <span>/</span> <a href="software.html">Software</a> <span>/</span> Command Reference</p>
+    <h1 class="h1" data-reveal>MEP LISP Toolkit —<br>command reference.</h1>
+    <p class="lede" data-reveal data-d="2">Exactly what you get. Every command in the toolkit, by discipline, with what it does — so you know the value before you buy. Built in our own studio and used across 90+ projects.</p>
+    <div class="page-hero-meta" data-reveal data-d="3">
+      <div class="m"><b>180+</b><span>Commands</span></div>
+      <div class="m"><b>4</b><span>MEP disciplines</span></div>
+      <div class="m"><b>AutoCAD · ZWCAD</b><span>Both platforms</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="doc-grid">
+      <aside class="doc-toc" data-reveal>
+        <p class="h">On this page</p>
+        <a href="#hvac">HVAC &amp; Ventilation</a><a href="#fire">Fire Protection</a><a href="#plumbing">Plumbing &amp; PHE</a><a href="#electrical">Electrical &amp; ELV</a><a href="#utilities">Drafting Accelerators</a>
+        <a href="#included" style="margin-top:10px;">What's included</a>
+        <a href="#requirements">Requirements</a>
+        <a class="doc-toc__cta" href="software.html#pricing">Pricing →</a>
+      </aside>
+      <div>
+        <div data-reveal>
+          <h2 class="h2" style="margin:.4rem 0 1rem;">Every command, explained.</h2>
+          <p class="muted" style="max-width:64ch;">The toolkit installs as AutoLISP into AutoCAD or ZWCAD. Type a command and follow the prompts — most ask only for a size, an area or a couple of points. Commands below are grouped by discipline; the drafting accelerators sit underneath.</p>
+        </div>
+        
+    <section class="doc-sec" id="hvac" data-reveal style="margin-top:clamp(36px,5vw,64px);">
+      <h2 class="sec-h">HVAC &amp; Ventilation <small>15+ commands</small></h2>
+      <p class="muted" style="margin:14px 0 0;max-width:64ch;">Draw the ductwork and run the airflow numbers behind any HVAC layout.</p>
+      <div class="table-wrap"><table class="dtable cmdtable"><tbody><tr><td>DUCT</td><td>Draw a double-line duct of a set width between picked points, on the correct layer.</td></tr><tr><td>DR</td><td>Draw a 2D duct of user-defined diameter with radius elbows and centre-lines (DuctDR).</td></tr><tr><td>FLEX / FEX</td><td>Draw flexible duct as a clean zig-zag run between two points.</td></tr><tr><td>TAPER</td><td>Duct transitions — round-to-round (R2R), round-to-square (R2S) and square-to-round (S2R).</td></tr><tr><td>SHOE</td><td>Drop a duct shoe / branch tap onto a main duct (DUCTATTACH).</td></tr><tr><td>BEND</td><td>Draw a radius elbow to a user-defined diameter and bend radius.</td></tr><tr><td>BD</td><td>Double-line elbow maker for rectangular duct.</td></tr><tr><td>GRILL / SIDEW</td><td>Insert supply/return grilles and sidewall grilles.</td></tr><tr><td>CFM, CFM6…CFM60</td><td>Compute ventilation airflow (CFM) from a selected room area at a chosen air-change rate — 6, 10, 15, 20, 25, 30, 35, 40 or 60 ACPH — and write it as text.</td></tr><tr><td>PCFM</td><td>Plantroom ventilation airflow from area (Plantroom-CFM).</td></tr><tr><td>TCFM</td><td>Toilet exhaust airflow from area.</td></tr><tr><td>FRESH</td><td>Fresh-air requirement from the served area.</td></tr><tr><td>SMOKEGRID</td><td>Smoke-extract grid / airflow set-out.</td></tr><tr><td>TR / TR2 / TR3</td><td>First-pass cooling load in tons of refrigeration (TR) from a selected area.</td></tr></tbody></table></div>
+    </section>
+    <section class="doc-sec" id="fire" data-reveal style="margin-top:clamp(36px,5vw,64px);">
+      <h2 class="sec-h">Fire Protection</h2>
+      <p class="muted" style="margin:14px 0 0;max-width:64ch;">The pack built around <b>SPRAUTO2</b> — automatic sprinkler piping.</p>
+      <div class="table-wrap"><table class="dtable cmdtable"><tbody><tr><td>SPRAUTO2</td><td><b>Auto sprinkler piping.</b> Window-select the sprinkler heads; the routine detects the grid (rows × columns), draws the branch and main piping, sizes and colour-codes each run by diameter, places diameter labels, and lets you slide a side or centre feed-header live with the cursor.</td></tr><tr><td>SPRGRID5</td><td>Lay out a sprinkler grid from a sample head and auto-create the dimensions.</td></tr><tr><td>SSP / SSU</td><td>Set out sprinkler heads at code spacing (spacing up / spacing place).</td></tr><tr><td>PIPESDIA</td><td>Size sprinkler branch and main pipe by the number of heads served (SPRDIA).</td></tr><tr><td>SDLOOP</td><td>Draw a sprinkler distribution loop.</td></tr></tbody></table></div>
+    </section>
+    <section class="doc-sec" id="plumbing" data-reveal style="margin-top:clamp(36px,5vw,64px);">
+      <h2 class="sec-h">Plumbing &amp; PHE <small>10+ commands</small></h2>
+      <p class="muted" style="margin:14px 0 0;max-width:64ch;">Size the system from fixture units to flow, slope and sewer invert levels.</p>
+      <div class="table-wrap"><table class="dtable cmdtable"><tbody><tr><td>FU</td><td>Sum fixture-unit attribute values across selected fixtures for pipe sizing.</td></tr><tr><td>GPM / 2XGPM</td><td>Compute design flow in GPM (and a doubled value) from selected data.</td></tr><tr><td>PIPE / DCP</td><td>Draw a pipe of user-defined diameter with radius elbows and centre-lines.</td></tr><tr><td>PIPEDIA</td><td>Label / size pipe diameter.</td></tr><tr><td>SLOPE</td><td>Apply and annotate pipe slope (gradient) along a run.</td></tr><tr><td>MHTAG</td><td><b>Sewer invert &amp; fall.</b> Select two manhole blocks and a slope factor; tags invert levels and computes the fall along the sewer run (SEWERINV).</td></tr><tr><td>RAIN / RAINP</td><td>Size rainwater pipe from the served roof area.</td></tr><tr><td>KLIT / LIT</td><td>Compute tank dimensions / volume from a desired litre capacity.</td></tr></tbody></table></div>
+    </section>
+    <section class="doc-sec" id="electrical" data-reveal style="margin-top:clamp(36px,5vw,64px);">
+      <h2 class="sec-h">Electrical &amp; ELV <small>15+ commands</small></h2>
+      <p class="muted" style="margin:14px 0 0;max-width:64ch;">Draw trays, conduits and lighting, and run the electrical calcs.</p>
+      <div class="table-wrap"><table class="dtable cmdtable"><tbody><tr><td>CABLETRAY4/5/6</td><td>Draw cable tray by picking points, with width and layer control (three refined versions).</td></tr><tr><td>CONDUIT</td><td>Draw conduit runs.</td></tr><tr><td>LIGHTCIRCUIT</td><td>Build a lighting-circuit schedule and connect luminaires to a circuit.</td></tr><tr><td>LIGHT8 / LAMP</td><td>Insert lighting and lamp blocks.</td></tr><tr><td>WIREMC</td><td>Draw lighting wiring with 45° connections to poles, with point, junction and up/under-ground options (MC, EW, LIO, LUO, PJ, UP, CCP).</td></tr><tr><td>KVAR</td><td>Capacitor / power-factor-correction sizing.</td></tr><tr><td>KW</td><td>Load (kW) helper.</td></tr><tr><td>LDB</td><td>Build a load-distribution-board schedule and place it as a table (LDBADD / LDBTABLE / LDBCLEAR).</td></tr><tr><td>TFAULT</td><td>Transformer / fault-current calculation.</td></tr><tr><td>SOLAR</td><td>Estimate rooftop solar capacity (kW) from a selected roof area.</td></tr><tr><td>BAR</td><td>Connect blocks with arcs for electrical single-line plans.</td></tr><tr><td>COLOR6 / COLOR8</td><td>Quick colour-by-set helpers.</td></tr></tbody></table></div>
+    </section>
+    <section class="doc-sec" id="utilities" data-reveal style="margin-top:clamp(36px,5vw,64px);">
+      <h2 class="sec-h">Drafting Accelerators <small>60+ commands</small></h2>
+      <p class="muted" style="margin:14px 0 0;max-width:64ch;">The everyday productivity commands the studio runs on — numbering, counting, areas, layers, viewports, text and dimensioning helpers. A selection:</p>
+      <div class="table-wrap"><table class="dtable cmdtable"><tbody><tr><td>Numbering &amp; counting</td><td>Incremental numbering and block/text counters for take-offs.</td></tr><tr><td>Area &amp; length</td><td>Area of polylines (A2, SQFT), length-at-midpoint and run-length tools.</td></tr><tr><td>Layers</td><td>Layer toggles, layer match, layer legend and a layer director.</td></tr><tr><td>Viewports &amp; layouts</td><td>Create/scale viewports, copy page setups to all layouts, viewport legends.</td></tr><tr><td>Text &amp; tables</td><td>Text align, copy/swap text, text calculators and table helpers.</td></tr><tr><td>Dimensioning</td><td>Auto-dimension polylines and dimension-from-block helpers.</td></tr><tr><td>Note</td><td>This folder also includes well-known third-party freeware used in the studio; only Prolific's own commands above are licensed in the paid packs.</td></tr></tbody></table></div>
+    </section>
+
+        <section class="doc-sec" id="included" data-reveal style="margin-top:clamp(36px,5vw,64px);">
+          <h2 class="sec-h">What's included &amp; what's not</h2>
+          <div class="deliver" style="margin-top:18px;">
+            <div><h5>Included in the packs</h5><ul class="tick">
+              <li>The Prolific custom MEP commands listed above</li>
+              <li>Works in AutoCAD &amp; ZWCAD (Windows)</li>
+              <li>Install guide &amp; auto-load setup</li>
+              <li>One year of updates</li>
+              <li>Email (or priority) support per plan</li>
+            </ul></div>
+            <div><h5>Not included</h5><ul class="tick no">
+              <li>Third-party freeware used in our studio (e.g. open-source routines by other authors) — not ours to license</li>
+              <li>Source code (provided under Studio/Enterprise on request)</li>
+              <li>BricsCAD / GstarCAD ports (on request)</li>
+            </ul></div>
+          </div>
+        </section>
+
+        <section class="doc-sec" id="requirements" data-reveal style="margin-top:clamp(36px,5vw,64px);">
+          <h2 class="sec-h">System requirements</h2>
+          <div class="specrow" style="margin-top:18px;">
+            <div class="sp"><b>AutoCAD / ZWCAD</b><span>Recent versions</span></div>
+            <div class="sp"><b>Windows</b><span>10 / 11</span></div>
+            <div class="sp"><b>AutoLISP</b><span>APPLOAD / auto-load</span></div>
+            <div class="sp"><b>Per seat</b><span>Named licence</span></div>
+          </div>
+          <div style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;">
+            <a class="btn primary" href="software.html#pricing">See pricing
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="btn ghost" href="contact.html">Request a demo</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand footer-col">
+        <a class="brand" href="index.html" aria-label="Prolific MEP Consultant — home">
+          <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(7.4 0) skewX(-18)"><rect x="3" y="1" width="5.2" height="22" rx="1" fill="#C8412A"/><rect x="10.6" y="1" width="5.2" height="22" rx="1" fill="#E5531C"/></g></svg>
+          <span class="brand__wm"><b>Prolific</b><span>MEP Consultant</span></span>
+        </a>
+        <p>MEP design &amp; engineering consultants. We advise, we design, we assess, we deliver — from concept to commissioning.</p>
+      </div>
+      <div class="footer-col"><h4>Services</h4>
+        <a href="services.html#hvac">HVAC &amp; Ventilation</a><a href="services.html#electrical">Electrical</a><a href="services.html#plumbing">Plumbing &amp; PHE</a><a href="services.html#fire">Fire Protection</a><a href="services.html#elv">ELV &amp; BMS</a><a href="services.html#industrial">Industrial MEP</a>
+      </div>
+      <div class="footer-col"><h4>Company</h4>
+        <a href="about.html">About</a><a href="projects.html">Projects</a><a href="experience.html">Track record</a><a href="insights.html">Insights</a><a href="software.html">Software</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col"><h4>Get in touch</h4>
+        <a href="tel:+911204560670">+91 120 4560670</a>
+        <a href="mailto:Prolificconsulting1@gmail.com">Prolificconsulting1@gmail.com</a>
+        <a class="addr" href="https://maps.google.com/?q=Angel+Mega+Mall+Kaushambi+Ghaziabad" target="_blank" rel="noopener">Office 3331, Angel Mega Mall,<br>Kaushambi, Ghaziabad, UP</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Prolific MEP Consultant (OPC) Pvt. Ltd. &middot; CIN U93030UP2015OPC068272</span>
+      <span>Ghaziabad, India</span>
+    </div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/919958699330?text=Hi%20Prolific%20MEP%2C%20I%27d%20like%20to%20ask%20about%20the%20LISP%20toolkit." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.4.7 4.7 1.9 6.7L3 29l7-1.8c1.9 1 4 1.6 6 1.6 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm0 22.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.2 1.1 1.1-4.1-.2-.4a10 10 0 01-1.5-5.2C5.8 9.8 10.4 5.3 16 5.3s10.2 4.5 10.2 10.2S21.6 25.7 16 25.7zm5.7-7.6c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.6.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/></svg></a>
+<button class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/legacy/main.js"></script>
+</body></html>

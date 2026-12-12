@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="theme-color" content="#0A1622">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/img/brand/favicon.svg" type="image/svg+xml">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prolific MEP Consultant">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{site_url}}{{og_path}}">
+<meta property="og:image" content="{{site_url}}assets/img/brand/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{title}}">
+<meta name="twitter:description" content="{{description}}">
+<meta name="twitter:image" content="{{site_url}}assets/img/brand/og-image.jpg">
+
+<!-- progressive enhancement flags — must run before first paint -->
+<script>
+(function(d){var h=d.documentElement;h.classList.add('js');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('reduce');
+/* safety net: if the motion engine never arrives, un-hide everything */
+setTimeout(function(){if(!window.PM)h.classList.remove('js')},7000);})(document);
+</script>
+
+<!-- fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap">
+
+<!-- foundation styles -->
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">

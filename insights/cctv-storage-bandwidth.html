@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sizing CCTV storage and bandwidth (with a calculator) — Prolific MEP Consultant Research</title>
+<meta name="description" content="How to size NVR storage, network bandwidth and the supporting power and cooling for a modern IP surveillance system — with a live calculator.">
+<meta name="theme-color" content="#F4F1EA"><link rel="icon" href="../assets/img/brand/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:title" content="Sizing CCTV storage and bandwidth (with a calculator)"><meta property="og:description" content="How to size NVR storage, network bandwidth and the supporting power and cooling for a modern IP surveillance system — with a live calculator."><meta property="og:image" content="../assets/img/brand/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/legacy/styles.css"></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="site-header__pill">
+    <a class="brand" href="../index.html" aria-label="Prolific MEP Consultant — home">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(7.4 0) skewX(-18)"><rect x="3" y="1" width="5.2" height="22" rx="1" fill="#C8412A"/><rect x="10.6" y="1" width="5.2" height="22" rx="1" fill="#E5531C"/></g></svg>
+      <span class="brand__wm"><b>Prolific</b><span>MEP Consultant</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../services.html">Services</a><a href="../projects.html">Projects</a><a href="../experience.html">Track record</a><a href="../insights.html" aria-current="page">Insights</a><a href="../about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn header-cta" href="../contact.html">Start a project</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu" aria-label="Site menu">
+  <nav class="m-links" aria-label="Mobile">
+    <a href="../services.html">Services</a><a href="../projects.html">Projects</a><a href="../experience.html">Track record</a><a href="../insights.html">Insights</a><a href="../about.html">About</a><a href="../software.html">Software</a><a href="../contact.html">Contact</a>
+  </nav>
+  <div class="m-foot">
+    <a class="btn primary" href="../contact.html">Start a project</a>
+    <a href="tel:+911204560670">+91 120 4560670</a>
+    <a href="mailto:Prolificconsulting1@gmail.com">Prolificconsulting1@gmail.com</a>
+    <span>Office 3331, Angel Mega Mall, Kaushambi, Ghaziabad</span>
+  </div>
+</div>
+<main id="main"><article>
+<header class="article-hero"><div class="container">
+  <p class="crumb"><a href="../index.html">Home</a> <span>/</span> <a href="../insights.html">Insights</a> <span>/</span> Security Infrastructure</p>
+  <span class="a-cat ">Research · Security Infrastructure</span><h1>Sizing CCTV storage and bandwidth (with a calculator)</h1>
+  <div class="article-meta"><span class="au">Prolific MEP Engineering</span><span class="dot"></span><span>9 May 2026</span><span class="dot"></span><span>8 min read</span></div>
+  <div class="article-cover"><img src="../assets/img/photos/server-tech.jpg" alt="Sizing CCTV storage and bandwidth (with a calculator)"></div>
+</div></header>
+<div class="article-body">
+<p class="lead">A surveillance system is really three engineering problems wearing one badge: a network that has to carry the video, a storage array that has to keep it, and a control room that has to power and cool both. Get the sizing wrong and footage is lost, networks choke, or the security room overheats. Here is how to get it right.</p>
+<h2>It starts with bitrate</h2>
+<p>Every IP camera produces a stream measured in <strong>megabits per second (Mbps)</strong>. That bitrate — set by resolution, frame rate, scene complexity and the codec — drives everything downstream. The move from <strong>H.264</strong> to <strong>H.265 (HEVC)</strong> roughly halved the bitrate for the same quality, and &ldquo;smart codecs&rdquo; cut it further by lowering bitrate when nothing is moving.</p>
+<h2>From bitrate to storage</h2>
+<p>Storage is just bitrate &times; time, summed over the cameras. A camera streaming at <em>B</em> Mbps for <em>H</em> hours a day produces, per day:</p>
+<div class="formula"><span class="eq">Storage = B &times; 450 &times; H</span><span class="where"><b>B</b> = bitrate (Mbps) &nbsp; <b>H</b> = hours/day &nbsp; result in <b>MB/day per camera</b> (450 = 3600&divide;8)</span></div>
+<p>Multiply by the number of cameras and the retention period and you have the array size. The calculator does exactly this — adjust the inputs and watch storage, bandwidth and a RAID-adjusted figure update:</p>
+<div class="calc" data-calc="cctv">
+  <div class="calc-head"><div><span class="calc-tag">Interactive</span><h3>CCTV Storage &amp; Bandwidth Calculator</h3><p>Size NVR storage and network bandwidth for a surveillance system. Adjust cameras, bitrate and retention.</p></div></div>
+  <div class="calc-grid">
+    <div class="calc-in"><label>Cameras <span>no.</span></label><input type="number" data-field="cams" value="64" min="1"></div>
+    <div class="calc-in"><label>Bitrate / cam <span>Mbps</span></label><input type="number" data-field="br" value="4" step="0.5" min="0.5"></div>
+    <div class="calc-in"><label>Retention <span>days</span></label><input type="number" data-field="days" value="30" min="1"></div>
+    <div class="calc-in"><label>Recording <span>hrs/day</span></label><input type="number" data-field="hrs" value="24" min="1" max="24"></div>
+  </div>
+  <div class="calc-out">
+    <div class="co"><span>Total storage</span><b data-out="storage">&mdash;</b></div>
+    <div class="co"><span>Per day</span><b data-out="perday">&mdash;</b></div>
+    <div class="co"><span>Total bandwidth</span><b data-out="bw">&mdash;</b></div>
+    <div class="co"><span>With RAID/overhead</span><b data-out="raid">&mdash;</b></div>
+  </div>
+  <p class="calc-note">Estimate for constant-bitrate H.265. Real figures vary with codec, scene motion, frame rate and smart-codec settings.</p>
+</div>
+<h2>Bandwidth: two networks to size</h2>
+<p>There are really two flows. <strong>Camera-to-NVR</strong> bandwidth is the sum of all camera streams — this sizes the access switches and the PoE budget. <strong>NVR-to-viewing</strong> bandwidth depends on how many streams operators watch live and review. Both must be designed; a network sized only for recording will stutter the moment someone opens a video wall.</p>
+<div class="keyfacts"><div class="kf"><b>H.265</b><span>~50% less than H.264</span></div><div class="kf"><b>PoE</b><span>Powers the cameras</span></div><div class="kf"><b>RAID</b><span>Protects the array</span></div><div class="kf"><b>N+1</b><span>UPS for the NVR</span></div></div>
+<h2>The part everyone forgets: power and cooling</h2>
+<p>Cameras are powered over the network via <strong>PoE</strong>, so the switches must have the power budget for every camera plus a margin. The NVR/recording servers and the storage array, meanwhile, are real IT load — they need <strong>UPS-backed power</strong> so recording survives an outage, and they need <strong>cooling</strong>. A modern security control room with a recording stack and a video wall is a small server room, and sizing its air conditioning and power redundancy is a genuine MEP task, not an afterthought.</p>
+<div class="rnote"><h4>What the research contributes</h4><p>The video side is governed by international coding standards — <strong>ITU-T H.264 / H.265</strong> — and surveillance-system standards such as <strong>EN 62676</strong>, which define performance, interfaces and storage integrity for video security systems.</p><p>The frontier is <strong>AI video analytics</strong>: object and anomaly detection, face and licence-plate recognition, and multi-camera tracking. These run on GPU servers at the edge or in a central rack — which means a surveillance system increasingly carries its own small high-density compute and cooling load, echoing the data-centre challenges elsewhere in our research.</p><p>The engineering contribution for us is integration: designing the network, storage, power and cooling of a surveillance system as one coordinated MEP-and-ELV package, sized from the bitrate up.</p></div>
+<blockquote>Footage you failed to store is the footage you needed. Size the storage, the bandwidth and the power that protects them — together.</blockquote>
+<div class="callout"><h4>Key takeaways</h4><ul><li>Bitrate drives everything — storage, bandwidth and the network design.</li><li>H.265 and smart codecs roughly halve storage versus H.264.</li><li>Size two networks: camera-to-NVR and NVR-to-viewing.</li><li>Back the recording stack with UPS and cooling — it is a small server room.</li></ul></div>
+<h2>References &amp; further reading</h2><ul class="refs"><li><b>ITU-T H.264 / H.265 (HEVC).</b> Video coding standards that set surveillance bitrate and storage. <span class="src">ITU-T / ISO-IEC</span></li><li><b>EN 62676.</b> Video surveillance systems for security applications — performance and storage. <span class="src">CENELEC / IEC</span></li><li><b>BICSI.</b> Design and installation practice for ICT and surveillance cabling/infrastructure. <span class="src">BICSI</span></li><li><b>Manufacturer design guides.</b> NVR storage and PoE budgeting references from major VMS/camera vendors. <span class="src">Industry</span></li></ul>
+</div>
+<div class="article-foot">
+  <div class="by"><div><b>Prolific MEP Engineering</b><span>Engineering team, Prolific MEP Consultant &middot; 20+ years in MEP design</span></div></div>
+  <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;"><a class="btn ghost" href="../insights.html">All research</a><a class="btn primary" href="../contact.html">Discuss your project <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+</div></article>
+<section class="section tight bg-paper2"><div class="container"><h2 class="sec-h">Read next</h2><div class="read-next"><a class="article" href="power-infrastructure-ai-data-centers.html"><div class="ph"><img src="../assets/img/photos/electrical.jpg" alt="" loading="lazy"></div><div class="body"><span class="cat">Research · Power</span><h3>Power infrastructure for AI data centres</h3><div class="meta"><span>10 min read</span></div></div></a><a class="article" href="air-vs-liquid-cooling-ai-data-centers.html"><div class="ph"><img src="../assets/img/photos/datacenter.jpg" alt="" loading="lazy"></div><div class="body"><span class="cat">Research · Cooling</span><h3>Air vs liquid cooling for AI data centres</h3><div class="meta"><span>12 min read</span></div></div></a></div></div></section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand footer-col">
+        <a class="brand" href="../index.html" aria-label="Prolific MEP Consultant — home">
+          <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(7.4 0) skewX(-18)"><rect x="3" y="1" width="5.2" height="22" rx="1" fill="#C8412A"/><rect x="10.6" y="1" width="5.2" height="22" rx="1" fill="#E5531C"/></g></svg>
+          <span class="brand__wm"><b>Prolific</b><span>MEP Consultant</span></span>
+        </a>
+        <p>MEP design &amp; engineering consultants. We advise, we design, we assess, we deliver — from concept to commissioning.</p>
+      </div>
+      <div class="footer-col"><h4>Services</h4>
+        <a href="../services.html#hvac">HVAC &amp; Ventilation</a><a href="../services.html#electrical">Electrical</a><a href="../services.html#plumbing">Plumbing &amp; PHE</a><a href="../services.html#fire">Fire Protection</a><a href="../services.html#elv">ELV &amp; BMS</a><a href="../services.html#industrial">Industrial MEP</a>
+      </div>
+      <div class="footer-col"><h4>Company</h4>
+        <a href="../about.html">About</a><a href="../projects.html">Projects</a><a href="../experience.html">Track record</a><a href="../insights.html">Insights</a><a href="../software.html">Software</a><a href="../contact.html">Contact</a>
+      </div>
+      <div class="footer-col"><h4>Get in touch</h4>
+        <a href="tel:+911204560670">+91 120 4560670</a>
+        <a href="mailto:Prolificconsulting1@gmail.com">Prolificconsulting1@gmail.com</a>
+        <a class="addr" href="https://maps.google.com/?q=Angel+Mega+Mall+Kaushambi+Ghaziabad" target="_blank" rel="noopener">Office 3331, Angel Mega Mall,<br>Kaushambi, Ghaziabad, UP</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Prolific MEP Consultant (OPC) Pvt. Ltd. &middot; CIN U93030UP2015OPC068272</span>
+      <span>Ghaziabad, India</span>
+    </div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/919958699330?text=Hi%20Prolific%20MEP%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.4.7 4.7 1.9 6.7L3 29l7-1.8c1.9 1 4 1.6 6 1.6 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm0 22.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.2 1.1 1.1-4.1-.2-.4a10 10 0 01-1.5-5.2C5.8 9.8 10.4 5.3 16 5.3s10.2 4.5 10.2 10.2S21.6 25.7 16 25.7zm5.7-7.6c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.6.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/></svg></a>
+<button class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="../assets/legacy/main.js"></script>
+</body></html>

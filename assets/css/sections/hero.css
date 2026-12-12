@@ -1,0 +1,243 @@
+/* ==========================================================================
+   hero.css — "The Living Drawing" hero · building section with 4 MEP layers
+   Owner: hero agent. Consumes tokens/base/layout/components only.
+   Hooks (see assets/js/sections/hero.js):
+     #hero  .hero__copy  .hero__figure  .hero__stage  svg#hero-svg
+     [data-layer="struct|hvac|elec|plumb|fire"]   [data-layer-toggle]   [data-layers-all]
+   ========================================================================== */
+
+.hero{
+  --bleed:var(--gut);                      /* how far the drawing may run past the container's right edge */
+  --fig-w:100%;
+  position:relative;isolation:isolate;overflow:clip;
+  display:flex;align-items:center;
+  min-height:100vh;min-height:100svh;
+  padding-block:calc(var(--header-h) + clamp(20px,4vh,48px)) clamp(32px,5vh,64px);
+}
+
+/* ---------- faint drawing-sheet backdrop (pure CSS, behind everything) ---------- */
+.hero__bg{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(to right,var(--grid-major) 1px,transparent 1px),
+    linear-gradient(to bottom,var(--grid-major) 1px,transparent 1px),
+    linear-gradient(to right,var(--grid-minor) 1px,transparent 1px),
+    linear-gradient(to bottom,var(--grid-minor) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+  background-position:-1px -1px;
+  -webkit-mask-image:radial-gradient(120% 90% at 82% 46%,#000 0,rgba(0,0,0,.55) 46%,transparent 78%);
+          mask-image:radial-gradient(120% 90% at 82% 46%,#000 0,rgba(0,0,0,.55) 46%,transparent 78%);
+}
+
+/* ---------- grid: one left edge for the whole copy column ---------- */
+.hero__grid{
+  display:grid;grid-template-columns:minmax(0,1fr);
+  row-gap:clamp(36px,6vw,64px);align-items:center;
+}
+.hero__copy{
+  display:flex;flex-direction:column;align-items:flex-start;
+  min-width:0;position:relative;z-index:1;
+}
+.hero__title{
+  font-size:clamp(2.5rem,10.4vw,3.1rem);font-weight:500;line-height:1.04;letter-spacing:-.03em;
+  margin-bottom:var(--s5);max-width:12em;color:var(--fg);text-wrap:balance;
+}
+.hero__sub{
+  font-size:clamp(1.0625rem,1.2vw + .55rem,1.2rem);line-height:1.58;color:var(--fg-2);
+  max-width:50ch;margin-bottom:var(--s6);text-wrap:pretty;
+}
+.hero__cta{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s4)}
+
+/* ---------- figure ---------- */
+.hero__figure{
+  position:relative;min-width:0;width:100%;
+  display:flex;flex-direction:column;gap:var(--s4);
+}
+.hero__stage{position:relative;width:100%;touch-action:pan-y}
+.hero__svg{display:block;width:100%;height:auto;overflow:visible;--k:1;--u:1.4}
+
+/* layer toggle bar */
+.hero__layers{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+html:not(.js) .hero__layers,html:not(.js) .hero__callout{display:none}
+.hero-chip{
+  position:relative;display:inline-flex;align-items:center;gap:.6em;min-height:40px;
+  padding:.3em .85em .3em .7em;border-radius:var(--r-pill);
+  border:1px solid var(--ln-2);background:transparent;color:var(--fg);
+  font-family:var(--sans);font-size:.875rem;font-weight:500;line-height:1;
+  white-space:nowrap;-webkit-tap-highlight-color:transparent;
+  transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease);
+}
+/* the dot is the layer's key to the drawing, so it carries the drawing's colour */
+.hero-chip[data-layer-toggle]::before{
+  content:"";width:9px;height:9px;border-radius:50%;flex:none;
+  background:var(--disc);border:1.5px solid var(--disc);
+  transition:background-color .2s var(--ease);
+}
+.hero-chip[data-layer-toggle][aria-pressed="true"]{border-color:var(--fg-2)}
+.hero-chip[data-layer-toggle][aria-pressed="false"]{color:var(--fg-3);border-color:var(--ln)}
+.hero-chip[data-layer-toggle][aria-pressed="false"]::before{background:transparent}
+.hero-chip:hover,.hero-chip:focus-visible{border-color:var(--fg)}
+.hero-chip--all{--disc:var(--fg);color:var(--fg-2);margin-right:var(--s1);border-color:transparent;padding-inline:0 .8em}
+.hero-chip--all::after{
+  content:"";position:absolute;left:0;right:.8em;bottom:9px;height:1px;background:currentColor;opacity:.4;
+  transition:opacity .2s var(--ease);
+}
+.hero-chip--all:hover,.hero-chip--all:focus-visible{color:var(--fg);border-color:transparent}
+.hero-chip--all:hover::after{opacity:1}
+.hero-chip--all:focus-visible{outline-offset:2px}
+
+/* callout (aria-live) */
+.hero__callout{
+  display:flex;align-items:flex-start;min-height:3em;max-width:56ch;
+  font-size:.875rem;line-height:1.5;color:var(--fg-2);text-wrap:pretty;
+}
+.hero__callout b{color:var(--fg);font-weight:600}
+
+/* live coordinate tip */
+.hero__tip{
+  position:absolute;left:0;top:0;z-index:3;pointer-events:none;
+  padding:5px 9px;white-space:nowrap;
+  background:rgba(10,22,34,.92);border:1px solid var(--ln-2);border-radius:var(--r);
+  font-family:var(--mono);font-size:.8125rem;font-weight:500;text-transform:none;color:var(--fg);
+  opacity:0;transition:opacity .2s var(--ease);will-change:transform;
+}
+.hero__tip.is-on{opacity:1}
+.hero__tip span{color:var(--fg-3)}
+
+/* =========================================================================
+   THE DRAWING
+   ========================================================================= */
+.hero__svg *{vector-effect:non-scaling-stroke}
+.hero__svg text{vector-effect:none}
+.hero__svg{
+  --st:rgba(238,242,246,.58);                      /* structure stroke */
+  --st-fill:#1d3147;                               /* slab / wall fill (opaque so it occludes grid) */
+  --ink-s:var(--ink);
+}
+.hl{--lc:var(--st);--tc:var(--tx-inv-2);transition:opacity .45s var(--ease),visibility 0s linear 0s}
+.hl--hvac{--lc:var(--c-hvac);--tc:#74cfe0}
+.hl--elec{--lc:var(--c-elec);--tc:#f3c561}
+.hl--plumb{--lc:var(--c-plumb);--tc:#73cd9b}
+.hl--fire{--lc:var(--c-fire);--tc:#f28b7f}
+.hl.is-off{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ease),visibility 0s linear .45s}
+.hl.is-off .hit,.hl.is-off .tg{pointer-events:none}
+
+/* structure */
+.hero__svg .s{fill:none;stroke:var(--st);stroke-width:calc(1.1px*var(--k));stroke-linecap:round;stroke-linejoin:round}
+.hero__svg .sh{stroke-opacity:.45}
+.hero__svg .sx{fill:var(--st-fill)}
+.hero__svg .wall{fill:url(#hero-conc)}
+.hero__svg .g{stroke-width:calc(1.7px*var(--k));stroke-opacity:.95}
+.hero__svg .st{stroke-opacity:.85;stroke-width:calc(1px*var(--k))}
+.hero__svg .gl{stroke-dasharray:16 3 2 3;stroke-opacity:.32}
+.hero__svg .earth{fill:url(#hero-earth);stroke:none}
+.hero__svg .lm{stroke-dasharray:5 3;stroke-opacity:.38}
+.hero__svg .lmt{fill:var(--st);stroke:none}
+.hero__svg .bub{fill:var(--ink);stroke:var(--st)}
+.hero__svg .dim{stroke-opacity:.55;stroke-width:calc(1px*var(--k))}
+.hero__svg .ext{stroke-opacity:.22;stroke-dasharray:2 3}
+
+/* text */
+.hero__svg .tx{
+  font-family:var(--mono);font-weight:500;letter-spacing:.05em;fill:var(--tx-inv-2);stroke:none;
+  text-transform:uppercase;pointer-events:none;
+}
+.hero__svg .t1{font-size:13.5px;letter-spacing:.03em}
+.hero__svg .t2{font-size:12.5px}
+.hero__svg .t3{font-size:11.5px;fill:rgba(238,242,246,.6)}
+.hero__svg .t4{font-size:10.5px;fill:rgba(238,242,246,.6)}
+.hero__svg .lvn,.hero__svg .ttl{fill:var(--tx-inv)}
+.hero__svg .bubt{text-anchor:middle;fill:var(--tx-inv)}
+
+/* services (inherit --lc from the layer group) */
+.hero__svg .ln{fill:none;stroke:var(--lc);stroke-width:calc(1.4px*var(--k));stroke-linecap:round;stroke-linejoin:round}
+.hero__svg .ln.w{stroke-width:calc(2.5px*var(--k))}
+.hero__svg .ln.t{stroke-width:calc(1px*var(--k));stroke-opacity:.8}
+.hero__svg .eq{
+  fill:var(--ink);stroke:var(--lc);stroke-width:calc(1.4px*var(--k));stroke-linejoin:round;
+}
+@supports (fill:color-mix(in srgb,red 10%,blue)){
+  .hero__svg .eq{fill:color-mix(in srgb,var(--lc) 15%,var(--ink))}
+}
+.hero__svg .soil{stroke-dasharray:9 4}
+.hero__svg .wv{stroke-opacity:.6}
+.hero__svg .bus{fill:color-mix(in srgb,var(--lc) 30%,var(--ink))}
+
+/* tags + leaders */
+.hero__svg .tg{cursor:pointer}
+.hero__svg .tg text{pointer-events:all;fill:var(--tc);stroke:var(--ink);stroke-width:5px;stroke-linejoin:round;paint-order:stroke;transition:fill .25s var(--ease)}
+.hero__svg .tg:hover text{fill:#fff}
+.hero__svg .tl{fill:none;stroke:var(--lc);stroke-width:1px;stroke-opacity:.7}
+.hero__svg .tld{fill:var(--lc);stroke:none}
+.hero__svg .hit{fill:transparent;stroke:none;pointer-events:all;cursor:pointer}
+
+/* ambient flow overlay (dots travel along ducts / trays / pipes) */
+.hero__svg .fw{
+  fill:none;stroke:var(--lc);stroke-width:3px;stroke-linecap:round;stroke-dasharray:.1 15;
+  opacity:0;pointer-events:none;
+}
+html.reduce .hero__svg .fw{display:none}
+
+/* energise pulses + click ping + crosshair */
+.hero__svg .pulse{fill:none;stroke:var(--lc);stroke-width:1.5px;opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
+.hero__svg .pulse[data-for="hvac"]{--lc:var(--c-hvac)}
+.hero__svg .pulse[data-for="elec"]{--lc:var(--c-elec)}
+.hero__svg .pulse[data-for="plumb"]{--lc:var(--c-plumb)}
+.hero__svg .pulse[data-for="fire"]{--lc:var(--c-fire)}
+.hero__svg .ping{fill:none;stroke:#fff;stroke-width:1.5px;opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:center}
+.hero__svg .ping[data-for="hvac"]{stroke:var(--c-hvac)}
+.hero__svg .ping[data-for="elec"]{stroke:var(--c-elec)}
+.hero__svg .ping[data-for="plumb"]{stroke:var(--c-plumb)}
+.hero__svg .ping[data-for="fire"]{stroke:var(--c-fire)}
+.hero__svg .xh{opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.hero__svg .xh.is-on{opacity:1}
+.hero__svg .xh line{stroke:#fff;stroke-opacity:.34;stroke-width:1px;stroke-dasharray:3 4}
+.hero__svg .xh circle{fill:none;stroke:var(--orange);stroke-width:1.4px}
+html.is-touch .hero__svg .xh,html.reduce .hero__svg .xh{display:none}
+
+/* progressive enhancement: hide until the intro is primed (failsafe reveals it) */
+html.js:not(.reduce) .hero:not(.is-ready) .hero__svg,
+html.js:not(.reduce) .hero:not(.is-ready) .hero__bar{opacity:0;animation:hero-failsafe .01s linear 5s forwards}
+.hero__bar{transition:opacity .6s var(--ease)}
+@keyframes hero-failsafe{to{opacity:1}}
+
+/* =========================================================================
+   700–959px · stacked, wider headline, drawing below the copy
+   ========================================================================= */
+@media (min-width:700px){
+  .hero__title{font-size:clamp(2.9rem,7.2vw,4.75rem)}
+  .hero__figure{max-width:720px}
+}
+
+/* =========================================================================
+   ≥ 960px · asymmetric 6/6 — drawing bleeds to the viewport edge
+   ========================================================================= */
+@media (min-width:960px){
+  .hero{--bleed:calc(max(0px,(100vw - var(--container)) / 2) + var(--gut))}
+  .hero__grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);align-items:center}
+  .hero__copy{grid-column:1 / span 6}
+  .hero__title{font-size:clamp(2.9rem,min(4.6vw,4.25rem),4.25rem)}
+  .hero__figure{
+    grid-column:7 / -1;max-width:none;
+    justify-self:end;margin-right:calc(-1 * var(--bleed));
+    /* drawing width: fill the columns + bleed, but never taller than the viewport allows */
+    width:clamp(420px,calc((100svh - 170px) * .8333),calc(100% + var(--bleed)));
+  }
+  .hero{padding-block:calc(var(--header-h) + 14px) 28px}
+  .hero__bar{padding-right:12px}   /* keep clear of the fixed WhatsApp float, which sits over the bleed edge */
+}
+
+/* =========================================================================
+   < 700px · clean, cropped, simplified: no tags/dimensions, thinner linework
+   ========================================================================= */
+@media (max-width:699.98px){
+  .hero{min-height:0;padding-bottom:var(--s8)}
+  .hero__svg{--k:.82}
+  .hero__svg .sect,.hero__svg .tg,.hero__svg .dim,.hero__svg .dimtx,.hero__svg .lvn,.hero__svg .lve,.hero__svg .lm,.hero__svg .lmt,.hero__svg .ext{display:none}
+  .hero__cta .btn{flex:1 1 100%}
+  .hero-chip{min-height:44px}
+  .hero-chip--all{margin-right:var(--s3)}
+}
+@media (max-width:360px){
+  .hero-chip{padding-inline:.7em .8em;font-size:.8125rem}
+}

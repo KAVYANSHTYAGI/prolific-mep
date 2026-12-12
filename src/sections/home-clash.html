@@ -1,0 +1,335 @@
+<!-- ============================ CLASH · A-103 · Coordination ============================
+     Interactive before/after "clash coordination" slider (assets/js/sections/clash.js).
+     Both drawings are inline SVG of the SAME ceiling-void section (viewBox 1200x520, 1u = 3mm):
+       BEFORE = four vendors' services, 7 real geometric overlaps (verified), flagged by pulsing marks
+       AFTER  = same services re-routed, every labelled clearance exactly 50u = 150 mm, 0 overlaps.
+     Without JS / with reduced motion the two panes render as a static side-by-side (stacked on mobile). -->
+<section class="section section--ink clash" id="clash" data-theme="dark" aria-labelledby="clash-title">
+  <div class="container">
+    <div class="clash__head-row">
+      <h2 class="h2" id="clash-title" data-split="lines">Find the clashes on the drawing, not on site.</h2>
+      <p class="lede" data-reveal="up">When four vendors each draw their own services, the ceiling void is where the drawings disagree. Drag the handle to compare the same void before and after one team coordinates it.</p>
+    </div>
+
+    <div class="clash__bar" data-reveal="up">
+      <div class="clash__readout">
+        <span class="clash__rl">Clashes in view</span>
+        <span class="clash__rv clash__live"><b class="clash__n" id="clash-n" data-state="open">07</b><span class="clash__of">/ 07</span></span>
+        <span class="clash__rv clash__still"><b class="clash__n">7</b><span class="clash__arrow" aria-hidden="true">→</span><b class="clash__n">0</b></span>
+      </div>
+      <p class="clash__hint clash__live" id="clash-hint"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg><span>Drag the handle, or use <kbd class="kbd">←</kbd> <kbd class="kbd">→</kbd></span></p>
+      <ul class="clash__legend" aria-label="Drawing key">
+        <li><span class="clash__sw" data-disc="hvac"></span>HVAC</li>
+        <li><span class="clash__sw" data-disc="elec"></span>Electrical</li>
+        <li><span class="clash__sw" data-disc="plumb"></span>Plumbing</li>
+        <li><span class="clash__sw" data-disc="fire"></span>Fire</li>
+        <li><span class="clash__sw clash__sw--clash"></span>Clash</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure class="clash__fig">
+    <div class="clash__stage" id="clash-stage" role="group" aria-label="Before and after comparison of one ceiling void">
+
+      <div class="clash__pane clash__pane--before" data-pane="before">
+        <header class="clash__head">
+          <div class="clash__ht"><span class="clash__hk">Before</span><h3 class="clash__hv">Four vendors, four drawings</h3></div>
+        </header>
+        <div class="clash__canvas" data-cursor="Drag">
+<svg class="clash__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Uncoordinated ceiling void section: ducts, pipes, cable trays, luminaires and beams collide in seven places" focusable="false" preserveAspectRatio="xMidYMid meet">
+<defs><pattern id="clb-conc" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="8" class="cl-hatch"/></pattern><pattern id="clb-red" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="cl-rhatch"/></pattern><clipPath id="clb-c0"><rect x="330" y="44" width="110" height="160"/></clipPath><clipPath id="clb-c1"><rect x="860" y="44" width="110" height="160"/></clipPath><clipPath id="clb-c3"><rect x="40" y="200" width="260" height="110"/></clipPath><clipPath id="clb-c4"><rect x="455" y="304" width="150" height="26"/></clipPath><clipPath id="clb-c6"><rect x="965" y="326" width="150" height="26"/></clipPath></defs>
+<rect class="cl-solid" x="0" y="0" width="1200" height="44"/>
+<rect class="cl-slab" x="0" y="0" width="1200" height="44" fill="url(#clb-conc)"/>
+<path class="cl-s cl-hard" d="M0 44H1200"/>
+<rect class="cl-solid" x="330" y="44" width="110" height="160"/>
+<rect class="cl-beam" x="330" y="44" width="110" height="160" fill="url(#clb-conc)"/>
+<path class="cl-s cl-hard" d="M330 44V204H440V44"/>
+<text class="cl-tx cl-t4 cl-mid" x="385.0" y="66">BEAM</text>
+<rect class="cl-solid" x="860" y="44" width="110" height="160"/>
+<rect class="cl-beam" x="860" y="44" width="110" height="160" fill="url(#clb-conc)"/>
+<path class="cl-s cl-hard" d="M860 44V204H970V44"/>
+<text class="cl-tx cl-t4 cl-mid" x="915.0" y="66">BEAM</text>
+<rect class="cl-ceil" x="0" y="444" width="1200" height="6"/>
+<path class="cl-s cl-hard" d="M0 444H1200"/>
+<path class="cl-s cl-sh" d="M60 444V450M180 444V450M300 444V450M420 444V450M540 444V450M660 444V450M780 444V450M900 444V450M1020 444V450M1140 444V450"/>
+<path class="cl-cone" d="M98 450L64 520H236L202 450Z"/>
+<path class="cl-cone" d="M408 450L374 520H546L512 450Z"/>
+<path class="cl-cone" d="M688 450L654 520H826L792 450Z"/>
+<path class="cl-cone" d="M988 450L954 520H1126L1092 450Z"/>
+<text class="cl-tx cl-t3" x="14" y="64">SLAB SOFFIT +4.20</text><text class="cl-tx cl-t3" x="14" y="472">FALSE CEILING +3.00</text>
+<g class="cl-svc cl-el" data-id="T1">
+<path class="cl-line" d="M90 444V414H210V444"/>
+<rect class="cl-body" x="90" y="414" width="120" height="30"/>
+<path class="cl-lamp" d="M100 442H200"/>
+</g>
+<g class="cl-svc cl-el" data-id="T2">
+<path class="cl-line" d="M400 444V414H520V444"/>
+<rect class="cl-body" x="400" y="414" width="120" height="30"/>
+<path class="cl-lamp" d="M410 442H510"/>
+</g>
+<g class="cl-svc cl-el" data-id="T3">
+<path class="cl-line" d="M680 444V414H800V444"/>
+<rect class="cl-body" x="680" y="414" width="120" height="30"/>
+<path class="cl-lamp" d="M690 442H790"/>
+</g>
+<g class="cl-svc cl-el" data-id="T4">
+<path class="cl-line" d="M980 444V414H1100V444"/>
+<rect class="cl-body" x="980" y="414" width="120" height="30"/>
+<path class="cl-lamp" d="M990 442H1090"/>
+</g>
+<g class="cl-svc cl-hv" data-id="H1">
+<rect class="cl-body" x="40" y="200" width="260" height="110"/>
+<rect class="cl-det" x="46" y="206" width="248" height="98"/>
+<path class="cl-det cl-x" d="M40 200L300 310M300 200L40 310"/>
+</g>
+<g class="cl-svc cl-fi" data-id="S1">
+<circle class="cl-body cl-pipe" cx="150" cy="305" r="19"/>
+<circle class="cl-det" cx="150" cy="305" r="14"/>
+</g>
+<g class="cl-svc cl-pl" data-id="P1">
+<circle class="cl-body cl-pipe" cx="385" cy="150" r="17"/>
+<circle class="cl-det" cx="385" cy="150" r="12"/>
+</g>
+<g class="cl-svc cl-pl" data-id="P2">
+<circle class="cl-body cl-pipe" cx="495" cy="306" r="16"/>
+<circle class="cl-det" cx="495" cy="306" r="11"/>
+</g>
+<g class="cl-svc cl-el" data-id="E1">
+<rect class="cl-bodyl" x="455" y="304" width="150" height="26"/>
+<path class="cl-line" d="M455 304V330H605V304"/>
+<circle class="cl-cab" cx="469" cy="322" r="4.2"/>
+<circle class="cl-cab" cx="489.3" cy="322" r="4.2"/>
+<circle class="cl-cab" cx="509.7" cy="322" r="4.2"/>
+<circle class="cl-cab" cx="530" cy="322" r="4.2"/>
+<circle class="cl-cab" cx="550.3" cy="322" r="4.2"/>
+<circle class="cl-cab" cx="570.7" cy="322" r="4.2"/>
+<circle class="cl-cab" cx="591" cy="322" r="4.2"/>
+</g>
+<g class="cl-svc cl-hv" data-id="H2">
+<rect class="cl-body" x="560" y="316" width="240" height="114"/>
+<rect class="cl-det" x="566" y="322" width="228" height="102"/>
+<path class="cl-det cl-x" d="M560 316L800 430M800 316L560 430"/>
+</g>
+<g class="cl-svc cl-fi" data-id="S2">
+<circle class="cl-body cl-pipe" cx="915" cy="190" r="19"/>
+<circle class="cl-det" cx="915" cy="190" r="14"/>
+</g>
+<g class="cl-svc cl-hv" data-id="H3">
+<circle class="cl-body" cx="1040" cy="300" r="45"/>
+<circle class="cl-det" cx="1040" cy="300" r="39"/>
+<path class="cl-det cl-x" d="M1008.2 268.2L1071.8 331.8M1071.8 268.2L1008.2 331.8"/>
+</g>
+<g class="cl-svc cl-el" data-id="E2">
+<rect class="cl-bodyl" x="965" y="326" width="150" height="26"/>
+<path class="cl-line" d="M965 326V352H1115V326"/>
+<circle class="cl-cab" cx="979" cy="344" r="4.2"/>
+<circle class="cl-cab" cx="999.3" cy="344" r="4.2"/>
+<circle class="cl-cab" cx="1019.7" cy="344" r="4.2"/>
+<circle class="cl-cab" cx="1040" cy="344" r="4.2"/>
+<circle class="cl-cab" cx="1060.3" cy="344" r="4.2"/>
+<circle class="cl-cab" cx="1080.7" cy="344" r="4.2"/>
+<circle class="cl-cab" cx="1101" cy="344" r="4.2"/>
+</g>
+<circle class="cl-hit" cx="385" cy="150" r="17" clip-path="url(#clb-c0)" fill="url(#clb-red)"/>
+<circle class="cl-hitl" cx="385" cy="150" r="17" clip-path="url(#clb-c0)"/>
+<circle class="cl-hit" cx="915" cy="190" r="19" clip-path="url(#clb-c1)" fill="url(#clb-red)"/>
+<circle class="cl-hitl" cx="915" cy="190" r="19" clip-path="url(#clb-c1)"/>
+<rect class="cl-hit" x="680" y="414" width="120" height="16" fill="url(#clb-red)"/>
+<rect class="cl-hitl" x="680" y="414" width="120" height="16"/>
+<circle class="cl-hit" cx="150" cy="305" r="19" clip-path="url(#clb-c3)" fill="url(#clb-red)"/>
+<circle class="cl-hitl" cx="150" cy="305" r="19" clip-path="url(#clb-c3)"/>
+<circle class="cl-hit" cx="495" cy="306" r="16" clip-path="url(#clb-c4)" fill="url(#clb-red)"/>
+<circle class="cl-hitl" cx="495" cy="306" r="16" clip-path="url(#clb-c4)"/>
+<rect class="cl-hit" x="560" y="316" width="45" height="14" fill="url(#clb-red)"/>
+<rect class="cl-hitl" x="560" y="316" width="45" height="14"/>
+<circle class="cl-hit" cx="1040" cy="300" r="45" clip-path="url(#clb-c6)" fill="url(#clb-red)"/>
+<circle class="cl-hitl" cx="1040" cy="300" r="45" clip-path="url(#clb-c6)"/>
+<g class="cl-leads">
+<path class="cl-lead" d="M150 298V352H150"/><circle class="cl-ldot" cx="150" cy="298" r="2.6"/>
+<path class="cl-lead" d="M385 150V150H445"/><circle class="cl-ldot" cx="385" cy="150" r="2.6"/>
+<path class="cl-lead" d="M495 313V222H495"/><circle class="cl-ldot" cx="495" cy="313" r="2.6"/>
+<path class="cl-lead" d="M582.5 323V256H582.5"/><circle class="cl-ldot" cx="582.5" cy="323" r="2.6"/>
+<path class="cl-lead" d="M740 422V478H740"/><circle class="cl-ldot" cx="740" cy="422" r="2.6"/>
+<path class="cl-lead" d="M915 187.5V187.5H850"/><circle class="cl-ldot" cx="915" cy="187.5" r="2.6"/>
+<path class="cl-lead" d="M1040 335.5V388H1040"/><circle class="cl-ldot" cx="1040" cy="335.5" r="2.6"/>
+</g>
+<g class="cl-ttl"><circle class="cl-s cl-hard cl-bub" cx="28" cy="494" r="12"/><text class="cl-tx cl-t3 cl-mid" x="28" y="498">C</text><text class="cl-tx cl-t3" x="50" y="498">TYPICAL CEILING VOID · SECTION C–C</text><text class="cl-tx cl-t3 cl-end" x="1186" y="498">ILLUSTRATIVE DRAWING · NOT TO SCALE</text></g>
+</svg>
+          <div class="clash__marks" aria-hidden="true">
+          <div class="clash__mark" data-clash="1" data-x="12.5" style="--x:12.5%;--y:57.31%;--tx:12.5%;--ty:67.69%">
+            <span class="clash__ring"><i>01</i></span>
+            <span class="clash__tag is-r"><b>Clash 01</b><span>Duct × sprinkler main</span></span>
+          </div>
+          <div class="clash__mark" data-clash="2" data-x="32.08" style="--x:32.08%;--y:28.85%;--tx:37.08%;--ty:28.85%">
+            <span class="clash__ring"><i>02</i></span>
+            <span class="clash__tag is-r"><b>Clash 02</b><span>Pipe through beam</span></span>
+          </div>
+          <div class="clash__mark" data-clash="3" data-x="41.25" style="--x:41.25%;--y:60.19%;--tx:41.25%;--ty:42.69%">
+            <span class="clash__ring"><i>03</i></span>
+            <span class="clash__tag is-r"><b>Clash 03</b><span>Tray × pipe</span></span>
+          </div>
+          <div class="clash__mark" data-clash="4" data-x="48.54" style="--x:48.54%;--y:62.12%;--tx:48.54%;--ty:49.23%">
+            <span class="clash__ring"><i>04</i></span>
+            <span class="clash__tag is-r"><b>Clash 04</b><span>Tray × duct</span></span>
+          </div>
+          <div class="clash__mark" data-clash="5" data-x="61.67" style="--x:61.67%;--y:81.15%;--tx:61.67%;--ty:91.92%">
+            <span class="clash__ring"><i>05</i></span>
+            <span class="clash__tag is-r"><b>Clash 05</b><span>Light fitting × duct</span></span>
+          </div>
+          <div class="clash__mark" data-clash="6" data-x="76.25" style="--x:76.25%;--y:36.06%;--tx:70.83%;--ty:36.06%">
+            <span class="clash__ring"><i>06</i></span>
+            <span class="clash__tag is-l"><b>Clash 06</b><span>Sprinkler main × beam</span></span>
+          </div>
+          <div class="clash__mark" data-clash="7" data-x="86.67" style="--x:86.67%;--y:64.52%;--tx:86.67%;--ty:74.62%">
+            <span class="clash__ring"><i>07</i></span>
+            <span class="clash__tag is-l"><b>Clash 07</b><span>Tray × round duct</span></span>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="clash__pane clash__pane--after" data-pane="after">
+        <header class="clash__head">
+          <div class="clash__ht"><span class="clash__hk">After</span><h3 class="clash__hv">One coordinated set</h3></div>
+        </header>
+        <div class="clash__canvas" data-cursor="Drag">
+<svg class="clash__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Coordinated ceiling void section: the same services re-routed on separate levels with 150 millimetre clearances and no clashes" focusable="false" preserveAspectRatio="xMidYMid meet">
+<defs><pattern id="cla-conc" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="8" class="cl-hatch"/></pattern><pattern id="cla-red" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="cl-rhatch"/></pattern></defs>
+<rect class="cl-solid" x="0" y="0" width="1200" height="44"/>
+<rect class="cl-slab" x="0" y="0" width="1200" height="44" fill="url(#cla-conc)"/>
+<path class="cl-s cl-hard" d="M0 44H1200"/>
+<rect class="cl-solid" x="330" y="44" width="110" height="160"/>
+<rect class="cl-beam" x="330" y="44" width="110" height="160" fill="url(#cla-conc)"/>
+<path class="cl-s cl-hard" d="M330 44V204H440V44"/>
+<text class="cl-tx cl-t4 cl-mid" x="385.0" y="66">BEAM</text>
+<rect class="cl-solid" x="860" y="44" width="110" height="160"/>
+<rect class="cl-beam" x="860" y="44" width="110" height="160" fill="url(#cla-conc)"/>
+<path class="cl-s cl-hard" d="M860 44V204H970V44"/>
+<text class="cl-tx cl-t4 cl-mid" x="915.0" y="66">BEAM</text>
+<rect class="cl-ceil" x="0" y="444" width="1200" height="6"/>
+<path class="cl-s cl-hard" d="M0 444H1200"/>
+<path class="cl-s cl-sh" d="M60 444V450M180 444V450M300 444V450M420 444V450M540 444V450M660 444V450M780 444V450M900 444V450M1020 444V450M1140 444V450"/>
+<path class="cl-cone" d="M98 450L64 520H236L202 450Z"/>
+<path class="cl-cone" d="M408 450L374 520H546L512 450Z"/>
+<path class="cl-cone" d="M688 450L654 520H826L792 450Z"/>
+<path class="cl-cone" d="M988 450L954 520H1126L1092 450Z"/>
+<text class="cl-tx cl-t3" x="14" y="64">SLAB SOFFIT +4.20</text><text class="cl-tx cl-t3" x="14" y="472">FALSE CEILING +3.00</text>
+<g class="cl-svc cl-el" data-id="T1">
+<path class="cl-line" d="M90 444V414H210V444"/>
+<rect class="cl-body" x="90" y="414" width="120" height="30"/>
+<path class="cl-lamp" d="M100 442H200"/>
+</g>
+<g class="cl-svc cl-el" data-id="T2">
+<path class="cl-line" d="M400 444V414H520V444"/>
+<rect class="cl-body" x="400" y="414" width="120" height="30"/>
+<path class="cl-lamp" d="M410 442H510"/>
+</g>
+<g class="cl-svc cl-el" data-id="T3">
+<path class="cl-line" d="M680 444V414H800V444"/>
+<rect class="cl-body" x="680" y="414" width="120" height="30"/>
+<path class="cl-lamp" d="M690 442H790"/>
+</g>
+<g class="cl-svc cl-el" data-id="T4">
+<path class="cl-line" d="M980 444V414H1100V444"/>
+<rect class="cl-body" x="980" y="414" width="120" height="30"/>
+<path class="cl-lamp" d="M990 442H1090"/>
+</g>
+<g class="cl-svc cl-hv" data-id="H1">
+<rect class="cl-body" x="40" y="169" width="260" height="110"/>
+<rect class="cl-det" x="46" y="175" width="248" height="98"/>
+<path class="cl-det cl-x" d="M40 169L300 279M300 169L40 279"/>
+</g>
+<g class="cl-svc cl-fi" data-id="S1">
+<circle class="cl-body cl-pipe" cx="150" cy="100" r="19"/>
+<circle class="cl-det" cx="150" cy="100" r="14"/>
+</g>
+<g class="cl-svc cl-pl" data-id="P1">
+<circle class="cl-body cl-pipe" cx="545" cy="107" r="17"/>
+<circle class="cl-det" cx="545" cy="107" r="12"/>
+</g>
+<g class="cl-svc cl-pl" data-id="P2">
+<circle class="cl-body cl-pipe" cx="495" cy="108" r="16"/>
+<circle class="cl-det" cx="495" cy="108" r="11"/>
+</g>
+<g class="cl-svc cl-el" data-id="E1">
+<rect class="cl-bodyl" x="470" y="174" width="150" height="26"/>
+<path class="cl-line" d="M470 174V200H620V174"/>
+<circle class="cl-cab" cx="484" cy="192" r="4.2"/>
+<circle class="cl-cab" cx="504.3" cy="192" r="4.2"/>
+<circle class="cl-cab" cx="524.7" cy="192" r="4.2"/>
+<circle class="cl-cab" cx="545" cy="192" r="4.2"/>
+<circle class="cl-cab" cx="565.3" cy="192" r="4.2"/>
+<circle class="cl-cab" cx="585.7" cy="192" r="4.2"/>
+<circle class="cl-cab" cx="606" cy="192" r="4.2"/>
+</g>
+<g class="cl-svc cl-hv" data-id="H2">
+<rect class="cl-body" x="560" y="250" width="240" height="114"/>
+<rect class="cl-det" x="566" y="256" width="228" height="102"/>
+<path class="cl-det cl-x" d="M560 250L800 364M800 250L560 364"/>
+</g>
+<g class="cl-svc cl-fi" data-id="S2">
+<circle class="cl-body cl-pipe" cx="1040" cy="100" r="19"/>
+<circle class="cl-det" cx="1040" cy="100" r="14"/>
+</g>
+<g class="cl-svc cl-hv" data-id="H3">
+<circle class="cl-body" cx="1040" cy="214" r="45"/>
+<circle class="cl-det" cx="1040" cy="214" r="39"/>
+<path class="cl-det cl-x" d="M1008.2 182.2L1071.8 245.8M1071.8 182.2L1008.2 245.8"/>
+</g>
+<g class="cl-svc cl-el" data-id="E2">
+<rect class="cl-bodyl" x="965" y="309" width="150" height="26"/>
+<path class="cl-line" d="M965 309V335H1115V309"/>
+<circle class="cl-cab" cx="979" cy="327" r="4.2"/>
+<circle class="cl-cab" cx="999.3" cy="327" r="4.2"/>
+<circle class="cl-cab" cx="1019.7" cy="327" r="4.2"/>
+<circle class="cl-cab" cx="1040" cy="327" r="4.2"/>
+<circle class="cl-cab" cx="1060.3" cy="327" r="4.2"/>
+<circle class="cl-cab" cx="1080.7" cy="327" r="4.2"/>
+<circle class="cl-cab" cx="1101" cy="327" r="4.2"/>
+</g>
+<g class="cl-dim"><path class="cl-dl" d="M150 119V169M145.5 123.5L154.5 114.5M145.5 173.5L154.5 164.5"/><text class="cl-tx cl-t3 cl-dt" x="159" y="148">150 clear</text></g>
+<g class="cl-dim"><path class="cl-dl" d="M545 124V174M540.5 128.5L549.5 119.5M540.5 178.5L549.5 169.5"/><text class="cl-tx cl-t3 cl-dt" x="554" y="153">150 clear</text></g>
+<g class="cl-dim"><path class="cl-dl" d="M582 200V250M577.5 204.5L586.5 195.5M577.5 254.5L586.5 245.5"/><text class="cl-tx cl-t3 cl-dt" x="591" y="229">150 clear</text></g>
+<g class="cl-dim"><path class="cl-dl" d="M740 364V414M735.5 368.5L744.5 359.5M735.5 418.5L744.5 409.5"/><text class="cl-tx cl-t3 cl-dt" x="749" y="393">150 clear</text></g>
+<g class="cl-dim"><path class="cl-dl" d="M1040 119V169M1035.5 123.5L1044.5 114.5M1035.5 173.5L1044.5 164.5"/><text class="cl-tx cl-t3 cl-dt" x="1049" y="148">150 clear</text></g>
+<g class="cl-dim"><path class="cl-dl" d="M1040 259V309M1035.5 263.5L1044.5 254.5M1035.5 313.5L1044.5 304.5"/><text class="cl-tx cl-t3 cl-dt" x="1049" y="288">150 clear</text></g>
+<text class="cl-tx cl-t3 cl-lb-fi " x="182" y="104">SPRINKLER MAIN DN100</text>
+<text class="cl-tx cl-t3 cl-lb-hv " x="56" y="229">SUPPLY AIR DUCT 780×330</text>
+<text class="cl-tx cl-t3 cl-lb-pl " x="580" y="106">DRAIN Ø100 · WATER Ø80</text>
+<text class="cl-tx cl-t3 cl-lb-el " x="618" y="191">CABLE TRAY 450×75</text>
+<text class="cl-tx cl-t3 cl-lb-hv " x="576" y="312">SUPPLY AIR DUCT 720×340</text>
+<text class="cl-tx cl-t3 cl-lb-fi " x="1068" y="104">DN100</text>
+<g class="cl-ttl"><circle class="cl-s cl-hard cl-bub" cx="28" cy="494" r="12"/><text class="cl-tx cl-t3 cl-mid" x="28" y="498">C</text><text class="cl-tx cl-t3" x="50" y="498">TYPICAL CEILING VOID · SECTION C–C</text><text class="cl-tx cl-t3 cl-end" x="1186" y="498">ILLUSTRATIVE DRAWING · NOT TO SCALE</text></g>
+</svg>
+        </div>
+      </div>
+
+      <div class="clash__rail" aria-hidden="true">
+        <div class="clash__railc"><div class="clash__ht"><span class="clash__hk">Before</span><span class="clash__hv">Four vendors, four drawings</span></div></div>
+        <div class="clash__railc clash__railc--b"><div class="clash__ht"><span class="clash__hk">After</span><span class="clash__hv">One coordinated set</span></div></div>
+      </div>
+
+      <div class="clash__handle" id="clash-handle">
+        <div class="clash__grip" id="clash-grip" role="slider" tabindex="0" aria-label="Reveal the coordinated drawing" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="4 of 7 clashes visible" aria-describedby="clash-hint">
+          <span class="clash__knob"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+        </div>
+      </div>
+    </div>
+
+    <figcaption class="clash__foot container">
+      <div class="clash__cap">
+        <span class="clash__cap-k">Illustrative drawing</span>
+        <p>A typical ceiling-void section, drawn to show how coordination works. Not a client project, not to scale.</p>
+      </div>
+      <ol class="clash__reg" aria-label="Clash register">
+        <li data-clash="1"><span class="clash__rn">01</span><span class="clash__rt">Duct × sprinkler main</span><span class="clash__st" data-open="Open" data-done="Resolved">Open in A, resolved in B</span></li>
+        <li data-clash="2"><span class="clash__rn">02</span><span class="clash__rt">Pipe through beam</span><span class="clash__st" data-open="Open" data-done="Resolved">Open in A, resolved in B</span></li>
+        <li data-clash="3"><span class="clash__rn">03</span><span class="clash__rt">Tray × pipe</span><span class="clash__st" data-open="Open" data-done="Resolved">Open in A, resolved in B</span></li>
+        <li data-clash="4"><span class="clash__rn">04</span><span class="clash__rt">Tray × duct</span><span class="clash__st" data-open="Open" data-done="Resolved">Open in A, resolved in B</span></li>
+        <li data-clash="5"><span class="clash__rn">05</span><span class="clash__rt">Light fitting × duct</span><span class="clash__st" data-open="Open" data-done="Resolved">Open in A, resolved in B</span></li>
+        <li data-clash="6"><span class="clash__rn">06</span><span class="clash__rt">Sprinkler main × beam</span><span class="clash__st" data-open="Open" data-done="Resolved">Open in A, resolved in B</span></li>
+        <li data-clash="7"><span class="clash__rn">07</span><span class="clash__rt">Tray × round duct</span><span class="clash__st" data-open="Open" data-done="Resolved">Open in A, resolved in B</span></li>
+      </ol>
+    </figcaption>
+  </figure>
+</section>

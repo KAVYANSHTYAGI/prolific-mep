@@ -1,0 +1,203 @@
+/* ==========================================================================
+   process.css — A-106 · "A disciplined path from brief to handover"
+   Owner: closing agent. Consumes tokens/base/layout/components only.
+   Markup: src/sections/home-process.html · Script: assets/js/sections/process.js
+
+   Three layouts, one markup:
+     default (no JS)        steps stack, the finished sheet sits below them
+     .is-stacked (JS)       steps stack, each step gets its own sheet snapshot (<figure class="process__fig">)
+     .is-pin (JS, desktop)  .process__stage is pinned; the single sheet builds as you scroll
+   Motion rule: transform / opacity / stroke only. Only the pinned layout hides anything.
+   ========================================================================== */
+
+.process{
+  --row:clamp(50px,7.4vh,66px);          /* pinned list: height of one step row */
+  --num-w:clamp(1.75rem,2.2vw,2.25rem);
+  --sheet-bg:#FCFBF7;
+}
+
+/* ---------------------------------------------------------------- list (default = stacked) */
+.process__head{margin-bottom:clamp(32px,4.5vw,64px)}
+.process__head-body{display:flex;flex-direction:column;gap:var(--s4);max-width:52ch}
+.process__head-body > *{margin:0}
+.process__steps{border-top:1px solid var(--ln-2)}
+.process__step{
+  position:relative;
+  display:grid;grid-template-columns:var(--num-w) minmax(0,1fr);
+  column-gap:var(--s4);row-gap:var(--s3);align-items:baseline;
+  padding-block:clamp(28px,5vw,44px);
+  border-bottom:1px solid var(--ln);
+}
+.process__num{
+  grid-column:1;grid-row:1;
+  font-family:var(--sans);font-weight:500;font-size:1rem;line-height:1.2;
+  font-variant-numeric:tabular-nums lining-nums;
+  color:var(--fg-3);
+}
+.process__title{
+  grid-column:2;grid-row:1;
+  font-family:var(--display);font-weight:500;
+  font-size:clamp(1.25rem,1.7vw,1.5rem);line-height:1.2;letter-spacing:-.012em;
+  color:var(--fg);text-wrap:balance;margin:0;
+}
+.process__body{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:var(--s4)}
+.process__body p{color:var(--fg-2);font-size:1rem;line-height:1.62;max-width:52ch}
+.process__tags{display:flex;flex-wrap:wrap;column-gap:.4em;font-size:.875rem;line-height:1.5;color:var(--fg-3)}
+.process__tags li:not(:last-child)::after{content:",";margin-left:-.1em}
+.process__rail{display:none}
+
+/* no-JS: finished sheet below the list */
+.psheet{position:relative;isolation:isolate;margin:var(--s8) 0 0;max-width:760px}
+.psheet__frame{
+  position:relative;width:100%;aspect-ratio:4 / 3;
+  background:var(--sheet-bg);border:1px solid var(--ln-2);border-radius:0;color:var(--ink);
+}
+.psheet__svg{display:block;width:100%;height:100%;overflow:hidden}
+.psheet__cap{margin-top:var(--s3);font-size:.8125rem;font-weight:500;line-height:1.4;color:var(--fg-3)}
+
+/* JS found a stacked context: each step carries its own snapshot, the master sheet steps aside */
+.process.is-stacked .psheet{display:none}
+.process__fig{
+  grid-column:2;grid-row:3;margin:var(--s3) 0 0;position:relative;isolation:isolate;
+  container-type:inline-size;
+}
+.process__fig .psheet__frame{border-color:var(--ln-2)}
+@media (min-width:760px){
+  .process__step{grid-template-columns:var(--num-w) minmax(0,1fr) minmax(0,1.08fr);column-gap:clamp(20px,3vw,40px)}
+  .process__fig{grid-column:3;grid-row:1 / span 3;margin-top:0;align-self:start}
+}
+
+/* thin strokes thicken on small renders so they never vanish */
+.process__fig .psheet__svg{--sk:1}
+@container (max-width:560px){.psheet__svg{--sk:1.5}}
+@container (max-width:380px){.psheet__svg{--sk:2.1}}
+/* fine print is unreadable at small sizes — drop the text, keep the linework */
+@container (max-width:520px){.psheet__svg [data-fine] text,.psheet__svg text[data-fine]{display:none}}
+
+/* ---------------------------------------------------------------- the drawing sheet (SVG vocabulary) */
+.psheet__svg{--sk:1;color:var(--ink);font-family:var(--mono)}
+.ps-bg{fill:var(--sheet-bg)}
+.ps-bgfill{fill:var(--sheet-bg)}
+.ps-fill{fill:currentColor;stroke:none}
+.ln{fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:butt}
+.ps-bgfill.ln{fill:var(--sheet-bg)}
+.w06{stroke-width:calc(.6px * var(--sk))}  .w08{stroke-width:calc(.8px * var(--sk))}
+.w10{stroke-width:calc(1px * var(--sk))}   .w12{stroke-width:calc(1.2px * var(--sk))}
+.w14{stroke-width:calc(1.4px * var(--sk))} .w16{stroke-width:calc(1.6px * var(--sk))}
+.w20{stroke-width:2px} .w24{stroke-width:2.4px} .w26{stroke-width:2.6px} .w34{stroke-width:3.4px}
+.c-hvac{stroke:var(--c-hvac)} .c-elec{stroke:var(--c-elec)} .c-plumb{stroke:var(--c-plumb)} .c-fire{stroke:var(--c-fire)}
+
+.t{font-family:var(--mono);font-size:9px;letter-spacing:.05em;fill:currentColor}
+.t-lab{font-size:7.5px;letter-spacing:.16em;fill:#4b5a6d}
+.t-val{font-size:11.5px;font-weight:500;letter-spacing:.04em}
+.t-stat{letter-spacing:.08em}
+.t-title{font-size:11px;font-weight:500;letter-spacing:.08em}
+.t-bub{font-size:9.5px;font-weight:500}
+.t-zone{font-size:8px;letter-spacing:.16em;fill:rgba(10,22,34,.62)}
+.t-dim{font-size:8.5px;letter-spacing:.04em}
+.t-clash{font-size:8px;font-weight:500;fill:var(--orange-600);letter-spacing:.1em}
+.t-rev{fill:var(--orange-600);font-weight:500;font-size:9px}
+.axis{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:calc(.9px * var(--sk));stroke-dasharray:14 3 2 3}
+
+.zone{stroke:currentColor;stroke-width:calc(1px * var(--sk));fill:rgba(10,22,34,.035)}
+.zone--core{fill:rgba(10,22,34,.12)}
+.zone--plant{fill:rgba(10,22,34,.07)}
+
+.duct-o,.duct-i{fill:none;stroke-linejoin:miter}
+.duct-o{stroke:var(--c-hvac);stroke-width:9px}
+.duct-i{stroke:var(--sheet-bg);stroke-width:5.6px}
+
+.tagdot-elec{fill:var(--c-elec)} .tagdot-fire{fill:var(--c-fire)} .tagdot-hvac{fill:var(--c-hvac)} .tagdot-plumb{fill:var(--c-plumb)}
+.tick-hvac{stroke:var(--c-hvac)} .tick-elec{stroke:var(--c-elec)} .tick-plumb{stroke:var(--c-plumb)} .tick-fire{stroke:var(--c-fire)}
+
+.clash-ring{fill:rgba(229,83,28,.09);stroke:var(--orange);stroke-width:1.8px;stroke-dasharray:4 3}
+.ok-ring,.ok-tick{stroke:var(--ink)}
+.ok-ring{fill:var(--sheet-bg)}
+
+.cloud{fill:none;stroke:var(--orange);stroke-width:1.8px;stroke-linejoin:round}
+.rev-tri{fill:var(--sheet-bg);stroke:var(--orange);stroke-width:1.5px;stroke-linejoin:round}
+.stamp-o,.stamp-i{fill:none;stroke:var(--orange-600)}
+.stamp-o{stroke-width:2.4px} .stamp-i{stroke-width:.9px}
+.stamp-b{font-family:var(--mono);font-size:19px;font-weight:500;letter-spacing:.06em;fill:var(--orange-600)}
+.stamp-s{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.34em;fill:var(--orange-600)}
+.stamp--ab .stamp-o,.stamp--ab .stamp-i,.stamp--ab .stamp-tick{stroke:var(--ink)}
+.stamp--ab .stamp-b,.stamp--ab .stamp-s{fill:var(--ink)}
+.stamp--ab .stamp-tick{fill:none}
+
+/* timeline-owned / step-swapped pieces start invisible; GSAP (pinned) or the snapshot builder reveals them.
+   No JS => the FINAL state shows: only elements without data-to / data-tl are visible. */
+.psheet__svg [data-to],.psheet__svg [data-tl]{opacity:0}
+/* pinned layout: don't flash the finished sheet before the script has primed the first frame */
+html.js:not(.reduce) .process:not(.is-armed):not(.is-stacked) .psheet__svg{visibility:hidden}
+
+/* ==========================================================================
+   PINNED LAYOUT  (>= 1000px, motion OK, enough height)
+   ========================================================================== */
+.process.is-pin{padding-bottom:0}
+.process.is-pin .process__head{margin-bottom:0}
+.process.is-pin .process__stage{
+  height:100vh;height:100svh;
+  padding-top:calc(var(--header-h) + 14px);padding-bottom:clamp(18px,3vh,36px);
+  display:flex;align-items:center;
+}
+.process.is-pin .process__layout{
+  width:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:var(--col-gap);align-items:center;
+}
+.process.is-pin .process__list{grid-column:1 / span 5;position:relative;padding-left:26px}
+
+/* rail: hairline track + orange fill + one node per step (aligned to row centres) */
+.process.is-pin .process__rail{display:block;position:absolute;left:0;top:0;width:8px;height:calc(var(--row) * 5);pointer-events:none}
+.process__track,.process__fill{position:absolute;left:3px;top:calc(var(--row) * .5);height:calc(var(--row) * 4)}
+.process__track{width:1px;background:var(--ln-2)}
+.process__fill{width:2px;left:2.5px;background:var(--orange);transform-origin:50% 0;transform:scaleY(0);will-change:transform}
+.process__dot{
+  position:absolute;left:0;top:calc(var(--row) * (var(--i) + .5) - 4px);
+  width:8px;height:8px;border-radius:50%;
+  background:var(--paper);border:1px solid var(--fg-3);
+  transition:background-color .4s var(--ease),border-color .4s var(--ease);
+}
+.process__dot.is-on{background:var(--orange);border-color:var(--orange)}
+.process__dot.is-now{background:var(--orange);border-color:var(--orange)}
+
+.process.is-pin .process__steps{border:0;position:relative;padding-bottom:var(--detail-h,15.5rem)}
+.process.is-pin .process__step{
+  display:grid;grid-template-columns:var(--num-w) minmax(0,1fr);column-gap:var(--s3);align-items:baseline;align-content:center;
+  height:var(--row);padding:0;border:0;
+  position:static;                         /* so each .process__body is placed against .process__steps, not its own row */
+}
+.process.is-pin .process__num{color:var(--fg-3);transition:color .45s var(--ease)}
+.process.is-pin .process__title{
+  color:var(--fg-3);font-size:clamp(1.1rem,1.45vw,1.375rem);
+  transition:color .45s var(--ease);
+}
+.process.is-pin .process__step.is-done .process__num{color:var(--fg-2)}
+.process.is-pin .process__step.is-done .process__title{color:var(--fg-2)}
+.process.is-pin .process__step.is-active .process__num{color:var(--fg)}
+.process.is-pin .process__step.is-active .process__title{color:var(--fg)}
+
+/* detail slot: every step's body lives in the same spot under the list; only the active one shows */
+.process.is-pin .process__body{
+  position:absolute;left:0;right:0;top:calc(var(--row) * 5 + 22px);
+  grid-column:auto;grid-row:auto;
+  padding-top:var(--s4);border-top:1px solid var(--ln-2);
+  opacity:0;translate:0 10px;pointer-events:none;
+  transition:opacity .45s var(--ease-out),translate .6s var(--ease-out);
+}
+.process.is-pin .process__step.is-active .process__body{opacity:1;translate:0 0;pointer-events:auto;transition-delay:.12s}
+.process.is-pin .process__body p{max-width:46ch}
+
+.process.is-pin .psheet{grid-column:6 / -1;margin:0;max-width:none}
+.process.is-pin .psheet__frame{
+  width:min(100%,calc((100svh - var(--header-h) - 120px) * 1.3333));
+}
+.process.is-pin .psheet__cap{margin-top:var(--s3)}
+
+/* ---------------------------------------------------------------- narrow stacked tweaks */
+@media (max-width:759.98px){
+  .process{--num-w:1.75rem}
+  .process__step{column-gap:var(--s3)}
+}
+@media (prefers-reduced-motion:reduce){
+  .process__dot,.process__title,.process__num,.process__body{transition:none!important}
+}

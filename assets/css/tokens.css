@@ -1,0 +1,75 @@
+/* ==========================================================================
+   tokens.css — Prolific MEP v2 · professional engineering consultancy
+   Single source of truth. Consume, never redefine (see docs/DESIGN.md §2).
+   ========================================================================== */
+:root{
+  /* surfaces */
+  --ink:#0A1622; --ink-2:#0D1C2C; --ink-3:#122a40;
+  --paper:#F4F1EA; --paper-2:#ECE6D9; --paper-3:#E3DCCB; --white:#fff;
+  /* brand */
+  --orange:#E5531C; --orange-600:#c8440f; --orange-300:#f6a884;
+  --orange-700:#a63608;            /* extra: AA-safe orange for small TEXT on paper */
+  /* discipline layer colours (drawing-layer convention) — use ONLY to mean that discipline */
+  --c-hvac:#2FA6BD; --c-elec:#E9A820; --c-plumb:#3FA06A; --c-fire:#D8402F; --c-elv:#7E97B5; --c-ind:#B9835A;
+  /* text */
+  --tx:#0A1622; --tx-2:#46566a; --tx-3:#6b7a8d;
+  --tx-inv:#EEF2F6; --tx-inv-2:rgba(238,242,246,.68); --tx-inv-3:rgba(238,242,246,.44);
+  /* lines */
+  --line:rgba(10,22,34,.12); --line-2:rgba(10,22,34,.22);
+  --line-inv:rgba(238,242,246,.14); --line-inv-2:rgba(238,242,246,.08);
+  /* type — Bricolage Grotesque (display) · Instrument Sans (body) · IBM Plex Mono (data only) */
+  --display:"Bricolage Grotesque","Bricolage Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sans:"Instrument Sans","Instrument Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* fluid scale (size / weight / tracking / line-height) */
+  --fs-hero:clamp(2.75rem,5.6vw,4.75rem);   --fw-display:500; --tr-hero:-.03em;   --lh-hero:1.02;
+  --fs-h1:clamp(2.25rem,4.2vw,3.5rem);      --tr-h1:-.025em;                      --lh-h1:1.06;
+  --fs-h2:clamp(1.75rem,2.9vw,2.5rem);      --tr-h2:-.02em;                       --lh-h2:1.12;
+  --fs-h3:clamp(1.25rem,1.7vw,1.5rem);      --tr-h3:-.012em;                      --lh-h3:1.25;
+  --fs-lede:clamp(1.0625rem,1.3vw,1.1875rem); --tr-lede:-.005em;                  --lh-lede:1.55;
+  --fs-body:1rem;                           --tr-body:-.003em;                    --lh-body:1.6;
+  --fs-small:.875rem;
+  --fs-label:.8125rem;                      --tr-label:.01em;                     --lh-label:1.4;
+  /* space (8px base) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:144px;
+  --section-y:clamp(72px,9vw,120px);          /* default */
+  --section-y-lg:clamp(96px,12vw,168px);      /* statement / hero-adjacent sections */
+  --section-y-sm:clamp(48px,6vw,80px);        /* list / tight sections */
+  --gut:clamp(20px,5vw,56px);
+  --container:1200px; --container-wide:1440px; --prose:68ch;
+  /* radius: surfaces 0; controls 2px; pills only on buttons / chips / glass bars */
+  --r:2px; --r-pill:999px;
+  /* motion */
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-in-out:cubic-bezier(.76,0,.24,1);
+  --header-h:68px;
+
+  /* ----------------------------------------------------------------------
+     Foundation extras (additive — they never replace the tokens above)
+     ---------------------------------------------------------------------- */
+  --col-gap:clamp(16px,2vw,32px);
+  --z-float:80; --z-menu:90; --z-header:100; --z-skip:200; --z-cursor:9999;
+
+  /* Surface-adaptive aliases. Every .section--* modifier re-points these, so
+     any child that uses var(--fg) / var(--ln) … works on ANY surface.       */
+  --bg:var(--paper);
+  --fg:var(--tx);                 /* primary text */
+  --fg-2:var(--tx-2);             /* secondary text (AA on surface) */
+  --fg-3:#58677a;                 /* tertiary text — AA-safe (>=4.5:1) on paper/paper-2 */
+  --ln:var(--line);               /* hairline */
+  --ln-2:var(--line-2);           /* stronger hairline */
+  --em:currentColor;              /* legacy alias: headline emphasis is no longer coloured */
+  --accent-text:var(--orange-700);/* orange used as small TEXT */
+  --card-bg:#FAF8F3;              /* flat tone shift for tiles / cards on this surface (no glass, no shadow) */
+  --grid-minor:rgba(10,22,34,.045);
+  --grid-major:rgba(10,22,34,.09);
+  /* button wipe colours (re-pointed per surface) */
+  --btn-wipe:var(--ink); --btn-wipe-fg:var(--paper);
+}
+
+/* Metric-matched system fallbacks (measured from the real fonts) so the swap barely moves layout */
+@font-face{font-family:"Bricolage Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica Neue"),local("Helvetica");
+  size-adjust:107%;ascent-override:87%;descent-override:25%;line-gap-override:0%}
+@font-face{font-family:"Instrument Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica Neue"),local("Helvetica");
+  size-adjust:103.5%;ascent-override:93.7%;descent-override:24.2%;line-gap-override:0%}

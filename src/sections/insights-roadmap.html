@@ -1,0 +1,126 @@
+<!-- INSIGHTS · research roadmap. A plain table: one row per domain, text status only (Published / Planned).
+     Topic lists are v1's. Detail rows are visible without JS; insights.js makes them collapsible. -->
+<section class="section section--paper-2 ins-road" id="roadmap" data-theme="light" aria-labelledby="ins-road-title">
+  <div class="container">
+    <div class="ins-road__head">
+      <h2 class="h2" id="ins-road-title" data-split="lines">Research roadmap</h2>
+      <p class="lede" data-reveal="up">We publish across eight domains. Published topics link to the note; the rest are planned.</p>
+    </div>
+
+    <div class="ins-reg-wrap" data-reveal="up">
+      <table class="ins-reg" id="ins-reg">
+        <caption class="sr-only">Research roadmap: eight engineering domains with the number of published and planned topics in each. Expand a row for the topic list.</caption>
+        <thead>
+          <tr><th scope="col">Domain</th><th scope="col">Published</th><th scope="col">Planned</th><th scope="col">Series</th></tr>
+        </thead>
+        <tbody>
+          <tr class="ins-reg__row" id="reg-dc">
+            <th scope="row" class="ins-reg__dom" data-label="Domain">
+              <button class="ins-reg__tog" type="button" aria-expanded="true" aria-controls="regd-dc" hidden><span>Data Centre Cooling &amp; AI Infrastructure</span><i aria-hidden="true"></i></button>
+              <span class="ins-reg__name">Data Centre Cooling &amp; AI Infrastructure</span>
+              <span class="ins-reg__desc">The cooling revolution driven by AI rack densities and hyperscale build-out.</span>
+            </th>
+            <td class="ins-reg__n" data-label="Published">4</td>
+            <td class="ins-reg__n" data-label="Planned">6</td>
+            <td class="ins-reg__s" data-label="Series">30+ topics</td>
+          </tr>
+          <tr class="ins-reg__detail" id="regd-dc">
+            <td colspan="4"><div class="ins-detail"><div><p class="ins-detail__h">Published (4)</p><ul class="ins-topics"><li><a href="insights/air-vs-liquid-cooling-ai-data-centers.html">Air vs liquid cooling for AI data centres</a></li><li><a href="insights/direct-to-chip-immersion-cooling.html">Direct-to-chip &amp; immersion cooling</a></li><li><a href="insights/ai-optimised-data-center-cooling.html">AI-optimised cooling: RL &amp; digital twins</a></li><li><a href="insights/insight-data-centre-cooling.html">Cooling the modern data centre (PUE)</a></li></ul></div><div><p class="ins-detail__h">Planned (6)</p><ul class="ins-topics ins-topics--plan"><li>Hot-aisle vs cold-aisle containment</li><li>CRAH vs CRAC systems</li><li>Single-phase vs two-phase cooling</li><li>Cooling NVIDIA GB200-class clusters</li><li>Waste-heat recovery from AI infrastructure</li><li>Water consumption in data centres</li></ul></div></div></td>
+          </tr>
+          <tr class="ins-reg__row" id="reg-power">
+            <th scope="row" class="ins-reg__dom" data-label="Domain">
+              <button class="ins-reg__tog" type="button" aria-expanded="true" aria-controls="regd-power" hidden><span>Power, Grid &amp; Electrical Infrastructure</span><i aria-hidden="true"></i></button>
+              <span class="ins-reg__name">Power, Grid &amp; Electrical Infrastructure</span>
+              <span class="ins-reg__desc">How AI is rewriting electrical design from the rack to the national grid.</span>
+            </th>
+            <td class="ins-reg__n" data-label="Published">2</td>
+            <td class="ins-reg__n" data-label="Planned">6</td>
+            <td class="ins-reg__s" data-label="Series">20+ topics</td>
+          </tr>
+          <tr class="ins-reg__detail" id="regd-power">
+            <td colspan="4"><div class="ins-detail"><div><p class="ins-detail__h">Published (2)</p><ul class="ins-topics"><li><a href="insights/power-infrastructure-ai-data-centers.html">Power infrastructure for AI data centres</a></li><li><a href="insights/insight-backup-power.html">Backup power: DG, UPS &amp; the line between</a></li></ul></div><div><p class="ins-detail__h">Planned (6)</p><ul class="ins-topics ins-topics--plan"><li>N+1 vs 2N redundancy explained</li><li>400V DC vs AC distribution</li><li>Will AI destabilise the grid?</li><li>Microgrids &amp; battery storage for data centres</li><li>Power factor &amp; harmonics</li><li>Busway systems in data centres</li></ul></div></div></td>
+          </tr>
+          <tr class="ins-reg__row" id="reg-corr">
+            <th scope="row" class="ins-reg__dom" data-label="Domain">
+              <button class="ins-reg__tog" type="button" aria-expanded="true" aria-controls="regd-corr" hidden><span>Corrosion &amp; Water Systems</span><i aria-hidden="true"></i></button>
+              <span class="ins-reg__name">Corrosion &amp; Water Systems</span>
+              <span class="ins-reg__desc">Underserved corrosion engineering, for HVAC loops and liquid-cooled infrastructure.</span>
+            </th>
+            <td class="ins-reg__n" data-label="Published">2</td>
+            <td class="ins-reg__n" data-label="Planned">5</td>
+            <td class="ins-reg__s" data-label="Series">15+ topics</td>
+          </tr>
+          <tr class="ins-reg__detail" id="regd-corr">
+            <td colspan="4"><div class="ins-detail"><div><p class="ins-detail__h">Published (2)</p><ul class="ins-topics"><li><a href="insights/copper-corrosion-chilled-water.html">Copper corrosion in chilled-water systems</a></li><li><a href="insights/insight-pipe-sizing.html">Pump head &amp; pipe sizing</a></li></ul></div><div><p class="ins-detail__h">Planned (5)</p><ul class="ins-topics ins-topics--plan"><li>Galvanic corrosion in HVAC systems</li><li>Water chemistry &amp; the Langelier Index</li><li>Biofouling &amp; microbially-influenced corrosion</li><li>Corrosion in liquid-cooling loops</li><li>AI-based corrosion prediction</li></ul></div></div></td>
+          </tr>
+          <tr class="ins-reg__row" id="reg-hvac">
+            <th scope="row" class="ins-reg__dom" data-label="Domain">
+              <button class="ins-reg__tog" type="button" aria-expanded="true" aria-controls="regd-hvac" hidden><span>HVAC Design &amp; Fundamentals</span><i aria-hidden="true"></i></button>
+              <span class="ins-reg__name">HVAC Design &amp; Fundamentals</span>
+              <span class="ins-reg__desc">The everyday engineering of comfort, air quality and energy.</span>
+            </th>
+            <td class="ins-reg__n" data-label="Published">4</td>
+            <td class="ins-reg__n" data-label="Planned">5</td>
+            <td class="ins-reg__s" data-label="Series">40+ topics</td>
+          </tr>
+          <tr class="ins-reg__detail" id="regd-hvac">
+            <td colspan="4"><div class="ins-detail"><div><p class="ins-detail__h">Published (4)</p><ul class="ins-topics"><li><a href="insights/insight-duct-sizing.html">How to size HVAC ducts correctly</a></li><li><a href="insights/insight-hvac-mistakes.html">10 common HVAC design mistakes</a></li><li><a href="insights/insight-vav-vs-vrf.html">VAV vs VRF systems</a></li><li><a href="insights/insight-igbc-griha.html">Designing for IGBC &amp; GRIHA</a></li></ul></div><div><p class="ins-detail__h">Planned (5)</p><ul class="ins-topics ins-topics--plan"><li>VRF vs chilled-water systems</li><li>Cooling-load calculation explained</li><li>Static-pressure optimisation</li><li>Reducing noise in HVAC systems</li><li>AHU selection guide</li></ul></div></div></td>
+          </tr>
+          <tr class="ins-reg__row" id="reg-fire">
+            <th scope="row" class="ins-reg__dom" data-label="Domain">
+              <button class="ins-reg__tog" type="button" aria-expanded="true" aria-controls="regd-fire" hidden><span>Fire, Life-Safety &amp; Plumbing</span><i aria-hidden="true"></i></button>
+              <span class="ins-reg__name">Fire, Life-Safety &amp; Plumbing</span>
+              <span class="ins-reg__desc">Protecting lives and assets, to NBC and NFPA.</span>
+            </th>
+            <td class="ins-reg__n" data-label="Published">2</td>
+            <td class="ins-reg__n" data-label="Planned">4</td>
+            <td class="ins-reg__s" data-label="Series">15+ topics</td>
+          </tr>
+          <tr class="ins-reg__detail" id="regd-fire">
+            <td colspan="4"><div class="ins-detail"><div><p class="ins-detail__h">Published (2)</p><ul class="ins-topics"><li><a href="insights/insight-nbc-vs-nfpa.html">NBC vs NFPA: fire design</a></li><li><a href="insights/insight-stairwell-pressurisation.html">Stairwell pressurisation explained</a></li></ul></div><div><p class="ins-detail__h">Planned (4)</p><ul class="ins-topics ins-topics--plan"><li>Fire-pump sizing</li><li>Wet vs dry sprinkler systems</li><li>Water hammer in plumbing</li><li>Greywater &amp; rainwater systems</li></ul></div></div></td>
+          </tr>
+          <tr class="ins-reg__row" id="reg-smart">
+            <th scope="row" class="ins-reg__dom" data-label="Domain">
+              <button class="ins-reg__tog" type="button" aria-expanded="true" aria-controls="regd-smart" hidden><span>Smart Buildings, BIM &amp; Energy</span><i aria-hidden="true"></i></button>
+              <span class="ins-reg__name">Smart Buildings, BIM &amp; Energy</span>
+              <span class="ins-reg__desc">Digital engineering: coordination, automation and optimisation.</span>
+            </th>
+            <td class="ins-reg__n" data-label="Published">3</td>
+            <td class="ins-reg__n" data-label="Planned">4</td>
+            <td class="ins-reg__s" data-label="Series">20+ topics</td>
+          </tr>
+          <tr class="ins-reg__detail" id="regd-smart">
+            <td colspan="4"><div class="ins-detail"><div><p class="ins-detail__h">Published (3)</p><ul class="ins-topics"><li><a href="insights/insight-mep-coordination.html">Why MEP coordination decides a project</a></li><li><a href="insights/insight-boq-automation.html">From BOQ by hand to automated quantities</a></li><li><a href="insights/insight-hvac-energy-casestudy.html">HVAC energy optimisation case study</a></li></ul></div><div><p class="ins-detail__h">Planned (4)</p><ul class="ins-topics ins-topics--plan"><li>Digital twins for smart buildings</li><li>Occupancy-aware ventilation</li><li>AI-enabled BIM coordination</li><li>Predictive HVAC maintenance</li></ul></div></div></td>
+          </tr>
+          <tr class="ins-reg__row" id="reg-sec">
+            <th scope="row" class="ins-reg__dom" data-label="Domain">
+              <button class="ins-reg__tog" type="button" aria-expanded="true" aria-controls="regd-sec" hidden><span>Security, CCTV &amp; ELV</span><i aria-hidden="true"></i></button>
+              <span class="ins-reg__name">Security, CCTV &amp; ELV</span>
+              <span class="ins-reg__desc">The surveillance and low-voltage systems behind a safe building.</span>
+            </th>
+            <td class="ins-reg__n" data-label="Published">1</td>
+            <td class="ins-reg__n" data-label="Planned">4</td>
+            <td class="ins-reg__s" data-label="Series">12+ topics</td>
+          </tr>
+          <tr class="ins-reg__detail" id="regd-sec">
+            <td colspan="4"><div class="ins-detail"><div><p class="ins-detail__h">Published (1)</p><ul class="ins-topics"><li><a href="insights/cctv-storage-bandwidth.html">Sizing CCTV storage &amp; bandwidth</a></li></ul></div><div><p class="ins-detail__h">Planned (4)</p><ul class="ins-topics ins-topics--plan"><li>AI video-analytics infrastructure</li><li>Designing security control rooms</li><li>PoE &amp; surveillance networks</li><li>Cooling for surveillance rooms</li></ul></div></div></td>
+          </tr>
+          <tr class="ins-reg__row" id="reg-ind">
+            <th scope="row" class="ins-reg__dom" data-label="Domain">
+              <button class="ins-reg__tog" type="button" aria-expanded="true" aria-controls="regd-ind" hidden><span>Industrial, Cleanroom &amp; Cold Storage</span><i aria-hidden="true"></i></button>
+              <span class="ins-reg__name">Industrial, Cleanroom &amp; Cold Storage</span>
+              <span class="ins-reg__desc">High-value niches: factories, fabs, pharma and logistics.</span>
+            </th>
+            <td class="ins-reg__n" data-label="Published">0</td>
+            <td class="ins-reg__n" data-label="Planned">6</td>
+            <td class="ins-reg__s" data-label="Series">25+ topics</td>
+          </tr>
+          <tr class="ins-reg__detail" id="regd-ind">
+            <td colspan="4"><div class="ins-detail"><div><p class="ins-detail__h">Published (0)</p><p class="ins-topics__none">Nothing published yet in this domain.</p></div><div><p class="ins-detail__h">Planned (6)</p><ul class="ins-topics ins-topics--plan"><li>Cold-storage HVAC design</li><li>Cleanroom pressure cascading</li><li>Battery / EV factory ventilation</li><li>Semiconductor fab HVAC</li><li>Warehouse smoke control</li><li>Pharmaceutical GMP HVAC</li></ul></div></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ins-road__ctl"><button class="link-arrow" type="button" id="ins-reg-all" hidden>Collapse all rows</button></p>
+  </div>
+</section>

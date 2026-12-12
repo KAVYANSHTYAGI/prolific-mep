@@ -1,0 +1,210 @@
+<!-- CONTACT · enquiry form + details
+     Left (cols 1-7): H2, form. Right (cols 9-12): direct lines, WhatsApp, map.
+     Both columns start on the same hairline. One left edge (col 1) for everything in the left column.
+
+     BACKEND (none yet): the form is a pluggable handler (assets/js/sections/contact.js).
+       <form data-endpoint="">      empty  -> opens the visitor's email app (mailto:) with the enquiry filled in
+       <form data-endpoint="https://formspree.io/f/XXXX">   Formspree / Web3Forms / any POST endpoint -> real fetch()
+       data-format="formdata" (default, supports file attachments) | "json" (attachments sent as name/size only)
+     Web3Forms needs a hidden <input name="access_key"> inside the form. Honeypot field is "_gotcha". -->
+<section class="section section--paper ct-main" id="enquiry" data-theme="light" aria-labelledby="ct-form-h">
+  <div class="container">
+    <div class="ct-split">
+
+      <!-- ====== LEFT: enquiry ====== -->
+      <div class="ct-formcol">
+        <h2 class="h2 ct-h" id="ct-form-h" data-split="lines">Send an enquiry</h2>
+        <p class="lede ct-lede" data-reveal="up">Give us the essentials and we will take it from there. All fields are required unless marked optional.</p>
+
+        <div class="ct-formwrap" data-reveal="up">
+          <form id="enquiry-form" class="ct-form" method="post" action="#" novalidate data-endpoint="" data-format="formdata" aria-labelledby="ct-form-h">
+
+            <div class="ct-summary" id="ct-summary" role="group" aria-labelledby="ct-summary-h" tabindex="-1" hidden>
+              <h3 class="ct-summary__h" id="ct-summary-h"></h3>
+              <ul class="ct-summary__list"></ul>
+            </div>
+
+            <div class="ct-grid">
+
+              <div class="ct-field">
+                <label class="ct-label" for="f-name">Full name</label>
+                <input class="ct-input" id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+                <p class="ct-err" id="f-name-err" aria-live="polite"></p>
+              </div>
+
+              <div class="ct-field">
+                <label class="ct-label" for="f-company">Company / organisation <span class="ct-opt">Optional</span></label>
+                <input class="ct-input" id="f-company" name="company" type="text" autocomplete="organization">
+              </div>
+
+              <div class="ct-field">
+                <label class="ct-label" for="f-email">Email</label>
+                <input class="ct-input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+                <p class="ct-err" id="f-email-err" aria-live="polite"></p>
+              </div>
+
+              <div class="ct-field">
+                <label class="ct-label" for="f-phone">Phone <span class="ct-opt">Optional</span></label>
+                <input class="ct-input" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err">
+                <p class="ct-err" id="f-phone-err" aria-live="polite"></p>
+              </div>
+
+              <div class="ct-field">
+                <label class="ct-label" for="f-type">Project type</label>
+                <div class="ct-select">
+                  <select class="ct-input" id="f-type" name="project_type" required aria-describedby="f-type-err">
+                    <option value="">Select a discipline&hellip;</option>
+                    <option>Full MEP (all disciplines)</option>
+                    <option>HVAC</option>
+                    <option>Electrical</option>
+                    <option>Plumbing &amp; PHE</option>
+                    <option>Fire protection</option>
+                    <option>ELV / BMS</option>
+                    <option>Industrial &amp; process piping</option>
+                    <option>Software / LISP toolkit</option>
+                    <option>Other / not sure yet</option>
+                  </select>
+                </div>
+                <p class="ct-err" id="f-type-err" aria-live="polite"></p>
+              </div>
+
+              <div class="ct-field">
+                <label class="ct-label" for="f-building">Building type <span class="ct-opt">Optional</span></label>
+                <div class="ct-select">
+                  <select class="ct-input" id="f-building" name="building_type">
+                    <option value="">Select&hellip;</option>
+                    <option>Healthcare / Hospital</option>
+                    <option>Hospitality / Hotel</option>
+                    <option>Residential / Housing</option>
+                    <option>Mixed-use development</option>
+                    <option>IT park / Office</option>
+                    <option>Industrial / Factory</option>
+                    <option>Cinema / Auditorium</option>
+                    <option>Retail / Commercial</option>
+                    <option>Institutional / Education</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="ct-field">
+                <label class="ct-label" for="f-area">Approximate area <span class="ct-opt">Optional</span></label>
+                <input class="ct-input" id="f-area" name="area" type="text" autocomplete="off" aria-describedby="f-area-hint">
+                <p class="ct-hint" id="f-area-hint">Built-up area, in sq.ft or sq.m.</p>
+              </div>
+
+              <div class="ct-field">
+                <label class="ct-label" for="f-location">Project location <span class="ct-opt">Optional</span></label>
+                <input class="ct-input" id="f-location" name="location" type="text" autocomplete="off" aria-describedby="f-location-hint">
+                <p class="ct-hint" id="f-location-hint">City or site.</p>
+              </div>
+
+              <div class="ct-field ct-field--full">
+                <label class="ct-label" for="f-message">Tell us about the project</label>
+                <textarea class="ct-input ct-textarea" id="f-message" name="message" rows="6" maxlength="4000" required aria-describedby="f-message-hint f-message-err"></textarea>
+                <p class="ct-hint" id="f-message-hint">Scope, stage of design, timeline, and anything else we should know.</p>
+                <p class="ct-err" id="f-message-err" aria-live="polite"></p>
+              </div>
+
+              <!-- ---- file upload: drag-and-drop zone + button ---- -->
+              <div class="ct-field ct-field--full ct-upload" role="group" aria-labelledby="f-files-label">
+                <span class="ct-label" id="f-files-label">Attach drawings <span class="ct-opt">Optional</span></span>
+                <div class="ct-drop" data-drop>
+                  <svg class="ct-drop__ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
+                  <div class="ct-drop__txt">
+                    <p class="ct-drop__lead">Drag drawings here, or</p>
+                    <p class="ct-hint" id="f-files-hint">PDF, DWG, JPG, PNG or ZIP. Up to 25&nbsp;MB each, up to 10 files.</p>
+                  </div>
+                  <button class="btn btn--ghost" type="button" data-pick aria-describedby="f-files-hint">Choose files</button>
+                  <input id="f-files" type="file" multiple accept=".pdf,.dwg,.jpg,.jpeg,.png,.zip" hidden tabindex="-1">
+                </div>
+                <ul class="ct-files" id="f-files-list" aria-label="Selected files" hidden></ul>
+                <p class="ct-err" id="f-files-err" aria-live="polite"></p>
+                <p class="sr-only" id="f-files-status" role="status"></p>
+              </div>
+
+              <!-- honeypot: real people never see or tab to this; bots fill it. Name matches Formspree's _gotcha. -->
+              <div class="ct-hp" aria-hidden="true">
+                <label>Leave this field empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+              </div>
+              <input type="hidden" name="_subject" value="New enquiry from the Prolific MEP website">
+
+              <div class="ct-field ct-field--full ct-consent">
+                <label class="ct-check" for="f-consent">
+                  <input class="ct-checkbox" type="checkbox" id="f-consent" name="consent" value="yes" required aria-describedby="f-consent-err">
+                  <span>I agree that Prolific MEP Consultant may use these details, and any files I attach, to reply to my enquiry.</span>
+                </label>
+                <p class="ct-err" id="f-consent-err" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="ct-alert" id="ct-alert" role="alert" hidden></div>
+
+            <div class="ct-submit-row">
+              <button class="btn btn--primary btn--lg ct-submit" type="submit">
+                <span class="ct-submit__label">Send enquiry</span>
+                <span class="btn__arrow" aria-hidden="true"></span>
+                <span class="ct-spinner" aria-hidden="true"></span>
+              </button>
+              <p class="ct-note">We typically respond within one business day.</p>
+            </div>
+            <p class="sr-only" id="ct-status" role="status"></p>
+            <noscript><p class="ct-alert ct-alert--static">This form needs JavaScript. Please email or call us instead, using the details alongside.</p></noscript>
+          </form>
+
+          <!-- honest success state: shown by contact.js after a successful send -->
+          <div class="ct-success" id="ct-success" tabindex="-1" role="group" aria-labelledby="ct-success-h" hidden>
+            <h3 class="ct-success__h" id="ct-success-h">Thank you<span data-success-name></span>.</h3>
+            <p class="ct-success__p" data-when="live">Your enquiry is with the design desk<span data-success-files></span>. We typically respond within one business day. If it is urgent, call <a class="link-u" href="tel:+911204560670">+91 120 4560670</a> or message us on WhatsApp.</p>
+            <p class="ct-success__p" data-when="mailto" hidden>Your email app should now be opening with the enquiry written out and addressed to <a class="link-u" href="mailto:Prolificconsulting1@gmail.com">Prolificconsulting1@gmail.com</a>. Press send there to complete it, and attach any drawings to that email. Nothing has been sent yet. If no email app opened, write to us at that address or call <a class="link-u" href="tel:+911204560670">+91 120 4560670</a>.</p>
+            <dl class="ct-success__sum" data-success-sum></dl>
+            <div class="cluster">
+              <button class="btn btn--ghost" type="button" data-again>Send another enquiry</button>
+              <a class="link-arrow" href="projects.html">See our work <span class="btn__arrow" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== RIGHT: details ====== -->
+      <aside class="ct-aside" aria-label="Contact details">
+        <h2 class="h3 ct-aside__h">Direct lines</h2>
+
+        <dl class="ct-details" data-stagger="0.08">
+          <div class="ct-row" data-reveal="up">
+            <dt><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>Call</dt>
+            <dd><a class="ct-big" href="tel:+911204560670">+91 120 4560670</a><small>Office landline. Mon&ndash;Sat, 10:00&ndash;18:30 IST (indicative hours)</small></dd>
+          </div>
+          <div class="ct-row" data-reveal="up">
+            <dt><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>Email</dt>
+            <dd><a class="link-u" href="mailto:Prolificconsulting1@gmail.com">Prolificconsulting1@gmail.com</a></dd>
+          </div>
+          <div class="ct-row" data-reveal="up">
+            <dt><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Visit the studio</dt>
+            <dd><address>Office No. 3331, Third Floor,<br>Angel Mega Mall, CK-1,<br>Kaushambi, Ghaziabad, UP</address><a class="link-arrow" href="https://maps.google.com/?q=Angel+Mega+Mall+Kaushambi+Ghaziabad" target="_blank" rel="noopener">Open in Maps<span class="sr-only"> (opens in a new tab)</span> <span class="btn__arrow btn__arrow--ur" aria-hidden="true"></span></a></dd>
+          </div>
+          <div class="ct-row" data-reveal="up">
+            <dt>Overseas</dt>
+            <dd>We have delivered projects in India, Nepal and Nigeria, and work with overseas clients.</dd>
+          </div>
+        </dl>
+
+        <div class="ct-wa" data-reveal="up">
+          <svg class="ct-wa__ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          <h3 class="ct-wa__h">WhatsApp</h3>
+          <p class="ct-wa__p">Send your brief or drawings directly for a first conversation.</p>
+          <a class="btn btn--paper" href="https://wa.me/919958699330?text=Hi%20Prolific%20MEP%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp<span class="sr-only"> (opens in a new tab)</span> <span class="btn__arrow" aria-hidden="true"></span></a>
+        </div>
+
+        <figure class="ct-map" data-reveal="up">
+          <div class="ct-map__frame" data-map>
+            <iframe title="Map: Prolific MEP Consultant, Angel Mega Mall, Kaushambi, Ghaziabad" src="https://www.google.com/maps?q=Angel+Mega+Mall+Kaushambi+Ghaziabad&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <span class="ct-map__hint" aria-hidden="true">Click to explore</span>
+          </div>
+          <figcaption class="ct-map__cap">Angel Mega Mall, Kaushambi</figcaption>
+        </figure>
+      </aside>
+
+    </div>
+  </div>
+</section>

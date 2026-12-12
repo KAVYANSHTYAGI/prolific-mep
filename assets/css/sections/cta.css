@@ -1,0 +1,42 @@
+/* ==========================================================================
+   cta.css — closing orange block
+   Contrast: ink (#0A1622) on orange (#E5531C) = 4.85:1 (AA). Flat: no linework, no gradients.
+   ========================================================================== */
+
+.cta{padding-block:clamp(88px,11vw,168px) clamp(80px,10vw,144px)}
+
+.cta__inner{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+
+.cta__title{
+  margin:0 0 clamp(20px,2.6vw,32px);max-width:14em;
+  font-family:var(--display);font-weight:500;color:var(--fg);
+  font-size:clamp(2.75rem,5.6vw,4.75rem);line-height:1.02;letter-spacing:-.03em;text-wrap:balance;
+}
+.cta__sub{
+  max-width:46ch;margin:0 0 clamp(28px,3.4vw,44px);
+  font-size:clamp(1.0625rem,1.3vw,1.1875rem);line-height:1.55;font-weight:500;color:var(--fg);
+}
+.cta__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4) clamp(24px,3vw,40px)}
+
+/* the one button: ink on orange, with a paper wipe (the stock ink wipe would be orange-on-orange) */
+.cta .btn--ink{--btn-bg:var(--ink);--btn-fg:var(--tx-inv);--btn-bd:var(--ink)}
+.cta .btn--ink::before{background:var(--paper)}
+.cta .btn--ink:hover,.cta .btn--ink:focus-visible{color:var(--ink);border-color:var(--ink)}
+
+/* quiet secondary link: ink text, underline on hover */
+.cta__wa{
+  display:inline-flex;align-items:center;gap:.5em;min-height:44px;
+  font-size:1rem;font-weight:500;color:var(--fg);
+  text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.25em;
+  transition:text-decoration-color .3s var(--ease);
+}
+.cta__wa:hover,.cta__wa:focus-visible{text-decoration-color:currentColor}
+.cta__wa .btn__arrow{width:1em;height:1em}
+
+/* selection must stay visible on an orange surface */
+.cta ::selection{background:var(--ink);color:var(--paper)}
+
+@media (max-width:599.98px){
+  .cta .btn--ink{width:100%}
+  .cta__title{font-size:clamp(2.25rem,11vw,3rem)}
+}

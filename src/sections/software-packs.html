@@ -1,0 +1,237 @@
+<!-- SOFTWARE · packs. Pack explorer: WAI-ARIA tablist (vertical on desktop, horizontal strip on mobile).
+     Fire is selected by default (animated SPRAUTO2 drawing). Figures are inline SVG; discipline colour appears
+     only inside the drawings. Prices: v1's INR figures with v1's approximate USD, USD shown first.
+     Behaviour: assets/js/sections/software-page.js -->
+<section class="section section--paper swp-packs" id="packs" data-theme="light" aria-labelledby="swp-packs-title">
+  <div class="container">
+    <div class="swp-packs__head">
+      <h2 class="h2" id="swp-packs-title" data-split="lines">Four discipline packs</h2>
+      <p class="lede" data-reveal="up">Every pack is AutoLISP the studio already runs on live projects. Most commands ask only for a size, an area or a couple of points, then draw, size or calculate.</p>
+    </div>
+
+    <div class="swp-pk" id="swp-pk">
+      <div class="swp-pk__rail">
+        <div class="swp-pk__tabs" role="tablist" aria-label="Discipline packs" aria-orientation="vertical">
+        <button class="swp-tab" role="tab" id="tab-fire" type="button" aria-selected="true" aria-controls="panel-fire" tabindex="0">
+          <span class="swp-tab__name">Fire Protection</span>
+          <span class="swp-tab__meta">Auto sprinkler piping</span>
+        </button>
+        <button class="swp-tab" role="tab" id="tab-hvac" type="button" aria-selected="false" aria-controls="panel-hvac" tabindex="-1">
+          <span class="swp-tab__name">HVAC &amp; Ventilation</span>
+          <span class="swp-tab__meta">15+ commands</span>
+        </button>
+        <button class="swp-tab" role="tab" id="tab-plumbing" type="button" aria-selected="false" aria-controls="panel-plumbing" tabindex="-1">
+          <span class="swp-tab__name">Plumbing &amp; PHE</span>
+          <span class="swp-tab__meta">10+ commands</span>
+        </button>
+        <button class="swp-tab" role="tab" id="tab-electrical" type="button" aria-selected="false" aria-controls="panel-electrical" tabindex="-1">
+          <span class="swp-tab__name">Electrical &amp; ELV</span>
+          <span class="swp-tab__meta">15+ commands</span>
+        </button>
+        </div>
+        <p class="swp-pk__more">Plus 60+ drafting helpers for numbering, counting, areas, layers, viewports and dimensioning, listed in the <a class="link-u" href="toolkit.html#utilities">command reference</a>.</p>
+      </div>
+      <div class="swp-pk__stage" id="swp-stage">
+      <div class="swp-pk__panel" id="panel-fire" role="tabpanel" aria-labelledby="tab-fire" tabindex="0" data-pack="fire" data-disc="fire">
+        <div class="swp-pp">
+          <header class="swp-pp__head">
+            <div class="swp-pp__id"><h3 class="swp-pp__name">Fire Protection</h3><span class="swp-pp__flag">Flagship pack</span></div>
+            <p class="swp-pp__price"><b>$115</b><span>per user, perpetual licence</span><small>India: &#8377;9,500</small></p>
+          </header>
+          <h4 class="swp-pp__title">Fire Protection sprinkler piping in one command.</h4>
+          <p class="swp-pp__lead">Window-select your sprinkler heads and <code>SPRAUTO2</code> auto-routes the branch and main piping &mdash; sizing and colour-coding each run, placing diameter labels, and sliding the feed header live as you move the mouse.</p>
+          <figure class="swp-fig">
+            <svg class="swp-svg swp-svg--fire" id="fs-svg" viewBox="0 0 800 440" role="img" aria-labelledby="fs-t fs-d" focusable="false">
+<title id="fs-t">Sprinkler layout drawn by SPRAUTO2</title>
+<desc id="fs-d">A plan of twelve sprinkler heads in three columns and four rows. SPRAUTO2 detects the grid, draws diameter-graded branch pipes and a main, and slides the feed header from the side of the grid to its centre.</desc>
+<rect class="fs-room" x="60" y="40" width="700" height="360"/>
+<text class="lbl lbl--dim" x="60" y="26">SPRAUTO2 · fire plan · illustrative</text>
+<rect class="fs-win" x="226" y="64" width="448" height="332"/>
+<text class="lbl fs-found" x="674" y="56" text-anchor="end">12 found</text>
+<text class="lbl lbl--dim fs-grid" x="450" y="418" text-anchor="middle">grid detected · 3 columns × 4 rows</text>
+<g class="fs-pipes fs-shared">
+  <g class="d25"><line class="d" x1="450" y1="90" x2="630" y2="90"/><line class="d" x1="450" y1="180" x2="630" y2="180"/><line class="d" x1="450" y1="270" x2="630" y2="270"/><line class="d" x1="450" y1="360" x2="630" y2="360"/></g>
+</g>
+<g class="fs-side">
+  <g class="d40"><line class="d" x1="110" y1="90" x2="270" y2="90"/><line class="d" x1="110" y1="180" x2="270" y2="180"/><line class="d" x1="110" y1="270" x2="270" y2="270"/><line class="d" x1="110" y1="360" x2="270" y2="360"/></g>
+  <g class="d32"><line class="d" x1="270" y1="90" x2="450" y2="90"/><line class="d" x1="270" y1="180" x2="450" y2="180"/><line class="d" x1="270" y1="270" x2="450" y2="270"/><line class="d" x1="270" y1="360" x2="450" y2="360"/></g>
+  <g class="d50"><line class="d" x1="110" y1="90" x2="110" y2="404"/></g>
+  <g class="lbl-g"><text class="lbl lbl--pipe" x="190" y="78" text-anchor="middle">Ø40</text><text class="lbl lbl--pipe" x="360" y="78" text-anchor="middle">Ø32</text><text class="lbl lbl--pipe" x="96" y="236" text-anchor="end">Ø50</text></g>
+</g>
+<g class="fs-centre">
+  <g class="d25"><line class="d" x1="270" y1="90" x2="360" y2="90"/><line class="d" x1="270" y1="180" x2="360" y2="180"/><line class="d" x1="270" y1="270" x2="360" y2="270"/><line class="d" x1="270" y1="360" x2="360" y2="360"/></g>
+  <g class="d32"><line class="d" x1="360" y1="90" x2="450" y2="90"/><line class="d" x1="360" y1="180" x2="450" y2="180"/><line class="d" x1="360" y1="270" x2="450" y2="270"/><line class="d" x1="360" y1="360" x2="450" y2="360"/></g>
+  <g class="d50"><line class="d" x1="360" y1="90" x2="360" y2="404"/></g>
+  <g class="lbl-g"><text class="lbl lbl--pipe" x="315" y="78" text-anchor="middle">Ø25</text><text class="lbl lbl--pipe" x="405" y="78" text-anchor="middle">Ø32</text><text class="lbl lbl--pipe" x="346" y="236" text-anchor="end">Ø50</text></g>
+</g>
+<g class="lbl-g fs-shared-lbl"><text class="lbl lbl--pipe" x="540" y="78" text-anchor="middle">Ø25</text></g>
+<g transform="translate(270 90)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(450 90)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(630 90)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(270 180)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(450 180)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(630 180)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(270 270)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(450 270)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(630 270)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(270 360)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(450 360)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(630 360)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g class="fs-feed" transform="translate(110 404)"><g class="fs-feed-in"><circle r="9"/><path d="M0-14V14M-14 0H14"/><text class="lbl fs-ft-side" x="16" y="-12">FEED · side header</text><text class="lbl fs-ft-centre" x="16" y="-12">FEED · centre header</text></g></g>
+<g class="fs-legend" aria-hidden="true">
+  <line class="lg25" x1="520" y1="22" x2="536" y2="22"/><text class="lbl lbl--dim" x="542" y="26">Ø25</text>
+  <line class="lg32" x1="582" y1="22" x2="598" y2="22"/><text class="lbl lbl--dim" x="604" y="26">Ø32</text>
+  <line class="lg40" x1="644" y1="22" x2="660" y2="22"/><text class="lbl lbl--dim" x="666" y="26">Ø40</text>
+  <line class="lg50" x1="706" y1="22" x2="722" y2="22"/><text class="lbl lbl--dim" x="728" y="26">Ø50</text>
+</g>
+</svg>
+            <figcaption>Illustrative diagram, redrawn from the routine&rsquo;s behaviour. Pipe colours are by diameter.</figcaption>
+          </figure>
+          <ol class="swp-steps" aria-label="What SPRAUTO2 does, in order">
+            <li class="swp-step is-on" data-step="1"><span class="swp-step__n">1</span><b>Reads the layout</b><span>Detects rows and columns from the placed heads.</span></li>
+            <li class="swp-step" data-step="2"><span class="swp-step__n">2</span><b>Sizes &amp; colours pipe</b><span>Diameter-graded runs, labelled, on the right layers.</span></li>
+            <li class="swp-step" data-step="3"><span class="swp-step__n">3</span><b>Slides the feed header</b><span>Side header outside the grid, centre header inside, live to your cursor.</span></li>
+          </ol>
+          <button class="swp-replay btn btn--ghost btn--sm" type="button" id="swp-replay" hidden>Replay the routine</button>
+          <dl class="swp-cmds">
+            <div class="swp-cmdrow swp-cmdrow--lead"><dt><code>SPRAUTO2</code></dt><dd>Auto sprinkler piping. Window-select the heads; it detects the grid, draws branch and main, sizes and colour-codes each run, labels diameters and lets you slide a side or centre feed header with the cursor.</dd></div><div class="swp-cmdrow"><dt><code>SPRGRID5</code></dt><dd>Lays out a sprinkler grid from a sample head and creates the dimensions.</dd></div><div class="swp-cmdrow"><dt><code>SSP / SSU</code></dt><dd>Sets out sprinkler heads at code spacing.</dd></div><div class="swp-cmdrow"><dt><code>PIPESDIA</code></dt><dd>Sizes branch and main pipe by the number of heads served.</dd></div><div class="swp-cmdrow"><dt><code>SDLOOP</code></dt><dd>Draws a sprinkler distribution loop.</dd></div>
+          </dl>
+          <p class="swp-pp__also"><span class="swp-pp__alsoh">Also in the pack:</span> Grid, spacing and pipe-sizing helpers sit beside the flagship.</p>
+          <footer class="swp-pp__foot">
+            <a class="link-arrow" href="toolkit.html#fire">Fire commands in the reference <span class="btn__arrow" aria-hidden="true"></span></a>
+            <a class="btn btn--ink btn--sm" href="contact.html">Get this pack <span class="btn__arrow" aria-hidden="true"></span></a>
+          </footer>
+        </div>
+      </div>
+      <div class="swp-pk__panel" id="panel-hvac" role="tabpanel" aria-labelledby="tab-hvac" tabindex="0" data-pack="hvac" data-disc="hvac" hidden>
+        <div class="swp-pp">
+          <header class="swp-pp__head">
+            <div class="swp-pp__id"><h3 class="swp-pp__name">HVAC &amp; Ventilation</h3><span class="swp-pp__flag">15+ commands</span></div>
+            <p class="swp-pp__price"><b>$89</b><span>per user, perpetual licence</span><small>India: &#8377;7,500</small></p>
+          </header>
+          <h4 class="swp-pp__title">HVAC &amp; Ventilation ducts, then the airflow numbers.</h4>
+          <p class="swp-pp__lead">Draw ducts, flex, tapers, radius elbows, grilles and shoes &mdash; then compute ventilation airflow, plantroom and toilet exhaust, fresh air and cooling load straight from drawn areas.</p>
+          <figure class="swp-fig">
+            <svg class="swp-svg" viewBox="0 0 800 440" role="img" aria-labelledby="hv-t hv-d" focusable="false">
+<title id="hv-t">HVAC duct run with command callouts</title>
+<desc id="hv-d">A plan of a double-line duct leaving an air-handling unit, reducing through a taper, turning through a radius elbow and ending in a grille, with a branch tap and grille on the main run.</desc>
+<path class="f" d="M100 165H380L500 178H580A86 86 0 0 1 666 264V360H622V264A42 42 0 0 0 580 222H500L380 235H100Z"/>
+<rect class="d k" x="50" y="165" width="50" height="70"/><text class="lbl lbl--dim" x="75" y="205" text-anchor="middle">AHU</text>
+<path class="d" d="M100 165H380L500 178H580A86 86 0 0 1 666 264V360"/>
+<path class="d" d="M100 235H380L500 222H580A42 42 0 0 1 622 264V360"/>
+<path class="d" d="M230 165V95M262 165V95"/>
+<path class="d" d="M300 235V305M332 235V305"/>
+<g class="gr"><rect class="d" x="218" y="80" width="56" height="15"/><path class="d" d="M218 80l56 15M274 80l-56 15"/></g>
+<g class="gr"><rect class="d" x="288" y="305" width="56" height="15"/><path class="d" d="M288 305l56 15M344 305l-56 15"/></g>
+<g class="gr"><rect class="d" x="612" y="360" width="64" height="15"/><path class="d" d="M612 360l64 15M676 360l-64 15"/></g>
+<path class="cl" d="M64 200H580A64 64 0 0 1 644 264V372"/>
+<path class="f2" d="M170 200l-9-6v12zM440 200l-9-6v12zM644 330l-6-9h12z"/>
+<g class="lb"><text class="lbl" x="165" y="140" text-anchor="middle">DUCT</text><path class="ld" d="M165 146V163"/></g>
+<g class="lb"><text class="lbl" x="440" y="148" text-anchor="middle">TAPER</text><path class="ld" d="M440 154V172"/></g>
+<g class="lb"><text class="lbl" x="716" y="150" text-anchor="middle">BEND</text><path class="ld" d="M706 158L645 203"/></g>
+<g class="lb"><text class="lbl" x="318" y="100" text-anchor="start">SHOE</text><path class="ld" d="M312 96H264"/></g>
+<g class="lb"><text class="lbl" x="644" y="404" text-anchor="middle">GRILL</text><path class="ld" d="M644 390V378"/></g>
+<text class="lbl lbl--dim lb" x="76" y="62">HVAC · duct plan · illustrative</text>
+</svg>
+            <figcaption>Illustrative diagram. Labels are the commands that draw each part.</figcaption>
+          </figure>
+          <dl class="swp-cmds">
+            <div class="swp-cmdrow"><dt><code>DUCT</code></dt><dd>Double-line duct of a set width between picked points, on the right layer.</dd></div><div class="swp-cmdrow"><dt><code>TAPER</code></dt><dd>Round-to-round, round-to-square and square-to-round transitions.</dd></div><div class="swp-cmdrow"><dt><code>CFM6 &hellip; CFM60</code></dt><dd>Airflow from a selected room area at your chosen air-change rate, 6 to 60 ACPH, written as text.</dd></div><div class="swp-cmdrow"><dt><code>TR</code></dt><dd>First-pass cooling load in tons of refrigeration from a selected area.</dd></div>
+          </dl>
+          <p class="swp-pp__also"><span class="swp-pp__alsoh">Also in the pack:</span> <code>DR</code> <code>FLEX</code> <code>SHOE</code> <code>BEND</code> <code>GRILL</code> <code>PCFM</code> <code>TCFM</code> <code>FRESH</code> <code>SMOKEGRID</code></p>
+          <footer class="swp-pp__foot">
+            <a class="link-arrow" href="toolkit.html#hvac">HVAC commands in the reference <span class="btn__arrow" aria-hidden="true"></span></a>
+            <a class="btn btn--ink btn--sm" href="contact.html">Get this pack <span class="btn__arrow" aria-hidden="true"></span></a>
+          </footer>
+        </div>
+      </div>
+      <div class="swp-pk__panel" id="panel-plumbing" role="tabpanel" aria-labelledby="tab-plumbing" tabindex="0" data-pack="plumbing" data-disc="plumb" hidden>
+        <div class="swp-pp">
+          <header class="swp-pp__head">
+            <div class="swp-pp__id"><h3 class="swp-pp__name">Plumbing &amp; PHE</h3><span class="swp-pp__flag">10+ commands</span></div>
+            <p class="swp-pp__price"><b>$79</b><span>per user, perpetual licence</span><small>India: &#8377;6,500</small></p>
+          </header>
+          <h4 class="swp-pp__title">Plumbing &amp; PHE from fixture units to invert levels.</h4>
+          <p class="swp-pp__lead">Sum fixture units for pipe sizing, compute GPM flow, draw and size pipes with slope, tag manhole invert levels and fall along sewer runs, and size rainwater pipes and tank volumes.</p>
+          <figure class="swp-fig">
+            <svg class="swp-svg" viewBox="0 0 800 440" role="img" aria-labelledby="pl-t pl-d" focusable="false">
+<title id="pl-t">Sewer long-section with manhole invert tags</title>
+<desc id="pl-d">A long-section of a sewer run between two manholes. Invert levels are tagged at each manhole and the fall between them is dimensioned.</desc>
+<path class="d" d="M40 110H760"/>
+<path class="d hatch" d="M48 110l-10 12M72 110l-10 12M96 110l-10 12M120 110l-10 12M144 110l-10 12M168 110l-10 12M192 110l-10 12M216 110l-10 12M240 110l-10 12M264 110l-10 12M288 110l-10 12M312 110l-10 12M336 110l-10 12M360 110l-10 12M384 110l-10 12M408 110l-10 12M432 110l-10 12M456 110l-10 12M480 110l-10 12M504 110l-10 12M528 110l-10 12M552 110l-10 12M576 110l-10 12M600 110l-10 12M624 110l-10 12M648 110l-10 12M672 110l-10 12M696 110l-10 12M720 110l-10 12M744 110l-10 12"/>
+<path class="f" d="M214 286L586 348V368L214 306Z"/>
+<path class="d" d="M150 110V310M150 310H140V336H224V310H214M214 306V310M214 110V286"/>
+<path class="d" d="M586 110V348M586 368V372M586 372H576V398H660V372H650V110"/>
+<path class="d" d="M214 286L586 348M214 306L586 368"/>
+<path class="d k" d="M140 108H224M576 108H660"/>
+<path class="cl" d="M150 285L650 369"/>
+<path class="dm" d="M214 306H742M660 368H742"/>
+<path class="dm" d="M742 306V368M736 306h12M736 368h12"/>
+<g class="lb"><rect class="d" x="72" y="298" width="52" height="24"/><text class="lbl" x="98" y="314" text-anchor="middle">IL₁</text><path class="ld" d="M124 310H140"/></g>
+<g class="lb"><rect class="d" x="676" y="380" width="52" height="24"/><text class="lbl" x="702" y="396" text-anchor="middle">IL₂</text><path class="ld" d="M660 392H676"/></g>
+<g class="lb"><text class="lbl" x="98" y="266" text-anchor="middle">MHTAG</text><path class="ld" d="M98 272V296"/></g>
+<g class="lb"><text class="lbl" x="400" y="305" text-anchor="middle" transform="rotate(9.5 400 305)">SLOPE</text></g>
+<g class="lb"><text class="lbl" x="400" y="408" text-anchor="middle">PIPEDIA</text><path class="ld" d="M400 396V340"/></g>
+<g class="lb"><text class="lbl" x="730" y="341" text-anchor="end">FALL</text></g>
+<text class="lbl lbl--dim lb" x="76" y="62">PHE · sewer long-section · not to scale</text>
+</svg>
+            <figcaption>Illustrative diagram, not to scale. Invert levels are tagged at each manhole.</figcaption>
+          </figure>
+          <dl class="swp-cmds">
+            <div class="swp-cmdrow"><dt><code>FU</code></dt><dd>Sums fixture-unit values across selected fixtures for pipe sizing.</dd></div><div class="swp-cmdrow"><dt><code>GPM</code></dt><dd>Design flow in GPM from selected data.</dd></div><div class="swp-cmdrow"><dt><code>MHTAG</code></dt><dd>Select two manholes and a slope factor; it tags invert levels and computes the fall along the sewer run.</dd></div><div class="swp-cmdrow"><dt><code>RAIN</code></dt><dd>Sizes rainwater pipe from the served roof area.</dd></div>
+          </dl>
+          <p class="swp-pp__also"><span class="swp-pp__alsoh">Also in the pack:</span> <code>PIPE</code> <code>PIPEDIA</code> <code>SLOPE</code> <code>KLIT</code></p>
+          <footer class="swp-pp__foot">
+            <a class="link-arrow" href="toolkit.html#plumbing">Plumbing commands in the reference <span class="btn__arrow" aria-hidden="true"></span></a>
+            <a class="btn btn--ink btn--sm" href="contact.html">Get this pack <span class="btn__arrow" aria-hidden="true"></span></a>
+          </footer>
+        </div>
+      </div>
+      <div class="swp-pk__panel" id="panel-electrical" role="tabpanel" aria-labelledby="tab-electrical" tabindex="0" data-pack="electrical" data-disc="elec" hidden>
+        <div class="swp-pp">
+          <header class="swp-pp__head">
+            <div class="swp-pp__id"><h3 class="swp-pp__name">Electrical &amp; ELV</h3><span class="swp-pp__flag">15+ commands</span></div>
+            <p class="swp-pp__price"><b>$89</b><span>per user, perpetual licence</span><small>India: &#8377;7,500</small></p>
+          </header>
+          <h4 class="swp-pp__title">Electrical &amp; ELV trays, circuits and the calcs.</h4>
+          <p class="swp-pp__lead">Draw cable trays and conduits, lay out lighting circuits and pole wiring, build load-distribution-board schedules, and run the calculations: power factor, fault current and rooftop solar sizing.</p>
+          <figure class="swp-fig">
+            <svg class="swp-svg" viewBox="0 0 800 440" role="img" aria-labelledby="el-t el-d" focusable="false">
+<title id="el-t">Cable tray, lighting circuit and distribution-board schedule</title>
+<desc id="el-d">A plan showing a cable tray leaving a distribution board and turning upward, a conduit run and a lighting circuit joining three luminaires, and a load-distribution-board schedule drawn as a table.</desc>
+<rect class="d k" x="50" y="170" width="56" height="100"/><text class="lbl lbl--dim" x="78" y="226" text-anchor="middle">DB</text>
+<path class="d" d="M106 190H440V70M106 230H480V70"/>
+<path class="d rung" d="M120 190V230M142 190V230M164 190V230M186 190V230M208 190V230M230 190V230M252 190V230M274 190V230M296 190V230M318 190V230M340 190V230M362 190V230M384 190V230M406 190V230M428 190V230M440 82H480M440 104H480M440 126H480M440 148H480M440 170H480"/>
+<path class="d" d="M440 70H480"/>
+<path class="d" d="M480 160H520V150H760"/>
+<g class="lum"><circle class="d" cx="560" cy="110" r="12"/><path class="d" d="M552 102l16 16M568 102l-16 16"/></g>
+<g class="lum"><circle class="d" cx="640" cy="110" r="12"/><path class="d" d="M632 102l16 16M648 102l-16 16"/></g>
+<g class="lum"><circle class="d" cx="720" cy="110" r="12"/><path class="d" d="M712 102l16 16M728 102l-16 16"/></g>
+<path class="d" d="M480 110H548M572 110H628M652 110H708"/>
+<rect class="d k" x="520" y="236" width="240" height="166"/>
+<path class="d" d="M520 266H760M520 296H760M520 326H760M520 356H760M590 266V402M670 266V402"/>
+<rect class="f" x="520" y="236" width="240" height="30"/>
+<text class="lbl" x="534" y="256">LDB</text>
+<path class="bars" d="M534 281h40M604 281h50M684 281h60M534 311h30M604 311h40M684 311h50M534 341h46M604 341h56M684 341h34M534 381h38M604 381h30M684 381h56"/>
+<g class="lb"><text class="lbl" x="272" y="160" text-anchor="middle">CABLETRAY</text><path class="ld" d="M272 166V188"/></g>
+<g class="lb"><text class="lbl" x="640" y="190" text-anchor="middle">CONDUIT</text><path class="ld" d="M640 176V153"/></g>
+<g class="lb"><text class="lbl" x="640" y="76" text-anchor="middle">LIGHTCIRCUIT</text><path class="ld" d="M640 82V96"/></g>
+<g class="lb"><text class="lbl" x="400" y="290" text-anchor="middle">LDBTABLE</text><path class="ld" d="M452 286H512"/></g>
+<text class="lbl lbl--dim lb" x="76" y="62">ELECTRICAL · tray &amp; schedule · illustrative</text>
+</svg>
+            <figcaption>Illustrative diagram. The schedule is drawn the way LDBTABLE places it.</figcaption>
+          </figure>
+          <dl class="swp-cmds">
+            <div class="swp-cmdrow"><dt><code>CABLETRAY</code></dt><dd>Draws cable tray by picking points, with width and layer control. Three refined versions.</dd></div><div class="swp-cmdrow"><dt><code>LDB</code></dt><dd>Builds a load-distribution-board schedule and places it as a table.</dd></div><div class="swp-cmdrow"><dt><code>TFAULT</code></dt><dd>Transformer and fault-current calculation.</dd></div><div class="swp-cmdrow"><dt><code>SOLAR</code></dt><dd>Estimates rooftop solar capacity in kW from a selected roof area.</dd></div>
+          </dl>
+          <p class="swp-pp__also"><span class="swp-pp__alsoh">Also in the pack:</span> <code>CONDUIT</code> <code>LIGHTCIRCUIT</code> <code>WIREMC</code> <code>KVAR</code> <code>KW</code> <code>BAR</code></p>
+          <footer class="swp-pp__foot">
+            <a class="link-arrow" href="toolkit.html#electrical">Electrical commands in the reference <span class="btn__arrow" aria-hidden="true"></span></a>
+            <a class="btn btn--ink btn--sm" href="contact.html">Get this pack <span class="btn__arrow" aria-hidden="true"></span></a>
+          </footer>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>

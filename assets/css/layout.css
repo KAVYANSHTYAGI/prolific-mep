@@ -1,0 +1,200 @@
+/* ==========================================================================
+   layout.css — container · section surfaces · 12-col grid · stack/cluster ·
+   section-head (single column + link slot) · sheet-label · rule
+   ========================================================================== */
+
+/* ---------- container ---------- */
+.container{
+  width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--gut);
+}
+.container--wide{max-width:var(--container-wide)}
+
+/* ---------- section + surfaces ----------
+   A surface modifier sets background AND colour AND the adaptive custom props
+   (--fg --fg-2 --fg-3 --ln --ln-2 --em --accent-text --card-bg --btn-wipe …)
+   so every child using those vars adapts. Also usable on non-sections via
+   .surface--*                                                                */
+.section{
+  position:relative;
+  padding-block:var(--section-y);
+  background:var(--bg);color:var(--fg);
+  overflow-x:clip; /* reveal offsets / bleeding art never create page-level horizontal scroll */
+}
+.section--tight,.section--sm{padding-block:var(--section-y-sm)}
+.section--lg{padding-block:var(--section-y-lg)}
+.section--flush-top{padding-top:0}
+.section--flush-bottom{padding-bottom:0}
+
+.section--paper,.surface--paper{
+  --bg:var(--paper);--fg:var(--tx);--fg-2:var(--tx-2);--fg-3:#58677a;
+  --ln:var(--line);--ln-2:var(--line-2);--em:currentColor;--accent-text:var(--orange-700);
+  --card-bg:#FAF8F3;--grid-minor:rgba(10,22,34,.045);--grid-major:rgba(10,22,34,.09);
+  --btn-wipe:var(--ink);--btn-wipe-fg:var(--paper);
+  background:var(--bg);color:var(--fg);
+}
+.section--paper-2,.surface--paper-2{
+  --bg:var(--paper-2);--fg:var(--tx);--fg-2:#3f4e61;--fg-3:#516073;
+  --ln:rgba(10,22,34,.14);--ln-2:rgba(10,22,34,.26);--em:currentColor;--accent-text:var(--orange-700);
+  --card-bg:#F4F1EA;--grid-minor:rgba(10,22,34,.05);--grid-major:rgba(10,22,34,.1);
+  --btn-wipe:var(--ink);--btn-wipe-fg:var(--paper);
+  background:var(--bg);color:var(--fg);
+}
+.section--ink,.surface--ink{
+  --bg:var(--ink);--fg:var(--tx-inv);--fg-2:var(--tx-inv-2);--fg-3:rgba(238,242,246,.58);
+  --ln:var(--line-inv);--ln-2:rgba(238,242,246,.26);--em:currentColor;--accent-text:var(--orange-300);
+  --card-bg:var(--ink-2);--grid-minor:rgba(238,242,246,.035);--grid-major:rgba(238,242,246,.075);
+  --btn-wipe:var(--paper);--btn-wipe-fg:var(--ink);
+  background:var(--bg);color:var(--fg);color-scheme:dark;
+}
+.section--orange,.surface--orange{
+  --bg:var(--orange);--fg:var(--ink);--fg-2:var(--ink);--fg-3:var(--ink);
+  --ln:rgba(10,22,34,.22);--ln-2:rgba(10,22,34,.42);--em:currentColor;--accent-text:var(--ink);
+  --card-bg:rgba(10,22,34,.06);--grid-minor:rgba(10,22,34,.07);--grid-major:rgba(10,22,34,.14);
+  --btn-wipe:var(--paper);--btn-wipe-fg:var(--ink);
+  background:var(--bg);color:var(--fg);
+}
+
+/* ---------- 12-col grid ---------- */
+.grid{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:var(--col-gap);row-gap:var(--grid-row-gap,var(--s6));
+}
+.grid--tight{--grid-row-gap:var(--s4)}
+.grid--loose{--grid-row-gap:var(--s8)}
+.grid--align-start{align-items:start}
+.grid--align-end{align-items:end}
+.grid--align-center{align-items:center}
+
+.col-1{grid-column-end:span 1}  .col-2{grid-column-end:span 2}  .col-3{grid-column-end:span 3}
+.col-4{grid-column-end:span 4}  .col-5{grid-column-end:span 5}  .col-6{grid-column-end:span 6}
+.col-7{grid-column-end:span 7}  .col-8{grid-column-end:span 8}  .col-9{grid-column-end:span 9}
+.col-10{grid-column-end:span 10}.col-11{grid-column-end:span 11}.col-12{grid-column-end:span 12}
+.col-start-1{grid-column-start:1}  .col-start-2{grid-column-start:2}  .col-start-3{grid-column-start:3}
+.col-start-4{grid-column-start:4}  .col-start-5{grid-column-start:5}  .col-start-6{grid-column-start:6}
+.col-start-7{grid-column-start:7}  .col-start-8{grid-column-start:8}  .col-start-9{grid-column-start:9}
+.col-start-10{grid-column-start:10}.col-start-11{grid-column-start:11}.col-start-12{grid-column-start:12}
+/* a column that is always the full row */
+.col-full{grid-column:1 / -1}
+/* helpers for rows */
+.row-start-2{grid-row-start:2}
+
+@media (max-width:899.98px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .grid > [class^="col-"],.grid > [class*=" col-"]{grid-column:1 / -1}
+  .grid{row-gap:var(--grid-row-gap-m,var(--s5))}
+}
+/* opt-in tablet behaviour: stay 2-up until 600px (e.g. card rows) */
+.grid-2up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--col-gap)}
+@media (max-width:599.98px){.grid-2up{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- stack / cluster ---------- */
+.stack{display:flex;flex-direction:column;gap:var(--stack-gap,var(--s5))}
+.stack--xs{--stack-gap:var(--s2)}
+.stack--sm{--stack-gap:var(--s3)}
+.stack--lg{--stack-gap:var(--s7)}
+.stack > *{margin-block:0}
+.cluster{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cluster-gap,var(--s3))}
+.cluster--lg{--cluster-gap:var(--s5)}
+.cluster--between{justify-content:space-between}
+.cluster--end{justify-content:flex-end}
+
+/* ---------- small label (sheet-label / eyebrow) ----------
+   Default: sentence-case Instrument Sans 13px/500 --fg-3. No hairline, no ornament.
+   Real drawing / figure captions opt in with .sheet-label--keep (mono, hairline above).   */
+.sheet-label{
+  display:block;padding:0;border:0;
+  font-family:var(--sans);font-size:var(--fs-label);font-weight:500;line-height:var(--lh-label);
+  letter-spacing:var(--tr-label);text-transform:none;color:var(--fg-3);
+}
+.sheet-label::before{content:none}
+.sheet-label i,.sheet-label b{font-style:normal;font-weight:500;color:inherit;margin:0}
+.sheet-label--keep{
+  position:relative;padding-top:var(--s3);border-top:1px solid var(--ln-2);
+  font-family:var(--mono);font-size:.75rem;font-weight:400;letter-spacing:.02em;color:var(--fg-2);
+}
+.sheet-label--keep i,.sheet-label--keep b{color:var(--fg);font-weight:500}
+.sheet-label--keep i{margin-right:.35em}
+
+/* ---------- section head ----------
+   <div class="section-head">
+     <div class="section-head__body">
+       <h2 class="h2">Heading</h2>
+       <p class="lede">Optional lede.</p>
+     </div>
+     <a class="section-head__link" href="…">All projects <span aria-hidden="true">→</span></a>   (optional, right-aligned)
+   </div>
+   One column; the link sits at the right on the heading's first baseline.
+   A legacy .sheet-label inside the head is hidden unless it has .sheet-label--keep. */
+.section-head{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+  gap:var(--s4) var(--s6);margin-bottom:clamp(32px,4.5vw,56px);
+}
+.section-head .sheet-label:not(.sheet-label--keep){display:none}
+.section-head > .sheet-label--keep{flex:1 1 100%}
+.section-head__body{flex:1 1 min(100%,34rem);max-width:46rem;display:flex;flex-direction:column;gap:var(--s4);min-width:0}
+.section-head__body > *{margin:0}
+.section-head > :is(.h1,.h2,h1,h2,.lede){flex:1 1 min(100%,34rem);max-width:46rem;margin:0}
+.section-head__link{
+  flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:.4em;
+  font-size:.9375rem;font-weight:600;color:var(--fg);white-space:nowrap;
+  text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--ln-2);text-underline-offset:.28em;
+  transition:text-underline-offset .25s var(--ease),text-decoration-color .25s var(--ease);
+}
+.section-head__link:hover,.section-head__link:focus-visible{text-underline-offset:.45em;text-decoration-color:currentColor}
+.section-head--flush{margin-bottom:0}
+@media (max-width:599.98px){
+  .section-head__link{margin-left:0;min-height:44px}
+}
+
+/* ---------- rule: dimension-line divider ----------
+   <div class="rule" role="separator"></div>
+   <div class="rule" role="separator"><span class="rule__label">Section A–A</span></div>
+   (add data-reveal="line" to have it draw in)                                */
+.rule{
+  --tick:var(--fg-3);
+  position:relative;display:flex;align-items:center;gap:var(--s4);
+  height:13px;color:var(--fg-3);
+}
+/* line + diagonal "architectural tick" + perpendicular end tick, built from gradients */
+.rule::before,.rule::after{
+  content:"";flex:1 1 0;height:13px;
+  background:
+    linear-gradient(var(--tick),var(--tick)) center/100% 1px no-repeat;
+}
+.rule:empty{height:13px;display:block}
+.rule:empty::before{
+  display:block;width:100%;
+  background:
+    linear-gradient(var(--tick),var(--tick)) center/100% 1px no-repeat,
+    linear-gradient(var(--tick),var(--tick)) left center/1px 13px no-repeat,
+    linear-gradient(var(--tick),var(--tick)) right center/1px 13px no-repeat,
+    linear-gradient(to top right,transparent calc(50% - .6px),var(--tick) 50%,transparent calc(50% + .6px)) left center/9px 9px no-repeat,
+    linear-gradient(to top right,transparent calc(50% - .6px),var(--tick) 50%,transparent calc(50% + .6px)) right center/9px 9px no-repeat;
+}
+.rule:empty::after{display:none}
+.rule:not(:empty)::before{
+  background:
+    linear-gradient(var(--tick),var(--tick)) center/100% 1px no-repeat,
+    linear-gradient(var(--tick),var(--tick)) left center/1px 13px no-repeat,
+    linear-gradient(to top right,transparent calc(50% - .6px),var(--tick) 50%,transparent calc(50% + .6px)) left center/9px 9px no-repeat;
+}
+.rule:not(:empty)::after{
+  background:
+    linear-gradient(var(--tick),var(--tick)) center/100% 1px no-repeat,
+    linear-gradient(var(--tick),var(--tick)) right center/1px 13px no-repeat,
+    linear-gradient(to top right,transparent calc(50% - .6px),var(--tick) 50%,transparent calc(50% + .6px)) right center/9px 9px no-repeat;
+}
+.rule__label{
+  flex:0 0 auto;font-family:var(--mono);font-size:.75rem;font-weight:400;line-height:13px;
+  letter-spacing:.02em;text-transform:none;color:var(--fg-2);white-space:nowrap;
+}
+.rule--orange{--tick:var(--orange)}
+.rule--section{margin-block:var(--s8)}
+
+/* ---------- misc layout utils ---------- */
+.rel{position:relative}
+.overflow-clip{overflow:clip}
+.mt-0{margin-top:0}.mt-s5{margin-top:var(--s5)}.mt-s6{margin-top:var(--s6)}.mt-s7{margin-top:var(--s7)}.mt-s8{margin-top:var(--s8)}
+.hide-m{display:initial}
+@media (max-width:899.98px){.hide-m{display:none!important}}
+@media (min-width:900px){.show-m{display:none!important}}

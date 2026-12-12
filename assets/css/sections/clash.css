@@ -1,0 +1,314 @@
+/* ==========================================================================
+   clash.css — A-103 · Coordination · before/after "clash coordination" slider
+   Owner: showcase agent. Consumes tokens/base/layout/components only.
+   Hooks (assets/js/sections/clash.js):
+     #clash  #clash-stage  .clash__pane--before  #clash-handle  #clash-grip[role=slider]
+     #clash-n  .clash__mark[data-clash][data-x]  .clash__reg li[data-clash]
+   Modes
+     default (no JS / reduced motion) ...... static side-by-side (stacked < 900px), slider UI hidden
+     html.js:not(.reduce) .................. full-bleed slider; BEFORE pane is clip-path'd to the handle
+   Motion: clip-path / transform / opacity / scale only. No `transition: all`.
+   ========================================================================== */
+
+.clash{
+  --clash:#FF5C4D;                          /* clash alert colour — deliberately NOT the fire discipline red */
+  --pane-before:#0A1826;
+  --pane-after:#0F2236;
+  /* left/right edge of the .container content box, usable inside full-bleed children */
+  --edge:max(var(--gut),calc((100% - var(--container)) / 2 + var(--gut)));
+  --head-h:92px;
+  --knob:46px;
+  isolation:isolate;
+  padding-bottom:clamp(64px,8vw,120px);
+}
+
+/* ---------- heading: h2 left, lede right ---------- */
+.clash__head-row{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s4) var(--col-gap);
+  margin-bottom:clamp(32px,4vw,56px);align-items:end;
+}
+.clash__head-row > *{margin:0}
+@media (min-width:900px){
+  .clash__head-row{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .clash__head-row .h2{grid-column:1 / span 6}
+  .clash__head-row .lede{grid-column:8 / -1}
+}
+
+/* ---------- toolbar: counter · hint · legend ---------- */
+.clash__bar{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:var(--col-gap);row-gap:var(--s5);align-items:end;
+  margin-bottom:clamp(28px,3.4vw,48px);
+}
+.clash__readout{
+  grid-column:1 / span 3;display:flex;flex-direction:column;gap:var(--s2);
+  padding-top:var(--s3);border-top:1px solid var(--ln-2);
+}
+.clash__rl{font-size:.875rem;font-weight:500;line-height:1.4;color:var(--fg-2)}
+.clash__rv{display:flex;align-items:baseline;gap:.35em;font-family:var(--display);color:var(--fg)}
+.clash__n{
+  font-size:clamp(2.75rem,4.6vw,3.75rem);font-weight:500;line-height:.9;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums lining-nums;
+  transition:color .35s var(--ease);
+}
+.clash__n[data-state="open"]{color:var(--clash)}
+.clash__n[data-state="clear"]{color:var(--fg)}
+.clash__of,.clash__arrow{
+  font-size:1rem;font-weight:500;color:var(--fg-3);
+  font-variant-numeric:tabular-nums;
+}
+.clash__still{display:none}                 /* static-mode "7 → 0" */
+.clash__still .clash__n{font-size:clamp(2.6rem,4.4vw,3.6rem)}
+.clash__still .clash__n:last-child{color:var(--fg)}
+.clash__still .clash__n:first-child{color:var(--clash)}
+.clash__still .clash__arrow{font-size:1.4rem;padding-inline:.15em}
+
+.clash__hint{
+  grid-column:4 / span 3;display:flex;align-items:center;gap:.8em;margin:0;max-width:none;
+  font-size:.9375rem;line-height:1.5;color:var(--fg-2);
+}
+.clash__hint svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--orange-300);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.clash__hint .kbd{color:var(--fg);margin-inline:.1em}
+/* drawing key: a short line in the service colour (as drawn) + its name, plain text */
+.clash__legend{grid-column:7 / -1;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--s2) var(--s5)}
+.clash__legend li{display:inline-flex;align-items:center;gap:.6em;font-size:.875rem;font-weight:500;color:var(--fg-2)}
+.clash__sw{width:18px;height:3px;background:var(--disc,var(--fg-3));flex:none}
+.clash__sw--clash{background:var(--clash)}
+
+@media (max-width:1099.98px){
+  .clash__hint{grid-column:4 / -1}
+  .clash__legend{grid-column:4 / -1;justify-content:flex-start}
+}
+@media (max-width:899.98px){
+  .clash__bar{grid-template-columns:minmax(0,1fr)}
+  .clash__readout,.clash__hint,.clash__legend{grid-column:1 / -1}
+}
+
+/* ==========================================================================
+   STAGE — default = static comparison
+   ========================================================================== */
+.clash__fig{margin:0}
+.clash__stage{
+  position:relative;max-width:var(--container);margin-inline:auto;padding-inline:var(--gut);
+  display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s6);
+}
+@media (min-width:900px){
+  .clash__stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--col-gap)}
+}
+.clash__pane{position:relative;min-width:0;background:var(--pane-before);border:1px solid var(--ln)}
+.clash__pane--after{background:var(--pane-after)}
+.clash__handle{display:none}
+.clash__rail{display:none}
+
+.clash__head{display:flex;align-items:center;gap:14px;padding:var(--s4) var(--s4)}
+.clash__pane--after .clash__head{flex-direction:row-reverse;text-align:right}
+.clash__ht{display:flex;flex-direction:column;gap:3px;min-width:0}
+.clash__hk{font-size:.875rem;font-weight:500;line-height:1.3;color:var(--fg-2)}
+.clash__hv{
+  margin:0;font-family:var(--display);font-weight:500;font-size:clamp(1.0625rem,1.1vw + .7rem,1.5rem);
+  line-height:1.15;letter-spacing:-.012em;color:var(--fg);text-wrap:balance;
+}
+
+/* canvas = drawing + annotation overlay; also the size container for the annotation levels */
+.clash__canvas{
+  position:relative;container-type:inline-size;
+  background-image:
+    linear-gradient(to right,rgba(238,242,246,.045) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(238,242,246,.045) 1px,transparent 1px);
+  background-size:40px 40px;background-position:-1px -1px;
+}
+.clash__svg{display:block;width:100%;height:auto;overflow:visible;
+  --st:rgba(238,242,246,.55);--lc:var(--st)}
+
+/* ---------- LIVE slider mode ---------- */
+html.js:not(.reduce) .clash__stage{
+  display:block;max-width:none;padding-inline:0;overflow:hidden;
+  touch-action:pan-y;-webkit-user-select:none;user-select:none;
+  border-block:1px solid var(--ln-2);
+}
+html.js:not(.reduce) .clash__pane{border:0}
+html.js:not(.reduce) .clash__pane--before{
+  position:absolute;inset:0;z-index:2;
+  clip-path:inset(0 50% 0 0);will-change:clip-path;
+}
+html.js:not(.reduce) .clash__head{height:var(--head-h);padding:0 var(--edge) 16px;align-items:flex-end;opacity:0}  /* still read by AT; the visible labels live in the rail */
+/* rail = the two always-visible labels, independent of the reveal edge */
+html.js:not(.reduce) .clash__rail{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s5);
+  position:absolute;top:0;left:0;right:0;height:var(--head-h);padding:0 var(--edge) 16px;z-index:4;pointer-events:none;
+}
+.clash__railc{display:flex;align-items:center;gap:14px;min-width:0;max-width:calc(50% - var(--edge) - 8px)}
+.clash__railc--b{flex-direction:row-reverse;text-align:right}
+.clash__railc .clash__ht{max-width:none}
+html.js:not(.reduce) .clash__handle{
+  display:block;position:absolute;top:0;bottom:0;left:0;width:0;z-index:6;pointer-events:none;
+  will-change:transform;transform:translate3d(50vw,0,0);
+}
+html.js:not(.reduce) .clash__live{display:flex}
+html.js:not(.reduce) .clash__still{display:none}
+html:not(.js) .clash__live,html.reduce .clash__live{display:none}
+html:not(.js) .clash__still,html.reduce .clash__still{display:flex}
+
+.clash__grip{
+  position:absolute;top:0;bottom:0;left:-28px;width:56px;pointer-events:auto;
+  cursor:ew-resize;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent;
+}
+.clash__grip::before{                          /* the reveal edge */
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;
+  background:var(--paper);
+}
+.clash__knob{
+  position:absolute;left:50%;top:calc(var(--head-h) + (100% - var(--head-h)) * .5);
+  width:var(--knob);height:var(--knob);margin:calc(var(--knob) / -2) 0 0 calc(var(--knob) / -2);
+  border-radius:50%;display:grid;place-items:center;
+  background:var(--orange);color:var(--ink);
+  border:3px solid var(--ink);
+  transition:scale .35s var(--ease-out);
+}
+.clash__knob svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.clash__grip:hover .clash__knob{scale:1.08}
+.clash__stage.is-dragging .clash__knob{scale:.93}
+.clash__grip:focus-visible .clash__knob{outline:2px solid var(--paper);outline-offset:6px}
+.clash__grip:focus-visible::before{width:4px;margin-left:-2px;background:var(--orange-300)}
+
+/* ==========================================================================
+   ANNOTATION OVERLAY (HTML so it keeps a fixed, legible size at any width)
+   ========================================================================== */
+.clash__marks{position:absolute;inset:0;pointer-events:none;--ring:clamp(30px,4.4cqi,60px)}
+.clash__mark{position:absolute;inset:0}
+.clash__ring{
+  position:absolute;left:var(--x);top:var(--y);width:var(--ring);height:var(--ring);translate:-50% -50%;
+  border-radius:50%;border:1.5px solid var(--clash);background:rgba(255,92,77,.1);
+  display:grid;place-items:center;
+}
+.clash__ring::before,.clash__ring::after{
+  content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid var(--clash);
+  opacity:0;animation:cl-pulse 2.4s var(--ease-out) infinite;
+}
+.clash__ring::after{animation-delay:1.2s}
+.clash__ring i{
+  font:500 .64rem/1 var(--mono);font-style:normal;letter-spacing:.04em;color:#fff;display:none;
+}
+@keyframes cl-pulse{
+  0%{transform:scale(1);opacity:.75}
+  100%{transform:scale(2.15);opacity:0}
+}
+.clash.is-idle .clash__ring::before,.clash.is-idle .clash__ring::after{animation-play-state:paused}
+html.reduce .clash__ring::before,html.reduce .clash__ring::after{animation:none;opacity:0}
+
+.clash__tag{
+  position:absolute;left:var(--tx);top:var(--ty);z-index:1;
+  display:inline-flex;align-items:center;white-space:nowrap;
+  padding:6px 10px 5px;border-radius:var(--r);
+  background:var(--clash);color:var(--ink);
+  font-family:var(--mono);font-size:.75rem;font-weight:500;line-height:1.2;
+}
+.clash__tag{gap:.7em}
+.clash__tag b{font-weight:500}
+.clash__tag span::before{content:"\00B7";margin-right:.7em}
+.clash__tag.is-r{translate:0 -50%}
+.clash__tag.is-l{translate:-100% -50%}
+
+/* annotation levels — driven by the width of the drawing itself */
+@container (max-width:999.98px){
+  .cl-tx,.cl-ttl{display:none}              /* in-drawing labels are too small to read */
+  .clash__tag span{display:none}            /* "CLASH 03" only */
+}
+@container (max-width:659.98px){
+  .clash__tag,.cl-leads{display:none}
+  .clash__ring i{display:block}
+}
+
+/* ==========================================================================
+   THE DRAWING — in-SVG styling (viewBox units, strokes stay crisp)
+   ========================================================================== */
+.clash__svg *{vector-effect:non-scaling-stroke}
+.clash__svg text{vector-effect:none}
+.cl-hatch{stroke:rgba(238,242,246,.2);stroke-width:1}
+.cl-rhatch{stroke:#FF5C4D;stroke-width:1.2}
+.cl-solid{fill:#13263a;stroke:none}
+.cl-slab,.cl-beam{stroke:none}
+.cl-s{fill:none;stroke:var(--st);stroke-width:1.1px;stroke-linecap:round;stroke-linejoin:round}
+.cl-hard{stroke:rgba(238,242,246,.82);stroke-width:1.5px}
+.cl-sh{stroke-opacity:.5}
+.cl-bub{fill:var(--pane-before)}
+.cl-ceil{fill:rgba(238,242,246,.1);stroke:none}
+.cl-cone{fill:rgba(233,168,32,.055);stroke:none}
+
+.cl-hv{--lc:var(--c-hvac)}
+.cl-el{--lc:var(--c-elec)}
+.cl-pl{--lc:var(--c-plumb)}
+.cl-fi{--lc:var(--c-fire)}
+.cl-body{fill:var(--lc);fill-opacity:.17;stroke:var(--lc);stroke-width:1.6px;stroke-linejoin:round}
+.cl-pipe{stroke-width:2px;fill-opacity:.24}
+.cl-bodyl{fill:var(--lc);fill-opacity:.07;stroke:none}
+.cl-line{fill:none;stroke:var(--lc);stroke-width:1.8px;stroke-linejoin:round;stroke-linecap:round}
+.cl-det{fill:none;stroke:var(--lc);stroke-width:1px;stroke-opacity:.55}
+.cl-x{stroke-opacity:.28}
+.cl-cab{fill:var(--lc);fill-opacity:.85;stroke:none}
+.cl-lamp{fill:none;stroke:var(--c-elec);stroke-width:3px;stroke-linecap:round}
+
+.cl-hit{stroke:none}
+.cl-hitl{fill:rgba(255,92,77,.3);stroke:var(--clash);stroke-width:1.4px}
+.cl-lead{fill:none;stroke:var(--clash);stroke-width:1px;stroke-opacity:.9}
+.cl-ldot{fill:var(--clash);stroke:none}
+
+.cl-dl{fill:none;stroke:rgba(238,242,246,.85);stroke-width:1px;stroke-linecap:round}
+.cl-tx{
+  font-family:var(--mono);font-weight:500;letter-spacing:.05em;text-transform:uppercase;
+  fill:var(--tx-inv-2);stroke:none;pointer-events:none;
+}
+.cl-t3{font-size:11.5px}
+.cl-t4{font-size:10.5px;fill:rgba(238,242,246,.6)}
+.cl-mid{text-anchor:middle}
+.cl-end{text-anchor:end}
+.cl-dt{fill:var(--tx-inv);paint-order:stroke;stroke:var(--pane-after);stroke-width:4px;stroke-linejoin:round}
+.cl-lb-hv{fill:#74cfe0}.cl-lb-fi{fill:#f28b7f}.cl-lb-pl{fill:#73cd9b}.cl-lb-el{fill:#f3c561}
+
+/* ==========================================================================
+   FOOT — caption + clash register (12-col: caption 1–3, register 4–12)
+   ========================================================================== */
+.clash__foot{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);row-gap:var(--s6);
+  margin-top:clamp(32px,4vw,56px);align-items:start;
+}
+.clash__cap{grid-column:1 / span 3;display:flex;flex-direction:column;gap:var(--s3);padding-top:var(--s3);border-top:1px solid var(--ln-2)}
+.clash__cap-k{font-size:.875rem;font-weight:500;line-height:1.4;color:var(--fg)}
+.clash__cap p{margin:0;font-size:.875rem;line-height:1.55;color:var(--fg-2);max-width:34ch}
+
+.clash__reg{
+  grid-column:4 / -1;margin:0;padding:0;list-style:none;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);
+  grid-auto-flow:column;column-gap:var(--col-gap);
+}
+.clash__reg li{
+  display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;column-gap:var(--s3);align-items:baseline;
+  padding:14px 0 13px;border-top:1px solid var(--ln);font-size:.9375rem;line-height:1.35;color:var(--fg);
+}
+.clash__reg li:nth-child(4),.clash__reg li:nth-child(7){border-bottom:1px solid var(--ln)}
+.clash__rn{font-size:.875rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--fg-3)}
+.clash__rt{transition:color .35s var(--ease)}
+.clash__st{
+  display:inline-flex;align-items:center;gap:.65em;white-space:nowrap;
+  font-size:.875rem;font-weight:500;line-height:1;
+  color:var(--clash);transition:color .35s var(--ease);
+}
+.clash__reg li.is-resolved .clash__rt{color:var(--fg-3)}
+.clash__reg li.is-resolved .clash__st{color:var(--fg-2)}
+.clash__reg li:not([data-live]) .clash__st{color:var(--fg-2)}
+
+@media (max-width:899.98px){
+  .clash__foot{grid-template-columns:minmax(0,1fr)}
+  .clash__cap,.clash__reg{grid-column:1 / -1}
+  .clash__reg{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
+  .clash__reg li:nth-child(4){border-bottom:0}
+  .clash__reg li:last-child{border-bottom:1px solid var(--ln)}
+}
+@media (max-width:599.98px){
+  .clash{--head-h:96px;--knob:44px}
+  .clash__hv{font-size:1rem}
+  .clash__reg li{grid-template-columns:2.4em minmax(0,1fr)}
+  .clash__reg .clash__st{grid-column:2;margin-top:6px}
+}
+@media (min-width:600px) and (max-width:899.98px){.clash{--head-h:92px}}
+@media (min-width:900px){.clash{--head-h:96px}}

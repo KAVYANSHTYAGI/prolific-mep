@@ -1,0 +1,91 @@
+/* ==========================================================================
+   work.css — Selected projects · image-led tiles, no card chrome
+   Layout (>=900px, 12 cols):
+     feature  cols 1-8 (rows 1-2)        A  cols 9-12 (pushed down)     B  cols 9-12
+     C        cols 1-5 (row 3)           D  cols 7-12 (row 3, pushed down)
+   Hover: image scale <=1.03 and an underline on the title. Nothing else moves.
+   ========================================================================== */
+
+.work{--work-gap:clamp(48px,5vw,80px)}
+
+/* ---------- head: h2 + lede left, text link right ---------- */
+.work__head{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;
+  gap:var(--s4) var(--s6);margin-bottom:clamp(32px,4.5vw,64px);
+}
+.work__head-body{display:flex;flex-direction:column;gap:var(--s4);max-width:52ch}
+.work__head-body > *{margin:0}
+
+/* ---------- grid ---------- */
+.work__grid{
+  display:grid;grid-template-columns:minmax(0,1fr);
+  column-gap:var(--col-gap);row-gap:var(--work-gap);align-items:start;
+}
+.work__item{min-width:0}
+
+@media (min-width:600px) and (max-width:899.98px){
+  .work__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .work__item--feature{grid-column:1 / -1}
+  .work__item--b,.work__item--d{margin-top:clamp(32px,6vw,48px)}
+}
+@media (min-width:900px){
+  .work__grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .work__item--feature{grid-column:1 / span 8;grid-row:1 / span 2}
+  .work__item--a{grid-column:9 / -1;grid-row:1;margin-top:clamp(56px,7vw,104px)}
+  .work__item--b{grid-column:9 / -1;grid-row:2}
+  .work__item--c{grid-column:1 / span 5;grid-row:3}
+  .work__item--d{grid-column:7 / -1;grid-row:3;margin-top:clamp(40px,6vw,96px)}
+}
+
+/* ---------- tile ---------- */
+.work-card{display:block;color:var(--fg);outline-offset:6px}
+
+.work-card__media{
+  --ar:4/3;
+  position:relative;margin:0;overflow:hidden;
+  aspect-ratio:var(--ar);background:var(--paper-3);border-radius:0;
+}
+.work-card--feature .work-card__media{--ar:5/6}
+.work-card__media--tall{--ar:4/5}
+.work-card__media--wide{--ar:4/3}
+.work__item--c .work-card__media{--ar:5/4}
+.work-card__media--land{--ar:3/2}
+@media (max-width:899.98px){
+  .work-card--feature .work-card__media{--ar:4/5}
+  .work-card__media--tall,.work-card__media--wide,.work__item--c .work-card__media,.work-card__media--land{--ar:4/3}
+}
+.work-card__media img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  transition:scale .6s var(--ease-out);
+}
+.work-card:hover .work-card__media img,
+.work-card:focus-visible .work-card__media img{scale:1.03}
+
+/* ---------- meta (title under the image) ---------- */
+.work-card__meta{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);padding-top:var(--s4)}
+.work-card__meta > *{margin:0}
+.work-card__title{
+  font-family:var(--display);font-weight:500;font-size:clamp(1.25rem,1.7vw,1.5rem);
+  line-height:1.2;letter-spacing:-.012em;color:var(--fg);text-wrap:balance;
+  text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.2em;
+  transition:text-decoration-color .3s var(--ease);
+}
+.work-card--feature .work-card__title{font-size:clamp(1.75rem,2.9vw,2.5rem);line-height:1.1;letter-spacing:-.02em}
+.work-card:hover .work-card__title,
+.work-card:focus-visible .work-card__title{text-decoration-color:currentColor}
+.work-card__where{font-size:.875rem;line-height:1.4;color:var(--fg-3);max-width:none}
+.work-card__line{font-size:1rem;line-height:1.55;color:var(--fg-2);max-width:48ch}
+.work-card__disc{font-size:.875rem;line-height:1.4;color:var(--fg-3);max-width:none}
+
+/* feature: plain facts row under the line */
+.work-card__facts{
+  align-self:stretch;display:flex;flex-wrap:wrap;gap:var(--s2) var(--s7);
+  margin:var(--s3) 0 0;padding-top:var(--s3);border-top:1px solid var(--ln);
+}
+.work-card__facts > div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.work-card__facts dt{font-size:.8125rem;font-weight:500;line-height:1.4;color:var(--fg-3)}
+.work-card__facts dd{margin:0;font-size:.9375rem;line-height:1.4;color:var(--fg)}
+
+@media (prefers-reduced-motion:reduce){
+  .work-card__media img,.work-card__title{transition:none}
+}

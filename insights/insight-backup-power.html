@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backup power: DG, UPS and the line in between — Prolific MEP Consultant Insights</title>
+<meta name="description" content="Where the diesel generator stops and the UPS starts — sizing standby power so the lights, lifts and life-safety systems never blink.">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="icon" href="../assets/img/brand/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Backup power: DG, UPS and the line in between">
+<meta property="og:description" content="Where the diesel generator stops and the UPS starts — sizing standby power so the lights, lifts and life-safety systems never blink.">
+<meta property="og:image" content="../assets/img/brand/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/legacy/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="site-header__pill">
+    <a class="brand" href="../index.html" aria-label="Prolific MEP Consultant — home">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(7.4 0) skewX(-18)"><rect x="3" y="1" width="5.2" height="22" rx="1" fill="#C8412A"/><rect x="10.6" y="1" width="5.2" height="22" rx="1" fill="#E5531C"/></g></svg>
+      <span class="brand__wm"><b>Prolific</b><span>MEP Consultant</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../services.html">Services</a><a href="../projects.html">Projects</a><a href="../experience.html">Track record</a><a href="../insights.html" aria-current="page">Insights</a><a href="../about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn header-cta" href="../contact.html">Start a project</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu" aria-label="Site menu">
+  <nav class="m-links" aria-label="Mobile">
+    <a href="../services.html">Services</a><a href="../projects.html">Projects</a><a href="../experience.html">Track record</a><a href="../insights.html">Insights</a><a href="../about.html">About</a><a href="../software.html">Software</a><a href="../contact.html">Contact</a>
+  </nav>
+  <div class="m-foot">
+    <a class="btn primary" href="../contact.html">Start a project</a>
+    <a href="tel:+911204560670">+91 120 4560670</a>
+    <a href="mailto:Prolificconsulting1@gmail.com">Prolificconsulting1@gmail.com</a>
+    <span>Office 3331, Angel Mega Mall, Kaushambi, Ghaziabad</span>
+  </div>
+</div>
+<main id="main">
+<article>
+<header class="article-hero">
+  <div class="container">
+    <p class="crumb"><a href="../index.html">Home</a> <span>/</span> <a href="../insights.html">Insights</a> <span>/</span> Electrical</p>
+    <span class="a-cat">Electrical · Power</span>
+    <h1>Backup power: DG, UPS and the line in between</h1>
+    <div class="article-meta">
+      <span class="au">Prolific MEP Engineering</span>
+      <span class="dot"></span><span>5 March 2026</span>
+      <span class="dot"></span><span>7 min read</span>
+    </div>
+    <div class="article-cover"><img src="../assets/img/photos/electrical.jpg" alt="Backup power: DG, UPS and the line in between"></div>
+  </div>
+</header>
+<div class="article-body">
+<p class="lead">When the grid drops, two very different machines share the job of keeping a building alive. A generator can power the whole building, but it takes time to start. A UPS responds instantly, but only carries a small, critical load for minutes. The art is in the handover between them.</p>
+<h2>The generator: capacity, with a delay</h2>
+<p>A <strong>diesel generator</strong> is the workhorse of standby power. On a grid failure, an auto-mains-failure panel senses the loss, starts the set, and an <strong>automatic transfer switch (ATS)</strong> moves the load across — typically within 10 to 30 seconds. From then on, the DG can run essential, or even the entire, building load for as long as there is fuel.</p>
+<p>Sizing it is a discipline of its own. You account for the steady running load, but also the <em>starting</em> load — motors, lifts and pumps draw several times their running current for an instant, and the generator must swallow that surge without its voltage collapsing.</p>
+<figure class="fig"><div class="dwg-frame"><img src="../assets/img/draw/electrical-sld.svg" alt="Indicative single line — grid and DG feeding a common LT bus through transfer, then out to distribution boards."></div><figcaption>Indicative single line — grid and DG feeding a common LT bus through transfer, then out to distribution boards.</figcaption></figure>
+<h2>The UPS: instant, but brief</h2>
+<p>Those 10 to 30 seconds while the generator spins up are an eternity for a server or an operating theatre. A <strong>UPS</strong> — battery-backed and online — bridges the gap with zero break, holding the critical load through the changeover and for a few minutes beyond.</p>
+<p>The key word is <em>critical</em>. A UPS is expensive energy, so it carries only what truly cannot blink:</p>
+<ul><li>Servers, network and data-centre IT loads</li><li>Critical medical equipment and operating theatres</li><li>Security, access control, CCTV and the fire-alarm system</li><li>Emergency lighting and life-safety controls</li></ul>
+<h2>Designing the handover</h2>
+<p>A clean standby scheme layers the two. The grid feeds everything in normal operation. On failure, the UPS instantly holds the critical bus while the rest of the building goes dark for a few seconds; the generator starts, the ATS transfers, and the wider essential load comes back; the UPS, now fed by the generator, recharges and waits for the next event.</p>
+<blockquote>The UPS buys you seconds; the generator buys you hours. A good design hands cleanly from one to the other.</blockquote>
+<p>Get the segregation right — which loads are essential, which are critical, which can wait — and a power cut becomes a non-event for the people who matter most in the building.</p>
+<div class="callout"><h4>Key takeaways</h4><ul><li>DG provides capacity but starts in 10–30 s; UPS is instant but short.</li><li>Size the generator for starting surge, not just steady-state load.</li><li>Put only truly critical loads (IT, medical, life-safety) on the UPS.</li><li>Design the UPS-to-generator handover as one coordinated sequence.</li></ul></div>
+</div>
+<div class="article-foot">
+  <div class="by">
+    <div><b>Prolific MEP Engineering</b><span>Engineering team, Prolific MEP Consultant &middot; 20+ years in MEP design</span></div>
+  </div>
+  <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;">
+    <a class="btn ghost" href="../insights.html">All insights</a>
+    <a class="btn primary" href="../contact.html">Discuss your project
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+  </div>
+</div>
+</article>
+<section class="section tight bg-paper2">
+  <div class="container">
+    <h2 class="sec-h">Read next</h2>
+    <div class="read-next">
+      <a class="article" href="insight-boq-automation.html">
+        <div class="ph"><img src="../assets/img/photos/server-tech.jpg" alt="" loading="lazy"><span class="cat">BIM · Workflow</span></div>
+        <div class="body"><h3>From BOQ by hand to automated quantities</h3><div class="meta"><span>5 min read</span></div></div>
+      </a><a class="article" href="insight-mep-coordination.html">
+        <div class="ph"><img src="../assets/img/photos/analytics.jpg" alt="" loading="lazy"><span class="cat">BIM · Coordination</span></div>
+        <div class="body"><h3>Why MEP coordination quietly decides a project's fate</h3><div class="meta"><span>8 min read</span></div></div>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand footer-col">
+        <a class="brand" href="../index.html" aria-label="Prolific MEP Consultant — home">
+          <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(7.4 0) skewX(-18)"><rect x="3" y="1" width="5.2" height="22" rx="1" fill="#C8412A"/><rect x="10.6" y="1" width="5.2" height="22" rx="1" fill="#E5531C"/></g></svg>
+          <span class="brand__wm"><b>Prolific</b><span>MEP Consultant</span></span>
+        </a>
+        <p>MEP design &amp; engineering consultants. We advise, we design, we assess, we deliver — from concept to commissioning.</p>
+      </div>
+      <div class="footer-col"><h4>Services</h4>
+        <a href="../services.html#hvac">HVAC &amp; Ventilation</a><a href="../services.html#electrical">Electrical</a><a href="../services.html#plumbing">Plumbing &amp; PHE</a><a href="../services.html#fire">Fire Protection</a><a href="../services.html#elv">ELV &amp; BMS</a><a href="../services.html#industrial">Industrial MEP</a>
+      </div>
+      <div class="footer-col"><h4>Company</h4>
+        <a href="../about.html">About</a><a href="../projects.html">Projects</a><a href="../experience.html">Track record</a><a href="../insights.html">Insights</a><a href="../software.html">Software</a><a href="../contact.html">Contact</a>
+      </div>
+      <div class="footer-col"><h4>Get in touch</h4>
+        <a href="tel:+911204560670">+91 120 4560670</a>
+        <a href="mailto:Prolificconsulting1@gmail.com">Prolificconsulting1@gmail.com</a>
+        <a class="addr" href="https://maps.google.com/?q=Angel+Mega+Mall+Kaushambi+Ghaziabad" target="_blank" rel="noopener">Office 3331, Angel Mega Mall,<br>Kaushambi, Ghaziabad, UP</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Prolific MEP Consultant (OPC) Pvt. Ltd. &middot; CIN U93030UP2015OPC068272</span>
+      <span>Ghaziabad, India</span>
+    </div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/919958699330?text=Hi%20Prolific%20MEP%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.4.7 4.7 1.9 6.7L3 29l7-1.8c1.9 1 4 1.6 6 1.6 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm0 22.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.2 1.1 1.1-4.1-.2-.4a10 10 0 01-1.5-5.2C5.8 9.8 10.4 5.3 16 5.3s10.2 4.5 10.2 10.2S21.6 25.7 16 25.7zm5.7-7.6c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.6.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/></svg>
+</a>
+<button class="to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<script src="../assets/legacy/main.js"></script>
+</body>
+</html>

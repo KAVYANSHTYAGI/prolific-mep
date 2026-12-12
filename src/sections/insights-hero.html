@@ -1,0 +1,25 @@
+<!-- INSIGHTS · hero. Heading and lede, then search and topic filters wired by assets/js/sections/insights.js
+     (live filter, aria-live count). -->
+<section class="section section--ink ins-hero" id="top" data-theme="dark" aria-labelledby="ins-hero-title">
+  <div class="container">
+    <div class="ins-hero__copy">
+      <h1 class="h1" id="ins-hero-title" data-split="lines" data-delay=".1">MEP engineering notes</h1>
+      <p class="lede" data-reveal="up" data-delay=".4">Practical notes from the design desk on data-centre cooling, power, corrosion, HVAC, fire and building coordination. Where a method can be calculated, the calculator sits inside the article.</p>
+    </div>
+
+    <form class="ins-filter" id="ins-filter" role="search" aria-label="Search and filter notes" data-reveal="up" data-delay=".2">
+      <div class="ins-search">
+        <label class="ins-search__label" for="ins-q">Search the notes</label>
+        <div class="ins-search__field">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input id="ins-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Try duct, PUE, NFPA or corrosion" aria-controls="ins-grid">
+        </div>
+      </div>
+      <div class="ins-chips" role="group" aria-label="Filter by topic"><button class="chip is-active" type="button" aria-pressed="true" data-topic="all">All <b>18</b></button><button class="chip" type="button" aria-pressed="false" data-topic="dc">Data-centre cooling <b>4</b></button><button class="chip" type="button" aria-pressed="false" data-topic="power">Power &amp; grid <b>2</b></button><button class="chip" type="button" aria-pressed="false" data-topic="corr">Corrosion &amp; water <b>2</b></button><button class="chip" type="button" aria-pressed="false" data-topic="hvac">HVAC <b>6</b></button><button class="chip" type="button" aria-pressed="false" data-topic="fire">Fire &amp; plumbing <b>3</b></button><button class="chip" type="button" aria-pressed="false" data-topic="smart">Smart buildings &amp; BIM <b>3</b></button><button class="chip" type="button" aria-pressed="false" data-topic="sec">Security &amp; ELV <b>1</b></button><button class="chip" type="button" aria-pressed="false" data-topic="ind">Industrial <b>0</b></button>
+        
+        <button class="chip" type="button" aria-pressed="false" data-calc-toggle>Has a calculator <b>4</b></button>
+      </div>
+      <p class="ins-count" id="ins-count" role="status" aria-live="polite" aria-atomic="true">Showing all 18 notes</p>
+    </form>
+  </div>
+</section>

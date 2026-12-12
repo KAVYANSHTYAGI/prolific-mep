@@ -1,0 +1,118 @@
+/* ==========================================================================
+   proof.css — home: client names + the one stat row (proof and record merged)
+   Hooks (assets/js/sections/proof.js):
+     #proof  .proof__ticker  .proof__track  .proof__list  .proof__pause  .proof__stats
+   Motion: transform only (slow marquee). Pauses on hover/focus and via the button.
+   Reduced motion = static wrapped list.
+   ========================================================================== */
+
+.proof{padding-block:clamp(48px,6vw,88px) clamp(56px,7vw,104px)}
+
+/* ---------- heading row: h2 + text link ---------- */
+.proof__head{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:var(--s3) var(--s5);
+}
+.proof__title{margin:0}
+.proof__tools{display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap}
+
+/* pause / play control (WCAG 2.2.2 — the names move for more than 5s) */
+.proof__pause{
+  display:inline-flex;align-items:center;gap:.6em;
+  min-height:44px;padding:0 10px;
+  font-family:var(--sans);font-size:.875rem;font-weight:500;line-height:1;color:var(--fg-2);
+  border-radius:var(--r);
+  transition:color .2s var(--ease);
+}
+.proof__pause:hover,.proof__pause:focus-visible{color:var(--fg)}
+.proof__pause-ico{position:relative;display:block;width:10px;height:11px;flex:none}
+.proof__pause-ico::before,.proof__pause-ico::after{
+  content:"";position:absolute;top:0;bottom:0;width:3px;background:currentColor;
+}
+.proof__pause-ico::before{left:0}
+.proof__pause-ico::after{right:0}
+.proof.is-paused .proof__pause-ico::after{display:none}
+.proof.is-paused .proof__pause-ico::before{width:10px;clip-path:polygon(0 0,100% 50%,0 100%)}
+
+/* ---------- client names ---------- */
+.proof__ticker{
+  position:relative;overflow:hidden;
+  margin-block:clamp(20px,2.6vw,32px) clamp(40px,5vw,72px);
+  border-block:1px solid var(--ln);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 clamp(24px,6vw,96px),#000 calc(100% - clamp(24px,6vw,96px)),transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 clamp(24px,6vw,96px),#000 calc(100% - clamp(24px,6vw,96px)),transparent 100%);
+}
+.proof__track{
+  display:flex;width:max-content;
+  animation:proof-marquee var(--proof-dur,90s) linear infinite;
+  will-change:transform;
+}
+.proof__list{display:flex;align-items:center;flex:none}
+.proof__list li{
+  display:flex;align-items:center;flex:none;white-space:nowrap;
+  padding:clamp(14px,1.8vw,20px) clamp(20px,2.6vw,36px);
+  border-left:1px solid var(--ln);
+  font-family:var(--sans);font-weight:500;font-size:clamp(1.0625rem,1.5vw,1.25rem);line-height:1.2;
+  color:var(--fg-2);
+}
+@keyframes proof-marquee{to{transform:translateX(-50%)}}
+
+.proof__ticker:hover .proof__track,
+.proof__ticker:focus-within .proof__track,
+.proof.is-paused .proof__track,.proof.is-offscreen .proof__track{animation-play-state:paused}
+
+/* ---------- stats: 4 x 3 cols of the 12-col grid, hairline verticals, no tiles ---------- */
+.proof__stats{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:var(--col-gap);
+}
+.proof__stat{
+  position:relative;grid-column:span 3;min-width:0;
+  display:flex;flex-direction:column;gap:var(--s2);
+}
+/* divider sits in the middle of the column gap, so text starts exactly on grid lines 1/4/7/10 */
+.proof__stat + .proof__stat::before{
+  content:"";position:absolute;top:0;bottom:0;left:calc(var(--col-gap) / -2);
+  width:1px;background:var(--ln);
+}
+.proof__num{
+  display:flex;align-items:baseline;
+  font-family:var(--display);font-weight:500;
+  font-size:clamp(2.5rem,4.4vw,3.75rem);line-height:1;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums lining-nums;
+  color:var(--fg);
+}
+/* the sizer reserves the final width so the "+" never jumps while counting */
+.proof__count{display:inline-grid}
+.proof__count > *{grid-area:1 / 1}
+.proof__sizer{visibility:hidden}
+.proof__count > [data-count]{justify-self:start}
+.proof__plus{margin-left:.02em}
+.proof__lab{font-size:.875rem;line-height:1.45;color:var(--fg-2);max-width:22ch}
+
+/* ---------- < 900px: 2 x 2 ---------- */
+@media (max-width:899.98px){
+  .proof__stats{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0}
+  .proof__stat{grid-column:auto;padding-block:clamp(18px,4.6vw,26px)}
+  .proof__stat:nth-child(n+3){border-top:1px solid var(--ln)}
+  .proof__stat:nth-child(odd){padding-right:var(--s4)}
+  .proof__stat:nth-child(even){padding-left:var(--s4);border-left:1px solid var(--ln)}
+  .proof__stat + .proof__stat::before{display:none}
+}
+@media (max-width:359.98px){
+  .proof__num{font-size:2.25rem}
+}
+
+/* ---------- reduced motion: static, wrapped list ---------- */
+@media (prefers-reduced-motion:reduce){
+  .proof__pause{display:none!important}
+  .proof__ticker{overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .proof__track{animation:none;width:auto;will-change:auto;flex-wrap:wrap}
+  .proof__list{flex-wrap:wrap}
+  .proof__list[aria-hidden="true"]{display:none}
+}
+html.reduce .proof__pause{display:none!important}
+html.reduce .proof__ticker{overflow:visible;-webkit-mask-image:none;mask-image:none}
+html.reduce .proof__track{animation:none;width:auto;will-change:auto}
+html.reduce .proof__list{flex-wrap:wrap}
+html.reduce .proof__list[aria-hidden="true"]{display:none}

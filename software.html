@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Software — AutoLISP Toolkit for MEP drafting | Prolific MEP Consultant</title>
+<meta name="description" content="A commercial AutoLISP toolkit for MEP drafting, built by working MEP engineers. Browse the command packs, pricing and answers to common questions.">
+<meta name="theme-color" content="#0A1622">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/img/brand/favicon.svg" type="image/svg+xml">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prolific MEP Consultant">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Software — AutoLISP Toolkit for MEP drafting | Prolific MEP Consultant">
+<meta property="og:description" content="A commercial AutoLISP toolkit for MEP drafting, built by working MEP engineers. Browse the command packs, pricing and answers to common questions.">
+<meta property="og:url" content="https://kavyanshtyagi.github.io/prolific-mep/software.html">
+<meta property="og:image" content="https://kavyanshtyagi.github.io/prolific-mep/assets/img/brand/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Software — AutoLISP Toolkit for MEP drafting | Prolific MEP Consultant">
+<meta name="twitter:description" content="A commercial AutoLISP toolkit for MEP drafting, built by working MEP engineers. Browse the command packs, pricing and answers to common questions.">
+<meta name="twitter:image" content="https://kavyanshtyagi.github.io/prolific-mep/assets/img/brand/og-image.jpg">
+
+<!-- progressive enhancement flags — must run before first paint -->
+<script>
+(function(d){var h=d.documentElement;h.classList.add('js');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('reduce');
+/* safety net: if the motion engine never arrives, un-hide everything */
+setTimeout(function(){if(!window.PM)h.classList.remove('js')},7000);})(document);
+</script>
+
+<!-- fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap">
+
+<!-- foundation styles -->
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+
+<link rel="stylesheet" href="assets/css/sections/software-page.css">
+</head>
+<body data-page="software">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- icon + brand sprite: <svg class="icon"><use href="#i-arrow"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="pm-mark" viewBox="0 0 24 24">
+      <g transform="translate(7.4 0) skewX(-18)">
+        <rect x="3" y="1" width="5.2" height="22" rx="1" fill="#C8412A"/>
+        <rect x="10.6" y="1" width="5.2" height="22" rx="1" fill="#E5531C"/>
+      </g>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A15 15 0 014 5a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 6.5l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0113 0c0 5.3-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.4.7 4.7 1.9 6.7L3 29l7-1.8c1.9 1 4 1.6 6 1.6 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm0 22.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.2 1.1 1.1-4.1-.2-.4a10 10 0 01-1.5-5.2C5.8 9.8 10.4 5.3 16 5.3s10.2 4.5 10.2 10.2S21.6 25.7 16 25.7zm5.7-7.6c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.6.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-frame" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 14l5-4.5 4 3.5 3-2.5 5 4.5M15.5 8.5h.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-record" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1 0)"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 10h7M8.5 13h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============================ HEADER (floating glass pill) ============================ -->
+<header class="site-header" id="site-header" data-scheme="dark">
+  <div class="site-header__pill">
+    <a class="brand" href="index.html" aria-label="Prolific MEP Consultant — home">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#pm-mark"/></svg>
+      <span class="brand__wm"><b>Prolific</b><span>MEP Consultant</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="services.html" data-nav="services">Services</a>
+      <a href="projects.html" data-nav="projects">Projects</a>
+      <a href="experience.html" data-nav="experience">Track record</a>
+      <a href="insights.html" data-nav="insights">Insights</a>
+      <a href="about.html" data-nav="about">About</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="btn btn--primary btn--sm site-header__cta" href="contact.html">Start a project <span class="btn__arrow" aria-hidden="true"></span></a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="burger__bar"></span><span class="burger__bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ MOBILE MENU ============================ -->
+<div class="m-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" inert>
+  <div class="container m-menu__inner">
+    <nav class="m-menu__nav" aria-label="Mobile">
+      <a class="m-link" style="--i:0" href="services.html" data-nav="services"><span class="m-link__t">Services</span></a>
+      <a class="m-link" style="--i:1" href="projects.html" data-nav="projects"><span class="m-link__t">Projects</span></a>
+      <a class="m-link" style="--i:2" href="experience.html" data-nav="experience"><span class="m-link__t">Track record</span></a>
+      <a class="m-link" style="--i:3" href="insights.html" data-nav="insights"><span class="m-link__t">Insights</span></a>
+      <a class="m-link" style="--i:4" href="about.html" data-nav="about"><span class="m-link__t">About</span></a>
+      <a class="m-link" style="--i:5" href="software.html" data-nav="software"><span class="m-link__t">Software</span></a>
+      <a class="m-link" style="--i:6" href="contact.html" data-nav="contact"><span class="m-link__t">Contact</span></a>
+    </nav>
+    <div class="m-menu__foot">
+      <a class="btn btn--primary btn--lg btn--block" href="contact.html">Start a project <span class="btn__arrow" aria-hidden="true"></span></a>
+      <dl class="m-menu__meta">
+        <div><dt>Landline</dt><dd><a href="tel:+911204560670">+91 120 4560670</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:Prolificconsulting1@gmail.com">Prolificconsulting1@gmail.com</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/919958699330" target="_blank" rel="noopener">Chat on WhatsApp</a></dd></div>
+        <div><dt>Office</dt><dd>Office 3331, Angel Mega Mall, Kaushambi, Ghaziabad</dd></div>
+      </dl>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ BOTTOM QUICK NAV (phones / small tablets, < 900px) ============================ -->
+<nav class="bottom-bar" id="bottom-bar" aria-label="Quick navigation">
+  <ul class="bottom-bar__list">
+    <li><a class="bb-item" href="index.html" data-nav="index"><svg class="bb-item__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span class="bb-item__t">Home</span></a></li>
+    <li><a class="bb-item" href="services.html" data-nav="services"><svg class="bb-item__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg><span class="bb-item__t">Services</span></a></li>
+    <li><a class="bb-item" href="projects.html" data-nav="projects"><svg class="bb-item__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-frame"/></svg><span class="bb-item__t">Projects</span></a></li>
+    <li><a class="bb-item" href="experience.html" data-nav="experience" aria-label="Track record"><svg class="bb-item__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-record"/></svg><span class="bb-item__t">Record</span></a></li>
+    <li><a class="bb-item bb-item--cta" href="contact.html" data-nav="contact"><svg class="bb-item__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg><span class="bb-item__t">Contact</span></a></li>
+  </ul>
+</nav>
+
+<main id="main">
+  <!-- SOFTWARE · hero. Copy left, command-palette strip right (real v1 command names; the <ul> is the real content,
+     software-page.js only animates which row is active). -->
+<section class="section section--ink swp-hero" id="top" data-theme="dark" aria-labelledby="swp-hero-title">
+  <div class="container">
+    <div class="swp-hero__grid">
+
+      <div class="swp-hero__copy">
+        <h1 class="h1 swp-hero__title" id="swp-hero-title" data-split="lines" data-delay=".1">MEP drafting commands for AutoCAD and ZWCAD</h1>
+        <p class="lede swp-hero__lede" data-reveal="up" data-delay=".4">The Prolific MEP LISP Toolkit is the AutoLISP library our studio draws with every day: ducts, sprinklers, pipes, cable trays and the calculations between them. More than 180 commands, built on 90+ projects and now available to other engineers and draughtsmen.</p>
+        <div class="swp-hero__cta" data-reveal="up" data-delay=".55">
+          <a class="btn btn--primary btn--lg" href="#pricing">See pricing <span class="btn__arrow" aria-hidden="true"></span></a>
+          <a class="btn btn--ghost btn--lg" href="toolkit.html">Read the command reference</a>
+        </div>
+        <p class="swp-hero__note" data-reveal="fade" data-delay=".7">Prices are in USD per user. There is no online checkout: licences are issued after you contact us.</p>
+      </div>
+
+      <figure class="swp-term" id="swp-term" data-reveal="up" data-delay=".25" aria-labelledby="swp-term-cap">
+        <figcaption class="swp-term__bar">
+          <span id="swp-term-cap">AutoCAD / ZWCAD command line</span>
+          <button class="swp-term__pause" type="button" id="swp-term-pause" aria-pressed="false" hidden>Pause</button>
+        </figcaption>
+        <div class="swp-term__screen" aria-hidden="true">
+          <p class="swp-term__prompt"><span class="swp-term__ps">Command:</span> <span class="swp-term__typed" id="swp-typed">SPRAUTO2</span><span class="swp-term__caret"></span></p>
+          <div class="swp-term__out" id="swp-out">
+            <p class="dim">; Prolific MEP &middot; Fire Protection Pack</p>
+            <p>Select sprinkler blocks by window/crossing: <b>12 found</b></p>
+            <p class="ok">&#10003; grid detected &mdash; 3 columns &times; 4 rows</p>
+            <p class="ok">&#10003; branch + main piping drawn</p>
+            <p class="ok">&#10003; &Oslash;25 / &Oslash;32 / &Oslash;40 / &Oslash;50 &mdash; colour-coded + labelled</p>
+            <p class="ok">&#10003; feed header set</p>
+            <p>Sprinkler piping created successfully.</p>
+          </div>
+        </div>
+        <ul class="swp-term__list" id="swp-list">
+          <li class="swp-cmd" data-cmd="SPRAUTO2" data-disc="fire"><code>SPRAUTO2</code><span>Auto sprinkler piping from a window-select of heads.</span></li>
+          <li class="swp-cmd" data-cmd="CFM@ACPH" data-disc="hvac"><code>CFM@ACPH</code><span>Ventilation airflow from room area at 6&ndash;60 air changes an hour.</span></li>
+          <li class="swp-cmd" data-cmd="MHTAG" data-disc="plumb"><code>MHTAG</code><span>Tags manhole invert levels and the fall along a sewer run.</span></li>
+          <li class="swp-cmd" data-cmd="CABLETRAY" data-disc="elec"><code>CABLETRAY</code><span>Draws cable tray by picking points, with width and layer control.</span></li>
+          <li class="swp-cmd" data-cmd="LDB" data-disc="elec"><code>LDB</code><span>Builds a load-distribution-board schedule as a table.</span></li>
+          <li class="swp-cmd" data-cmd="TAPER" data-disc="hvac"><code>TAPER</code><span>Round-to-round, round-to-square and square-to-round transitions.</span></li>
+          <li class="swp-cmd" data-cmd="SPRGRID5" data-disc="fire"><code>SPRGRID5</code><span>Lays out a sprinkler grid from a sample head.</span></li>
+          <li class="swp-cmd" data-cmd="FU" data-disc="plumb"><code>FU</code><span>Sums fixture units across selected fixtures for pipe sizing.</span></li>
+          <li class="swp-cmd" data-cmd="TFAULT" data-disc="elec"><code>TFAULT</code><span>Transformer and fault-current calculation.</span></li>
+        </ul>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+  <!-- SOFTWARE · packs. Pack explorer: WAI-ARIA tablist (vertical on desktop, horizontal strip on mobile).
+     Fire is selected by default (animated SPRAUTO2 drawing). Figures are inline SVG; discipline colour appears
+     only inside the drawings. Prices: v1's INR figures with v1's approximate USD, USD shown first.
+     Behaviour: assets/js/sections/software-page.js -->
+<section class="section section--paper swp-packs" id="packs" data-theme="light" aria-labelledby="swp-packs-title">
+  <div class="container">
+    <div class="swp-packs__head">
+      <h2 class="h2" id="swp-packs-title" data-split="lines">Four discipline packs</h2>
+      <p class="lede" data-reveal="up">Every pack is AutoLISP the studio already runs on live projects. Most commands ask only for a size, an area or a couple of points, then draw, size or calculate.</p>
+    </div>
+
+    <div class="swp-pk" id="swp-pk">
+      <div class="swp-pk__rail">
+        <div class="swp-pk__tabs" role="tablist" aria-label="Discipline packs" aria-orientation="vertical">
+        <button class="swp-tab" role="tab" id="tab-fire" type="button" aria-selected="true" aria-controls="panel-fire" tabindex="0">
+          <span class="swp-tab__name">Fire Protection</span>
+          <span class="swp-tab__meta">Auto sprinkler piping</span>
+        </button>
+        <button class="swp-tab" role="tab" id="tab-hvac" type="button" aria-selected="false" aria-controls="panel-hvac" tabindex="-1">
+          <span class="swp-tab__name">HVAC &amp; Ventilation</span>
+          <span class="swp-tab__meta">15+ commands</span>
+        </button>
+        <button class="swp-tab" role="tab" id="tab-plumbing" type="button" aria-selected="false" aria-controls="panel-plumbing" tabindex="-1">
+          <span class="swp-tab__name">Plumbing &amp; PHE</span>
+          <span class="swp-tab__meta">10+ commands</span>
+        </button>
+        <button class="swp-tab" role="tab" id="tab-electrical" type="button" aria-selected="false" aria-controls="panel-electrical" tabindex="-1">
+          <span class="swp-tab__name">Electrical &amp; ELV</span>
+          <span class="swp-tab__meta">15+ commands</span>
+        </button>
+        </div>
+        <p class="swp-pk__more">Plus 60+ drafting helpers for numbering, counting, areas, layers, viewports and dimensioning, listed in the <a class="link-u" href="toolkit.html#utilities">command reference</a>.</p>
+      </div>
+      <div class="swp-pk__stage" id="swp-stage">
+      <div class="swp-pk__panel" id="panel-fire" role="tabpanel" aria-labelledby="tab-fire" tabindex="0" data-pack="fire" data-disc="fire">
+        <div class="swp-pp">
+          <header class="swp-pp__head">
+            <div class="swp-pp__id"><h3 class="swp-pp__name">Fire Protection</h3><span class="swp-pp__flag">Flagship pack</span></div>
+            <p class="swp-pp__price"><b>$115</b><span>per user, perpetual licence</span><small>India: &#8377;9,500</small></p>
+          </header>
+          <h4 class="swp-pp__title">Fire Protection sprinkler piping in one command.</h4>
+          <p class="swp-pp__lead">Window-select your sprinkler heads and <code>SPRAUTO2</code> auto-routes the branch and main piping &mdash; sizing and colour-coding each run, placing diameter labels, and sliding the feed header live as you move the mouse.</p>
+          <figure class="swp-fig">
+            <svg class="swp-svg swp-svg--fire" id="fs-svg" viewBox="0 0 800 440" role="img" aria-labelledby="fs-t fs-d" focusable="false">
+<title id="fs-t">Sprinkler layout drawn by SPRAUTO2</title>
+<desc id="fs-d">A plan of twelve sprinkler heads in three columns and four rows. SPRAUTO2 detects the grid, draws diameter-graded branch pipes and a main, and slides the feed header from the side of the grid to its centre.</desc>
+<rect class="fs-room" x="60" y="40" width="700" height="360"/>
+<text class="lbl lbl--dim" x="60" y="26">SPRAUTO2 · fire plan · illustrative</text>
+<rect class="fs-win" x="226" y="64" width="448" height="332"/>
+<text class="lbl fs-found" x="674" y="56" text-anchor="end">12 found</text>
+<text class="lbl lbl--dim fs-grid" x="450" y="418" text-anchor="middle">grid detected · 3 columns × 4 rows</text>
+<g class="fs-pipes fs-shared">
+  <g class="d25"><line class="d" x1="450" y1="90" x2="630" y2="90"/><line class="d" x1="450" y1="180" x2="630" y2="180"/><line class="d" x1="450" y1="270" x2="630" y2="270"/><line class="d" x1="450" y1="360" x2="630" y2="360"/></g>
+</g>
+<g class="fs-side">
+  <g class="d40"><line class="d" x1="110" y1="90" x2="270" y2="90"/><line class="d" x1="110" y1="180" x2="270" y2="180"/><line class="d" x1="110" y1="270" x2="270" y2="270"/><line class="d" x1="110" y1="360" x2="270" y2="360"/></g>
+  <g class="d32"><line class="d" x1="270" y1="90" x2="450" y2="90"/><line class="d" x1="270" y1="180" x2="450" y2="180"/><line class="d" x1="270" y1="270" x2="450" y2="270"/><line class="d" x1="270" y1="360" x2="450" y2="360"/></g>
+  <g class="d50"><line class="d" x1="110" y1="90" x2="110" y2="404"/></g>
+  <g class="lbl-g"><text class="lbl lbl--pipe" x="190" y="78" text-anchor="middle">Ø40</text><text class="lbl lbl--pipe" x="360" y="78" text-anchor="middle">Ø32</text><text class="lbl lbl--pipe" x="96" y="236" text-anchor="end">Ø50</text></g>
+</g>
+<g class="fs-centre">
+  <g class="d25"><line class="d" x1="270" y1="90" x2="360" y2="90"/><line class="d" x1="270" y1="180" x2="360" y2="180"/><line class="d" x1="270" y1="270" x2="360" y2="270"/><line class="d" x1="270" y1="360" x2="360" y2="360"/></g>
+  <g class="d32"><line class="d" x1="360" y1="90" x2="450" y2="90"/><line class="d" x1="360" y1="180" x2="450" y2="180"/><line class="d" x1="360" y1="270" x2="450" y2="270"/><line class="d" x1="360" y1="360" x2="450" y2="360"/></g>
+  <g class="d50"><line class="d" x1="360" y1="90" x2="360" y2="404"/></g>
+  <g class="lbl-g"><text class="lbl lbl--pipe" x="315" y="78" text-anchor="middle">Ø25</text><text class="lbl lbl--pipe" x="405" y="78" text-anchor="middle">Ø32</text><text class="lbl lbl--pipe" x="346" y="236" text-anchor="end">Ø50</text></g>
+</g>
+<g class="lbl-g fs-shared-lbl"><text class="lbl lbl--pipe" x="540" y="78" text-anchor="middle">Ø25</text></g>
+<g transform="translate(270 90)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(450 90)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(630 90)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(270 180)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(450 180)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(630 180)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(270 270)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(450 270)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(630 270)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(270 360)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(450 360)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g transform="translate(630 360)"><g class="fs-head"><circle r="8"/><path d="M-4.5-4.5l9 9M-4.5 4.5l9-9"/></g></g>
+<g class="fs-feed" transform="translate(110 404)"><g class="fs-feed-in"><circle r="9"/><path d="M0-14V14M-14 0H14"/><text class="lbl fs-ft-side" x="16" y="-12">FEED · side header</text><text class="lbl fs-ft-centre" x="16" y="-12">FEED · centre header</text></g></g>
+<g class="fs-legend" aria-hidden="true">
+  <line class="lg25" x1="520" y1="22" x2="536" y2="22"/><text class="lbl lbl--dim" x="542" y="26">Ø25</text>
+  <line class="lg32" x1="582" y1="22" x2="598" y2="22"/><text class="lbl lbl--dim" x="604" y="26">Ø32</text>
+  <line class="lg40" x1="644" y1="22" x2="660" y2="22"/><text class="lbl lbl--dim" x="666" y="26">Ø40</text>
+  <line class="lg50" x1="706" y1="22" x2="722" y2="22"/><text class="lbl lbl--dim" x="728" y="26">Ø50</text>
+</g>
+</svg>
+            <figcaption>Illustrative diagram, redrawn from the routine&rsquo;s behaviour. Pipe colours are by diameter.</figcaption>
+          </figure>
+          <ol class="swp-steps" aria-label="What SPRAUTO2 does, in order">
+            <li class="swp-step is-on" data-step="1"><span class="swp-step__n">1</span><b>Reads the layout</b><span>Detects rows and columns from the placed heads.</span></li>
+            <li class="swp-step" data-step="2"><span class="swp-step__n">2</span><b>Sizes &amp; colours pipe</b><span>Diameter-graded runs, labelled, on the right layers.</span></li>
+            <li class="swp-step" data-step="3"><span class="swp-step__n">3</span><b>Slides the feed header</b><span>Side header outside the grid, centre header inside, live to your cursor.</span></li>
+          </ol>
+          <button class="swp-replay btn btn--ghost btn--sm" type="button" id="swp-replay" hidden>Replay the routine</button>
+          <dl class="swp-cmds">
+            <div class="swp-cmdrow swp-cmdrow--lead"><dt><code>SPRAUTO2</code></dt><dd>Auto sprinkler piping. Window-select the heads; it detects the grid, draws branch and main, sizes and colour-codes each run, labels diameters and lets you slide a side or centre feed header with the cursor.</dd></div><div class="swp-cmdrow"><dt><code>SPRGRID5</code></dt><dd>Lays out a sprinkler grid from a sample head and creates the dimensions.</dd></div><div class="swp-cmdrow"><dt><code>SSP / SSU</code></dt><dd>Sets out sprinkler heads at code spacing.</dd></div><div class="swp-cmdrow"><dt><code>PIPESDIA</code></dt><dd>Sizes branch and main pipe by the number of heads served.</dd></div><div class="swp-cmdrow"><dt><code>SDLOOP</code></dt><dd>Draws a sprinkler distribution loop.</dd></div>
+          </dl>
+          <p class="swp-pp__also"><span class="swp-pp__alsoh">Also in the pack:</span> Grid, spacing and pipe-sizing helpers sit beside the flagship.</p>
+          <footer class="swp-pp__foot">
+            <a class="link-arrow" href="toolkit.html#fire">Fire commands in the reference <span class="btn__arrow" aria-hidden="true"></span></a>
+            <a class="btn btn--ink btn--sm" href="contact.html">Get this pack <span class="btn__arrow" aria-hidden="true"></span></a>
+          </footer>
+        </div>
+      </div>
+      <div class="swp-pk__panel" id="panel-hvac" role="tabpanel" aria-labelledby="tab-hvac" tabindex="0" data-pack="hvac" data-disc="hvac" hidden>
+        <div class="swp-pp">
+          <header class="swp-pp__head">
+            <div class="swp-pp__id"><h3 class="swp-pp__name">HVAC &amp; Ventilation</h3><span class="swp-pp__flag">15+ commands</span></div>
+            <p class="swp-pp__price"><b>$89</b><span>per user, perpetual licence</span><small>India: &#8377;7,500</small></p>
+          </header>
+          <h4 class="swp-pp__title">HVAC &amp; Ventilation ducts, then the airflow numbers.</h4>
+          <p class="swp-pp__lead">Draw ducts, flex, tapers, radius elbows, grilles and shoes &mdash; then compute ventilation airflow, plantroom and toilet exhaust, fresh air and cooling load straight from drawn areas.</p>
+          <figure class="swp-fig">
+            <svg class="swp-svg" viewBox="0 0 800 440" role="img" aria-labelledby="hv-t hv-d" focusable="false">
+<title id="hv-t">HVAC duct run with command callouts</title>
+<desc id="hv-d">A plan of a double-line duct leaving an air-handling unit, reducing through a taper, turning through a radius elbow and ending in a grille, with a branch tap and grille on the main run.</desc>
+<path class="f" d="M100 165H380L500 178H580A86 86 0 0 1 666 264V360H622V264A42 42 0 0 0 580 222H500L380 235H100Z"/>
+<rect class="d k" x="50" y="165" width="50" height="70"/><text class="lbl lbl--dim" x="75" y="205" text-anchor="middle">AHU</text>
+<path class="d" d="M100 165H380L500 178H580A86 86 0 0 1 666 264V360"/>
+<path class="d" d="M100 235H380L500 222H580A42 42 0 0 1 622 264V360"/>
+<path class="d" d="M230 165V95M262 165V95"/>
+<path class="d" d="M300 235V305M332 235V305"/>
+<g class="gr"><rect class="d" x="218" y="80" width="56" height="15"/><path class="d" d="M218 80l56 15M274 80l-56 15"/></g>
+<g class="gr"><rect class="d" x="288" y="305" width="56" height="15"/><path class="d" d="M288 305l56 15M344 305l-56 15"/></g>
+<g class="gr"><rect class="d" x="612" y="360" width="64" height="15"/><path class="d" d="M612 360l64 15M676 360l-64 15"/></g>
+<path class="cl" d="M64 200H580A64 64 0 0 1 644 264V372"/>
+<path class="f2" d="M170 200l-9-6v12zM440 200l-9-6v12zM644 330l-6-9h12z"/>
+<g class="lb"><text class="lbl" x="165" y="140" text-anchor="middle">DUCT</text><path class="ld" d="M165 146V163"/></g>
+<g class="lb"><text class="lbl" x="440" y="148" text-anchor="middle">TAPER</text><path class="ld" d="M440 154V172"/></g>
+<g class="lb"><text class="lbl" x="716" y="150" text-anchor="middle">BEND</text><path class="ld" d="M706 158L645 203"/></g>
+<g class="lb"><text class="lbl" x="318" y="100" text-anchor="start">SHOE</text><path class="ld" d="M312 96H264"/></g>
+<g class="lb"><text class="lbl" x="644" y="404" text-anchor="middle">GRILL</text><path class="ld" d="M644 390V378"/></g>
+<text class="lbl lbl--dim lb" x="76" y="62">HVAC · duct plan · illustrative</text>
+</svg>
+            <figcaption>Illustrative diagram. Labels are the commands that draw each part.</figcaption>
+          </figure>
+          <dl class="swp-cmds">
+            <div class="swp-cmdrow"><dt><code>DUCT</code></dt><dd>Double-line duct of a set width between picked points, on the right layer.</dd></div><div class="swp-cmdrow"><dt><code>TAPER</code></dt><dd>Round-to-round, round-to-square and square-to-round transitions.</dd></div><div class="swp-cmdrow"><dt><code>CFM6 &hellip; CFM60</code></dt><dd>Airflow from a selected room area at your chosen air-change rate, 6 to 60 ACPH, written as text.</dd></div><div class="swp-cmdrow"><dt><code>TR</code></dt><dd>First-pass cooling load in tons of refrigeration from a selected area.</dd></div>
+          </dl>
+          <p class="swp-pp__also"><span class="swp-pp__alsoh">Also in the pack:</span> <code>DR</code> <code>FLEX</code> <code>SHOE</code> <code>BEND</code> <code>GRILL</code> <code>PCFM</code> <code>TCFM</code> <code>FRESH</code> <code>SMOKEGRID</code></p>
+          <footer class="swp-pp__foot">
+            <a class="link-arrow" href="toolkit.html#hvac">HVAC commands in the reference <span class="btn__arrow" aria-hidden="true"></span></a>
+            <a class="btn btn--ink btn--sm" href="contact.html">Get this pack <span class="btn__arrow" aria-hidden="true"></span></a>
+          </footer>
+        </div>
+      </div>
+      <div class="swp-pk__panel" id="panel-plumbing" role="tabpanel" aria-labelledby="tab-plumbing" tabindex="0" data-pack="plumbing" data-disc="plumb" hidden>
+        <div class="swp-pp">
+          <header class="swp-pp__head">
+            <div class="swp-pp__id"><h3 class="swp-pp__name">Plumbing &amp; PHE</h3><span class="swp-pp__flag">10+ commands</span></div>
+            <p class="swp-pp__price"><b>$79</b><span>per user, perpetual licence</span><small>India: &#8377;6,500</small></p>
+          </header>
+          <h4 class="swp-pp__title">Plumbing &amp; PHE from fixture units to invert levels.</h4>
+          <p class="swp-pp__lead">Sum fixture units for pipe sizing, compute GPM flow, draw and size pipes with slope, tag manhole invert levels and fall along sewer runs, and size rainwater pipes and tank volumes.</p>
+          <figure class="swp-fig">
+            <svg class="swp-svg" viewBox="0 0 800 440" role="img" aria-labelledby="pl-t pl-d" focusable="false">
+<title id="pl-t">Sewer long-section with manhole invert tags</title>
+<desc id="pl-d">A long-section of a sewer run between two manholes. Invert levels are tagged at each manhole and the fall between them is dimensioned.</desc>
+<path class="d" d="M40 110H760"/>
+<path class="d hatch" d="M48 110l-10 12M72 110l-10 12M96 110l-10 12M120 110l-10 12M144 110l-10 12M168 110l-10 12M192 110l-10 12M216 110l-10 12M240 110l-10 12M264 110l-10 12M288 110l-10 12M312 110l-10 12M336 110l-10 12M360 110l-10 12M384 110l-10 12M408 110l-10 12M432 110l-10 12M456 110l-10 12M480 110l-10 12M504 110l-10 12M528 110l-10 12M552 110l-10 12M576 110l-10 12M600 110l-10 12M624 110l-10 12M648 110l-10 12M672 110l-10 12M696 110l-10 12M720 110l-10 12M744 110l-10 12"/>
+<path class="f" d="M214 286L586 348V368L214 306Z"/>
+<path class="d" d="M150 110V310M150 310H140V336H224V310H214M214 306V310M214 110V286"/>
+<path class="d" d="M586 110V348M586 368V372M586 372H576V398H660V372H650V110"/>
+<path class="d" d="M214 286L586 348M214 306L586 368"/>
+<path class="d k" d="M140 108H224M576 108H660"/>
+<path class="cl" d="M150 285L650 369"/>
+<path class="dm" d="M214 306H742M660 368H742"/>
+<path class="dm" d="M742 306V368M736 306h12M736 368h12"/>
+<g class="lb"><rect class="d" x="72" y="298" width="52" height="24"/><text class="lbl" x="98" y="314" text-anchor="middle">IL₁</text><path class="ld" d="M124 310H140"/></g>
+<g class="lb"><rect class="d" x="676" y="380" width="52" height="24"/><text class="lbl" x="702" y="396" text-anchor="middle">IL₂</text><path class="ld" d="M660 392H676"/></g>
+<g class="lb"><text class="lbl" x="98" y="266" text-anchor="middle">MHTAG</text><path class="ld" d="M98 272V296"/></g>
+<g class="lb"><text class="lbl" x="400" y="305" text-anchor="middle" transform="rotate(9.5 400 305)">SLOPE</text></g>
+<g class="lb"><text class="lbl" x="400" y="408" text-anchor="middle">PIPEDIA</text><path class="ld" d="M400 396V340"/></g>
+<g class="lb"><text class="lbl" x="730" y="341" text-anchor="end">FALL</text></g>
+<text class="lbl lbl--dim lb" x="76" y="62">PHE · sewer long-section · not to scale</text>
+</svg>
+            <figcaption>Illustrative diagram, not to scale. Invert levels are tagged at each manhole.</figcaption>
+          </figure>
+          <dl class="swp-cmds">
+            <div class="swp-cmdrow"><dt><code>FU</code></dt><dd>Sums fixture-unit values across selected fixtures for pipe sizing.</dd></div><div class="swp-cmdrow"><dt><code>GPM</code></dt><dd>Design flow in GPM from selected data.</dd></div><div class="swp-cmdrow"><dt><code>MHTAG</code></dt><dd>Select two manholes and a slope factor; it tags invert levels and computes the fall along the sewer run.</dd></div><div class="swp-cmdrow"><dt><code>RAIN</code></dt><dd>Sizes rainwater pipe from the served roof area.</dd></div>
+          </dl>
+          <p class="swp-pp__also"><span class="swp-pp__alsoh">Also in the pack:</span> <code>PIPE</code> <code>PIPEDIA</code> <code>SLOPE</code> <code>KLIT</code></p>
+          <footer class="swp-pp__foot">
+            <a class="link-arrow" href="toolkit.html#plumbing">Plumbing commands in the reference <span class="btn__arrow" aria-hidden="true"></span></a>
+            <a class="btn btn--ink btn--sm" href="contact.html">Get this pack <span class="btn__arrow" aria-hidden="true"></span></a>
+          </footer>
+        </div>
+      </div>
+      <div class="swp-pk__panel" id="panel-electrical" role="tabpanel" aria-labelledby="tab-electrical" tabindex="0" data-pack="electrical" data-disc="elec" hidden>
+        <div class="swp-pp">
+          <header class="swp-pp__head">
+            <div class="swp-pp__id"><h3 class="swp-pp__name">Electrical &amp; ELV</h3><span class="swp-pp__flag">15+ commands</span></div>
+            <p class="swp-pp__price"><b>$89</b><span>per user, perpetual licence</span><small>India: &#8377;7,500</small></p>
+          </header>
+          <h4 class="swp-pp__title">Electrical &amp; ELV trays, circuits and the calcs.</h4>
+          <p class="swp-pp__lead">Draw cable trays and conduits, lay out lighting circuits and pole wiring, build load-distribution-board schedules, and run the calculations: power factor, fault current and rooftop solar sizing.</p>
+          <figure class="swp-fig">
+            <svg class="swp-svg" viewBox="0 0 800 440" role="img" aria-labelledby="el-t el-d" focusable="false">
+<title id="el-t">Cable tray, lighting circuit and distribution-board schedule</title>
+<desc id="el-d">A plan showing a cable tray leaving a distribution board and turning upward, a conduit run and a lighting circuit joining three luminaires, and a load-distribution-board schedule drawn as a table.</desc>
+<rect class="d k" x="50" y="170" width="56" height="100"/><text class="lbl lbl--dim" x="78" y="226" text-anchor="middle">DB</text>
+<path class="d" d="M106 190H440V70M106 230H480V70"/>
+<path class="d rung" d="M120 190V230M142 190V230M164 190V230M186 190V230M208 190V230M230 190V230M252 190V230M274 190V230M296 190V230M318 190V230M340 190V230M362 190V230M384 190V230M406 190V230M428 190V230M440 82H480M440 104H480M440 126H480M440 148H480M440 170H480"/>
+<path class="d" d="M440 70H480"/>
+<path class="d" d="M480 160H520V150H760"/>
+<g class="lum"><circle class="d" cx="560" cy="110" r="12"/><path class="d" d="M552 102l16 16M568 102l-16 16"/></g>
+<g class="lum"><circle class="d" cx="640" cy="110" r="12"/><path class="d" d="M632 102l16 16M648 102l-16 16"/></g>
+<g class="lum"><circle class="d" cx="720" cy="110" r="12"/><path class="d" d="M712 102l16 16M728 102l-16 16"/></g>
+<path class="d" d="M480 110H548M572 110H628M652 110H708"/>
+<rect class="d k" x="520" y="236" width="240" height="166"/>
+<path class="d" d="M520 266H760M520 296H760M520 326H760M520 356H760M590 266V402M670 266V402"/>
+<rect class="f" x="520" y="236" width="240" height="30"/>
+<text class="lbl" x="534" y="256">LDB</text>
+<path class="bars" d="M534 281h40M604 281h50M684 281h60M534 311h30M604 311h40M684 311h50M534 341h46M604 341h56M684 341h34M534 381h38M604 381h30M684 381h56"/>
+<g class="lb"><text class="lbl" x="272" y="160" text-anchor="middle">CABLETRAY</text><path class="ld" d="M272 166V188"/></g>
+<g class="lb"><text class="lbl" x="640" y="190" text-anchor="middle">CONDUIT</text><path class="ld" d="M640 176V153"/></g>
+<g class="lb"><text class="lbl" x="640" y="76" text-anchor="middle">LIGHTCIRCUIT</text><path class="ld" d="M640 82V96"/></g>
+<g class="lb"><text class="lbl" x="400" y="290" text-anchor="middle">LDBTABLE</text><path class="ld" d="M452 286H512"/></g>
+<text class="lbl lbl--dim lb" x="76" y="62">ELECTRICAL · tray &amp; schedule · illustrative</text>
+</svg>
+            <figcaption>Illustrative diagram. The schedule is drawn the way LDBTABLE places it.</figcaption>
+          </figure>
+          <dl class="swp-cmds">
+            <div class="swp-cmdrow"><dt><code>CABLETRAY</code></dt><dd>Draws cable tray by picking points, with width and layer control. Three refined versions.</dd></div><div class="swp-cmdrow"><dt><code>LDB</code></dt><dd>Builds a load-distribution-board schedule and places it as a table.</dd></div><div class="swp-cmdrow"><dt><code>TFAULT</code></dt><dd>Transformer and fault-current calculation.</dd></div><div class="swp-cmdrow"><dt><code>SOLAR</code></dt><dd>Estimates rooftop solar capacity in kW from a selected roof area.</dd></div>
+          </dl>
+          <p class="swp-pp__also"><span class="swp-pp__alsoh">Also in the pack:</span> <code>CONDUIT</code> <code>LIGHTCIRCUIT</code> <code>WIREMC</code> <code>KVAR</code> <code>KW</code> <code>BAR</code></p>
+          <footer class="swp-pp__foot">
+            <a class="link-arrow" href="toolkit.html#electrical">Electrical commands in the reference <span class="btn__arrow" aria-hidden="true"></span></a>
+            <a class="btn btn--ink btn--sm" href="contact.html">Get this pack <span class="btn__arrow" aria-hidden="true"></span></a>
+          </footer>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- SOFTWARE · pricing. USD first. Figures are v1's: INR prices with v1's approximate USD (website/software.html).
+     v1 gives an annual figure only for the Full MEP Suite (INR 9,900 / US$119 a year); packs and the suite's other
+     option are perpetual (one-time) licences, and are labelled as such rather than converted to a yearly price.
+     Comparison is a real <table>; at <=760px it stacks into labelled rows (ARIA roles are kept). -->
+<section class="section section--paper-2 swp-price" id="pricing" data-theme="light" aria-labelledby="swp-price-title">
+  <div class="container">
+    <div class="swp-price__head">
+      <h2 class="h2" id="swp-price-title" data-split="lines">Pricing</h2>
+      <p class="lede" data-reveal="up">Buy one discipline pack or the full suite, licensed per user for AutoCAD and ZWCAD. Prices in USD, excluding applicable taxes. These are launch prices.</p>
+    </div>
+
+    <div class="swp-tiers" data-stagger>
+
+      <article class="swp-tier" data-reveal aria-labelledby="tier-pack">
+        <h3 class="swp-tier__name" id="tier-pack">Discipline Pack</h3>
+        <p class="swp-tier__price"><b>$79&ndash;$115</b><span class="swp-tier__per">per user, perpetual licence, by pack</span></p>
+        <p class="swp-tier__inr">India: &#8377;6,500&ndash;9,500 per user</p>
+        <dl class="swp-packprices">
+          <div><dt>Fire Protection</dt><dd>$115 <span>&#8377;9,500</span></dd></div>
+          <div><dt>HVAC &amp; Ventilation</dt><dd>$89 <span>&#8377;7,500</span></dd></div>
+          <div><dt>Electrical &amp; ELV</dt><dd>$89 <span>&#8377;7,500</span></dd></div>
+          <div><dt>Plumbing &amp; PHE</dt><dd>$79 <span>&#8377;6,500</span></dd></div>
+        </dl>
+        <ul class="swp-tier__list">
+          <li>Any one pack of your choice</li>
+          <li>Works in AutoCAD and ZWCAD</li>
+          <li>1 year of updates</li>
+          <li>Email support</li>
+        </ul>
+        <a class="btn btn--ghost swp-tier__cta" href="contact.html">Get a pack <span class="btn__arrow" aria-hidden="true"></span></a>
+      </article>
+
+      <article class="swp-tier swp-tier--suite" data-reveal aria-labelledby="tier-suite">
+        <h3 class="swp-tier__name" id="tier-suite">Full MEP Suite</h3>
+        <p class="swp-tier__price"><b>$119</b><span class="swp-tier__per">per user / year, billed annually</span></p>
+        <p class="swp-tier__alt">Or $299 per user as a perpetual licence.</p>
+        <p class="swp-tier__inr">India: &#8377;9,900 per user / year, or &#8377;24,900 perpetual</p>
+        <p class="swp-tier__blurb">All four packs and 180+ commands. The four packs bought separately come to $372.</p>
+        <ul class="swp-tier__list">
+          <li>HVAC, Fire, Plumbing and Electrical packs</li>
+          <li>Works in AutoCAD and ZWCAD</li>
+          <li>1 year of updates and priority support</li>
+          <li>Guided onboarding session</li>
+        </ul>
+        <a class="btn btn--primary swp-tier__cta" href="contact.html">Get the suite <span class="btn__arrow" aria-hidden="true"></span></a>
+      </article>
+
+      <article class="swp-tier" data-reveal aria-labelledby="tier-studio">
+        <h3 class="swp-tier__name" id="tier-studio">Studio / Enterprise</h3>
+        <p class="swp-tier__price"><b>Volume pricing</b></p>
+        <p class="swp-tier__blurb">For drafting teams that need several seats, custom commands or training.</p>
+        <ul class="swp-tier__list">
+          <li>Multi-seat and floating licences</li>
+          <li>Custom commands and tweaks</li>
+          <li>Priority support and team training</li>
+          <li>Onboarding for your drawing standards</li>
+          <li>Source code on request</li>
+        </ul>
+        <a class="btn btn--ghost swp-tier__cta" href="contact.html">Talk to us <span class="btn__arrow" aria-hidden="true"></span></a>
+      </article>
+    </div>
+    <p class="swp-note">Prices in USD, excluding applicable taxes. Indian prices are shown as a secondary line. USD amounts are approximate conversions of the INR prices.</p>
+
+    <div class="swp-compare" data-reveal="up">
+      <h3 class="swp-h3">Compare the plans</h3>
+      <div class="swp-table-wrap">
+        <table class="swp-table" role="table">
+          <caption class="sr-only">Comparison of the Discipline Pack, Full MEP Suite and Studio / Enterprise plans: price, scope, licence, updates and support.</caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col"><span class="sr-only">Feature</span></th>
+              <th role="columnheader" scope="col">Discipline Pack</th>
+              <th role="columnheader" scope="col">Full MEP Suite</th>
+              <th role="columnheader" scope="col">Studio / Enterprise</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row">Price per user (USD)</th>
+              <td role="cell" data-label="Discipline Pack">$79&ndash;$115, by pack <small>perpetual licence</small></td>
+              <td role="cell" data-label="Full MEP Suite">$119 per year, billed annually <small>or $299 perpetual</small></td>
+              <td role="cell" data-label="Studio / Enterprise">Volume pricing</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Price in India</th>
+              <td role="cell" data-label="Discipline Pack">&#8377;6,500&ndash;9,500</td>
+              <td role="cell" data-label="Full MEP Suite">&#8377;9,900 per year, or &#8377;24,900 perpetual</td>
+              <td role="cell" data-label="Studio / Enterprise">Volume pricing</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Disciplines</th>
+              <td role="cell" data-label="Discipline Pack">One of your choice</td>
+              <td role="cell" data-label="Full MEP Suite">HVAC, Fire, Plumbing and Electrical</td>
+              <td role="cell" data-label="Studio / Enterprise">As agreed</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Commands</th>
+              <td role="cell" data-label="Discipline Pack">That pack&rsquo;s commands</td>
+              <td role="cell" data-label="Full MEP Suite">180+</td>
+              <td role="cell" data-label="Studio / Enterprise">As agreed</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">AutoCAD and ZWCAD</th>
+              <td role="cell" data-label="Discipline Pack">Yes</td>
+              <td role="cell" data-label="Full MEP Suite">Yes</td>
+              <td role="cell" data-label="Studio / Enterprise">Yes</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Licence</th>
+              <td role="cell" data-label="Discipline Pack">Perpetual, single user</td>
+              <td role="cell" data-label="Full MEP Suite">Annual, or perpetual single user</td>
+              <td role="cell" data-label="Studio / Enterprise">Multi-seat and floating</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Updates</th>
+              <td role="cell" data-label="Discipline Pack">1 year</td>
+              <td role="cell" data-label="Full MEP Suite">1 year</td>
+              <td role="cell" data-label="Studio / Enterprise">As agreed</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Support</th>
+              <td role="cell" data-label="Discipline Pack">Email</td>
+              <td role="cell" data-label="Full MEP Suite">Priority</td>
+              <td role="cell" data-label="Studio / Enterprise">Priority and team training</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Onboarding</th>
+              <td role="cell" data-label="Discipline Pack">No</td>
+              <td role="cell" data-label="Full MEP Suite">Guided session</td>
+              <td role="cell" data-label="Studio / Enterprise">For your standards</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Volume pricing</th>
+              <td role="cell" data-label="Discipline Pack">No</td>
+              <td role="cell" data-label="Full MEP Suite">No</td>
+              <td role="cell" data-label="Studio / Enterprise">Yes</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Custom commands and tweaks</th>
+              <td role="cell" data-label="Discipline Pack">No</td>
+              <td role="cell" data-label="Full MEP Suite">No</td>
+              <td role="cell" data-label="Studio / Enterprise">Yes</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Source code</th>
+              <td role="cell" data-label="Discipline Pack">No</td>
+              <td role="cell" data-label="Full MEP Suite">No</td>
+              <td role="cell" data-label="Studio / Enterprise">On request</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="swp-terms">
+      <div class="swp-terms__main" data-reveal="up">
+        <h3 class="swp-h3">What you license, and what you don&rsquo;t</h3>
+        <p class="swp-terms__lede">Only Prolific-authored commands are sold. The studio also uses well-known third-party freeware, for example open-source routines by other authors. It is not ours to license, so it is not included or resold.</p>
+        <div class="swp-inout">
+          <div>
+            <h4 class="swp-inout__h">Included</h4>
+            <ul class="swp-tick">
+              <li>The Prolific custom MEP commands listed in the reference</li>
+              <li>AutoCAD and ZWCAD on Windows</li>
+              <li>Install guide and auto-load setup</li>
+              <li>One year of updates</li>
+              <li>Email or priority support, per plan</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="swp-inout__h">Not included</h4>
+            <ul class="swp-tick swp-tick--no">
+              <li>Third-party freeware used in the studio</li>
+              <li>Source code (available under Studio / Enterprise on request)</li>
+              <li>BricsCAD and GstarCAD ports (on request)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="swp-terms__req" data-reveal="up" data-delay=".1">
+        <h3 class="swp-h3">System requirements</h3>
+        <dl class="swp-req">
+          <div><dt>CAD platform</dt><dd>AutoCAD or ZWCAD, recent versions</dd></div>
+          <div><dt>Operating system</dt><dd>Windows 10 or 11</dd></div>
+          <div><dt>Loading</dt><dd>AutoLISP, via APPLOAD or auto-load</dd></div>
+          <div><dt>Licence</dt><dd>Per user, named</dd></div>
+        </dl>
+        <a class="link-arrow" href="toolkit.html#requirements">Read the full command reference <span class="btn__arrow" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- SOFTWARE · calculators in development + FAQ. Facts are v1's. No email capture: there is no backend yet. -->
+
+<section class="section section--ink swp-next" id="next" data-theme="dark" aria-labelledby="swp-next-title">
+  <div class="container">
+    <div class="swp-next__head">
+      <h2 class="h2" id="swp-next-title" data-split="lines">Calculators in development</h2>
+      <p class="lede" data-reveal="up">Beyond the drafting toolkit we are building standalone calculation apps. A working duct calculator is already embedded in our duct-sizing guide.</p>
+    </div>
+
+    <div class="swp-next__grid" data-stagger>
+      <article class="swp-sheet" data-reveal aria-labelledby="sheet-pipeflow">
+        <p class="swp-sheet__status">In development</p>
+        <h3 class="swp-sheet__name" id="sheet-pipeflow">PipeFlow Systems</h3>
+        <p class="swp-sheet__body">Hydraulic calculation for water-supply, drainage and fire networks: pipe sizing, head loss and pump selection, with a report you can attach to a submission.</p>
+        <p class="swp-sheet__spec">Plumbing and fire. Sizing and head loss.</p>
+        <a class="link-arrow" href="insights/insight-pipe-sizing.html">The method, worked by hand <span class="btn__arrow" aria-hidden="true"></span></a>
+      </article>
+
+      <article class="swp-sheet" data-reveal aria-labelledby="sheet-duct">
+        <p class="swp-sheet__status">In development. Preview in our guide</p>
+        <h3 class="swp-sheet__name" id="sheet-duct">Duct Calculator</h3>
+        <p class="swp-sheet__body">Equal-friction and velocity duct sizing with equivalent diameters and a live velocity check. A working version is embedded in our duct-sizing guide; the standalone app is still being built.</p>
+        <p class="swp-sheet__spec">HVAC. Sizes and velocity.</p>
+        <a class="link-arrow" href="insights/insight-duct-sizing.html#calc">Try it in the guide <span class="btn__arrow" aria-hidden="true"></span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper swp-faq" id="faq" data-theme="light" aria-labelledby="swp-faq-title">
+  <div class="container">
+    <div class="swp-faq__grid">
+      <div class="swp-faq__aside">
+        <h2 class="h2" id="swp-faq-title" data-split="lines">Questions</h2>
+        <p data-reveal="up">Answers are taken from what the toolkit actually is. If yours is not here, write to the studio.</p>
+        <a class="btn btn--ink btn--sm" href="contact.html" data-reveal="up">Contact the studio <span class="btn__arrow" aria-hidden="true"></span></a>
+      </div>
+
+      <div class="swp-acc" id="swp-acc" data-reveal="up">
+        <div class="swp-acc__item">
+          <h3 class="swp-acc__h"><button class="swp-acc__btn" type="button" id="faq-b1" aria-expanded="true" aria-controls="faq-p1"><span class="swp-acc__q">Which CAD platforms and versions does it run on?</span><span class="swp-acc__i" aria-hidden="true"></span></button></h3>
+          <div class="swp-acc__panel" id="faq-p1" role="region" aria-labelledby="faq-b1"><div class="swp-acc__in"><p>AutoCAD and ZWCAD, on recent versions, under Windows 10 or 11. The toolkit installs as AutoLISP and loads through APPLOAD or an auto-load setup; an install guide is included. BricsCAD and GstarCAD ports are available on request.</p></div></div>
+        </div>
+        <div class="swp-acc__item">
+          <h3 class="swp-acc__h"><button class="swp-acc__btn" type="button" id="faq-b2" aria-expanded="true" aria-controls="faq-p2"><span class="swp-acc__q">How is it licensed? Is it a subscription?</span><span class="swp-acc__i" aria-hidden="true"></span></button></h3>
+          <div class="swp-acc__panel" id="faq-p2" role="region" aria-labelledby="faq-b2"><div class="swp-acc__in"><p>Per user, as a named licence. The Discipline Pack ($79 to $115 depending on the pack) is a perpetual single-user licence with one year of updates. The Full MEP Suite is $119 per user / year, billed annually, or $299 as a perpetual licence with one year of updates. In India the prices are &#8377;6,500 to 9,500 per pack, &#8377;9,900 a year or &#8377;24,900 perpetual, plus. Multi-seat and floating licences are available under Studio / Enterprise. Prices in USD exclude applicable taxes; international invoicing in US$ is available.</p></div></div>
+        </div>
+        <div class="swp-acc__item">
+          <h3 class="swp-acc__h"><button class="swp-acc__btn" type="button" id="faq-b3" aria-expanded="true" aria-controls="faq-p3"><span class="swp-acc__q">What happens when the year of updates ends?</span><span class="swp-acc__i" aria-hidden="true"></span></button></h3>
+          <div class="swp-acc__panel" id="faq-p3" role="region" aria-labelledby="faq-b3"><div class="swp-acc__in"><p>Perpetual licences keep working: the commands you have continue to load. Each licence includes one year of updates; we do not publish terms beyond that, so ask us when you enquire.</p></div></div>
+        </div>
+        <div class="swp-acc__item">
+          <h3 class="swp-acc__h"><button class="swp-acc__btn" type="button" id="faq-b4" aria-expanded="true" aria-controls="faq-p4"><span class="swp-acc__q">Can I try it before buying?</span><span class="swp-acc__i" aria-hidden="true"></span></button></h3>
+          <div class="swp-acc__panel" id="faq-p4" role="region" aria-labelledby="faq-b4"><div class="swp-acc__in"><p>There is no self-serve trial download and no online checkout. Ask for a demo from the contact page. The command reference lists every command by discipline so you know the value before you ask.</p></div></div>
+        </div>
+        <div class="swp-acc__item">
+          <h3 class="swp-acc__h"><button class="swp-acc__btn" type="button" id="faq-b5" aria-expanded="true" aria-controls="faq-p5"><span class="swp-acc__q">What support comes with it?</span><span class="swp-acc__i" aria-hidden="true"></span></button></h3>
+          <div class="swp-acc__panel" id="faq-p5" role="region" aria-labelledby="faq-b5"><div class="swp-acc__in"><p>Email support on the Discipline Pack; priority support on the Full MEP Suite and Studio / Enterprise. The Suite adds a guided onboarding session. Studio / Enterprise adds team training and onboarding for your own drawing standards.</p></div></div>
+        </div>
+        <div class="swp-acc__item">
+          <h3 class="swp-acc__h"><button class="swp-acc__btn" type="button" id="faq-b6" aria-expanded="true" aria-controls="faq-p6"><span class="swp-acc__q">Can you add a command, or share the source?</span><span class="swp-acc__i" aria-hidden="true"></span></button></h3>
+          <div class="swp-acc__panel" id="faq-p6" role="region" aria-labelledby="faq-b6"><div class="swp-acc__in"><p>Custom commands and tweaks are part of Studio / Enterprise, and source code is available under that plan on request. The single-user plans do not include source code.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- ============================ FOOTER (ink · title block) ============================ -->
+<footer class="site-footer surface--ink" data-theme="dark">
+  <div class="container">
+    <div class="site-footer__top grid">
+      <div class="site-footer__brand col-5">
+        <a class="brand" href="index.html" aria-label="Prolific MEP Consultant — home">
+          <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#pm-mark"/></svg>
+          <span class="brand__wm"><b>Prolific</b><span>MEP Consultant</span></span>
+        </a>
+        <p class="site-footer__blurb">MEP design and engineering consultants in Ghaziabad. HVAC, electrical, plumbing, fire protection, ELV and industrial services, from concept design to commissioning.</p>
+        <address class="site-footer__contact">
+          <a href="https://maps.google.com/?q=Angel+Mega+Mall+Kaushambi+Ghaziabad" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg><span>Office 3331, Angel Mega Mall,<br>Kaushambi, Ghaziabad, UP</span></a>
+          <a href="tel:+911204560670"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>+91 120 4560670</a>
+          <a href="mailto:Prolificconsulting1@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>Prolificconsulting1@gmail.com</a>
+          <a href="https://wa.me/919958699330" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
+        </address>
+      </div>
+
+      <nav class="col-start-7 col-3" aria-label="Services">
+        <h2 class="site-footer__h">Services</h2>
+        <ul class="site-footer__list">
+          <li><a href="services.html#hvac">HVAC &amp; ventilation</a></li>
+          <li><a href="services.html#electrical">Electrical</a></li>
+          <li><a href="services.html#plumbing">Plumbing &amp; PHE</a></li>
+          <li><a href="services.html#fire">Fire protection</a></li>
+          <li><a href="services.html#elv">ELV &amp; BMS</a></li>
+          <li><a href="services.html#industrial">Industrial MEP</a></li>
+        </ul>
+      </nav>
+
+      <nav class="col-3" aria-label="Company">
+        <h2 class="site-footer__h">Company</h2>
+        <ul class="site-footer__list">
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="experience.html">Track record</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="software.html">Software</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <dl class="site-footer__meta">
+      <div><dt>Firm</dt><dd>Prolific MEP Consultant (OPC) Pvt. Ltd.</dd></div>
+      <div><dt>Established</dt><dd>2015</dd></div>
+      <div><dt>CIN</dt><dd class="data">U93030UP2015OPC068272</dd></div>
+      <div><dt>Sheet</dt><dd class="data" data-sheet>software</dd></div>
+    </dl>
+
+    <div class="site-footer__legal">
+      <span>&copy; <span data-year>2026</span> Prolific MEP Consultant (OPC) Pvt. Ltd.</span>
+      <span>Ghaziabad, India</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================ FLOATING ACTIONS ============================ -->
+<div class="float-actions">
+  <button class="to-top" type="button" aria-label="Back to top">
+    <svg class="to-top__ring" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21"/></svg>
+    <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+  </button>
+  <a class="wa-float" href="https://wa.me/919958699330?text=Hi%20Prolific%20MEP%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+    <span class="wa-float__label">Chat on WhatsApp</span>
+  </a>
+</div>
+
+<!-- ============================ SCRIPTS (order matters) ============================ -->
+<script defer src="assets/vendor/gsap.min.js"></script>
+<script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+<script defer src="assets/vendor/SplitText.min.js"></script>
+<script defer src="assets/vendor/DrawSVGPlugin.min.js"></script>
+<script defer src="assets/vendor/Flip.min.js"></script>
+<script defer src="assets/vendor/Observer.min.js"></script>
+<script defer src="assets/vendor/lenis.min.js"></script>
+<script defer src="assets/js/core.js"></script>
+
+<script defer src="assets/js/sections/software-page.js"></script>
+</body>
+</html>
+

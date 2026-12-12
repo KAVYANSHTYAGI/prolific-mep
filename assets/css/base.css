@@ -1,0 +1,168 @@
+/* ==========================================================================
+   base.css — reset · typography · focus · progressive-enhancement states
+   ========================================================================== */
+
+/* ---------- reset ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  scroll-padding-top:calc(var(--header-h) + 16px);
+  background:var(--paper);
+  color-scheme:light;
+}
+html:not(.reduce){scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;min-height:100dvh;
+  font-family:var(--sans);font-size:var(--fs-body);line-height:var(--lh-body);letter-spacing:var(--tr-body);font-weight:400;
+  font-optical-sizing:auto;word-spacing:.05em; /* Instrument Sans ships a narrow space */
+  color:var(--tx);background:var(--paper);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;font-kerning:normal;font-synthesis:none;
+  overflow-x:clip;
+}
+h1,h2,h3,h4,h5,h6,p,figure,blockquote,dl,dd,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+img,svg,video,canvas,picture{display:block;max-width:100%}
+img,video{height:auto}
+svg{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+table{border-collapse:collapse;border-spacing:0}
+hr{border:0;border-top:1px solid var(--ln);margin:0}
+address{font-style:normal}
+[hidden]{display:none!important}
+summary{cursor:pointer}
+::placeholder{color:var(--fg-3);opacity:1}
+
+/* ---------- typography ----------
+   Display = Bricolage Grotesque 500 (tight tracking), body = Instrument Sans,
+   mono = IBM Plex Mono and ONLY for real technical data (.data, code, kbd).     */
+.display,.h1,.h2,.h3{
+  font-family:var(--display);font-weight:var(--fw-display);color:var(--fg);
+  font-optical-sizing:auto;text-wrap:balance;word-spacing:0;
+  margin:0;
+}
+.display{font-size:var(--fs-hero);line-height:var(--lh-hero);letter-spacing:var(--tr-hero)}
+.h1{font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--tr-h1)}
+.h2{font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tr-h2)}
+.h3{font-size:var(--fs-h3);line-height:var(--lh-h3);letter-spacing:var(--tr-h3)}
+/* headlines are solid ink: neutralise any leftover <em> accent device */
+h1 em,h2 em,h3 em,h4 em,.display em,.h1 em,.h2 em,.h3 em{
+  font-style:normal!important;color:inherit!important;font-weight:inherit!important;
+  font-variation-settings:normal!important;padding-right:0!important;
+}
+.lede{
+  font-size:var(--fs-lede);line-height:var(--lh-lede);letter-spacing:var(--tr-lede);color:var(--fg-2);
+  max-width:52ch;text-wrap:pretty;
+}
+/* small label: sentence-case sans, never uppercase mono. .mono is kept as an alias for old markup. */
+.mono,.label{
+  font-family:var(--sans);font-size:var(--fs-label);font-weight:500;line-height:var(--lh-label);
+  letter-spacing:var(--tr-label);text-transform:none;color:var(--fg-3);
+}
+/* real technical data: sheet / drawing numbers, kW / TR / CFM, standards codes, file names, commands */
+.data,code,kbd,samp,pre,code.mono,kbd.mono{
+  font-family:var(--mono);font-size:.875em;font-weight:400;letter-spacing:0;text-transform:none;
+  font-variant-numeric:tabular-nums;color:inherit;line-height:inherit;word-spacing:0;
+}
+.data--sm{font-size:.8125rem}
+.small{font-size:var(--fs-small)}
+.tabular,.tnum,[data-count],table{font-variant-numeric:tabular-nums lining-nums}
+:where(p){max-width:var(--prose);text-wrap:pretty}
+:where(h1,h2,h3,h4){text-wrap:balance}
+:where(strong,b){font-weight:600}
+
+/* ---------- selection ---------- */
+::selection{background:var(--orange);color:var(--ink)}
+::-moz-selection{background:var(--orange);color:var(--ink)}
+
+/* ---------- focus ---------- */
+:focus{outline:none}
+:focus-visible{
+  outline:2px solid var(--orange);outline-offset:2px;border-radius:var(--r);
+}
+.section--ink :focus-visible,.surface--ink :focus-visible,.site-footer :focus-visible,.m-menu :focus-visible{outline-color:var(--orange-300)}
+.section--orange :focus-visible{outline-color:var(--ink)}
+
+/* ---------- skip link ---------- */
+.skip-link{
+  position:fixed;left:var(--gut);top:12px;z-index:var(--z-skip);
+  padding:12px 20px;background:var(--orange);color:var(--ink);
+  font-family:var(--sans);font-size:var(--fs-small);font-weight:600;
+  border-radius:var(--r);transform:translateY(-300%);opacity:0;transition:transform .3s var(--ease-out),opacity .2s;
+}
+.skip-link:focus{transform:none;opacity:1}
+
+/* ---------- a11y helpers ---------- */
+.sr-only{
+  position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;
+  overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+}
+.no-scroll{overflow:hidden}
+
+/* ---------- Lenis (recommended base rules) ---------- */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:clip}
+.lenis.lenis-smooth iframe{pointer-events:none}
+.lenis.lenis-smooth [data-lenis-prevent] iframe,.lenis.lenis-smooth .is-active iframe,.lenis.lenis-smooth iframe[data-lenis-prevent]{pointer-events:auto}
+
+/* ---------- background utilities (pure CSS, no images) ---------- */
+/* blueprint grid — 24px minor / 120px major. Uses ::before, stays behind content. */
+.bg-grid{position:relative;isolation:isolate}
+.bg-grid::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(to right,var(--grid-major) 1px,transparent 1px),
+    linear-gradient(to bottom,var(--grid-major) 1px,transparent 1px),
+    linear-gradient(to right,var(--grid-minor) 1px,transparent 1px),
+    linear-gradient(to bottom,var(--grid-minor) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+  background-position:-1px -1px;
+}
+.bg-grid--ink{--grid-minor:rgba(238,242,246,.035);--grid-major:rgba(238,242,246,.075)}
+.bg-grid--fade::before{
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);
+          mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);
+}
+/* halftone paper grain — barely-there dot texture */
+.bg-grain{position:relative;isolation:isolate}
+.bg-grain::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.9;
+  background-image:radial-gradient(rgba(10,22,34,.055) .6px,transparent .7px);
+  background-size:4px 4px;
+}
+.bg-grain--ink::after{background-image:radial-gradient(rgba(238,242,246,.05) .6px,transparent .7px)}
+
+/* ==========================================================================
+   Progressive enhancement — hidden INITIAL states exist only when JS is
+   running and the user has NOT asked for reduced motion. core.js animates
+   to the visible state and adds .is-in (reveal) / .is-split-ready (split).
+   ========================================================================== */
+html.js:not(.reduce) [data-reveal]:not(.is-in):not([data-reveal="mask"]){opacity:0}
+html.js:not(.reduce) [data-reveal="mask"]:not(.is-in){clip-path:inset(0 0 100% 0)}
+html.js:not(.reduce) [data-reveal="line"]:not(.is-in){opacity:1;transform:scaleX(0);transform-origin:left center}
+html.js:not(.reduce) [data-split]:not(.is-split-ready){visibility:hidden}
+/* SplitText line masks: grow the clip box so descenders & italic overhang are never cut */
+.pmline-mask,.pmword-mask,.pmchar-mask{
+  padding-block:.16em;margin-block:-.16em;
+  padding-inline:.08em;margin-inline:-.08em;
+}
+.pmchar,.pmword{will-change:transform}
+/* SVG draw targets: hidden until DrawSVG has primed the stroke */
+html.js:not(.reduce) [data-draw]:not(.is-drawn){visibility:hidden}
+/* guard: never let a failed script strand hidden content */
+html:not(.js) [data-reveal],html:not(.js) [data-split]{opacity:1!important;visibility:visible!important;clip-path:none!important}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;
+    transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important;
+  }
+}

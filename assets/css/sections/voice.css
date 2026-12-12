@@ -1,0 +1,64 @@
+/* ==========================================================================
+   voice.css — vision + mission statements and a hairline list of three case notes
+   Grid (>=900px): label cols 1-3 | content cols 4-12. One left edge for every content block.
+   ========================================================================== */
+
+.voice__row{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);row-gap:var(--s4);
+  align-items:start;padding-block:clamp(28px,3.4vw,48px);border-top:1px solid var(--ln-2);
+}
+.voice__row:first-child{border-top:0;padding-top:0}
+.voice__row:last-child{padding-bottom:0}
+.voice__row > *{margin:0;min-width:0}
+.voice__label{
+  grid-column:1 / span 3;
+  font-family:var(--sans);font-size:1rem;font-weight:600;line-height:1.4;letter-spacing:0;color:var(--fg);
+}
+
+/* vision: the large statement, solid ink */
+.voice__statement{
+  grid-column:4 / -1;max-width:26em;
+  font-family:var(--display);font-weight:500;color:var(--fg);
+  font-size:clamp(1.75rem,3.4vw,3rem);line-height:1.12;letter-spacing:-.02em;text-wrap:balance;
+}
+.voice__mission-text{
+  grid-column:4 / span 8;max-width:36em;
+  font-family:var(--display);font-weight:500;color:var(--fg);
+  font-size:clamp(1.25rem,1.7vw,1.5rem);line-height:1.35;letter-spacing:-.012em;text-wrap:pretty;
+}
+
+/* case notes: hairline table */
+.voice__table-wrap{grid-column:4 / -1}
+.cases{width:100%;border-collapse:collapse;text-align:left}
+.cases thead th{
+  padding:0 var(--s4) var(--s3) 0;
+  font-size:.8125rem;font-weight:500;line-height:1.4;color:var(--fg-3);border-bottom:1px solid var(--ln-2);
+}
+.cases tbody th,.cases tbody td{
+  padding:var(--s4) var(--s4) var(--s4) 0;vertical-align:top;
+  font-size:.9375rem;line-height:1.45;color:var(--fg);border-bottom:1px solid var(--ln);
+}
+.cases tbody th{font-weight:600}
+.cases tbody td{font-weight:400;color:var(--fg-2)}
+.cases tbody tr:last-child th,.cases tbody tr:last-child td{border-bottom:0}
+.cases__sub{display:block;margin-top:2px;font-size:.875rem;font-weight:400;color:var(--fg-3)}
+
+/* <900px: single column, labels stack over content */
+@media (max-width:899.98px){
+  .voice__row{grid-template-columns:minmax(0,1fr)}
+  .voice__label,.voice__statement,.voice__mission-text,.voice__table-wrap{grid-column:1 / -1}
+}
+/* <700px: each case becomes a small block with inline labels */
+@media (max-width:699.98px){
+  .cases thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .cases,.cases tbody,.cases tr,.cases th,.cases td{display:block}
+  .cases tbody tr{padding-block:var(--s4);border-bottom:1px solid var(--ln)}
+  .cases tbody tr:last-child{border-bottom:0}
+  .cases tbody th,.cases tbody td{padding:2px 0;border:0}
+  .cases tbody th{margin-bottom:var(--s2);font-size:1.0625rem}
+  .cases tbody td::before{
+    content:attr(data-label);display:inline-block;min-width:5.5em;margin-right:var(--s3);
+    font-size:.8125rem;font-weight:500;color:var(--fg-3);
+  }
+  .cases tbody td{display:flex;align-items:baseline}
+}
