@@ -1,29 +1,13 @@
-<!-- SOFTWARE · calculators in development + FAQ. Facts are v1's. No email capture: there is no backend yet. -->
-
+<!-- SOFTWARE . in development (plain list, no price/waitlist) + FAQ accordion (APG; behaviour in software-page.js) -->
 <section class="section section--ink swp-next" id="next" data-theme="dark" aria-labelledby="swp-next-title">
   <div class="container">
     <div class="swp-next__head">
-      <h2 class="h2" id="swp-next-title" data-split="lines">Calculators in development</h2>
-      <p class="lede" data-reveal="up">Beyond the drafting toolkit we are building standalone calculation apps. A working duct calculator is already embedded in our duct-sizing guide.</p>
+      <h2 class="h2" id="swp-next-title" data-split="lines">In development</h2>
     </div>
-
-    <div class="swp-next__grid" data-stagger>
-      <article class="swp-sheet" data-reveal aria-labelledby="sheet-pipeflow">
-        <p class="swp-sheet__status">In development</p>
-        <h3 class="swp-sheet__name" id="sheet-pipeflow">PipeFlow Systems</h3>
-        <p class="swp-sheet__body">Hydraulic calculation for water-supply, drainage and fire networks: pipe sizing, head loss and pump selection, with a report you can attach to a submission.</p>
-        <p class="swp-sheet__spec">Plumbing and fire. Sizing and head loss.</p>
-        <a class="link-arrow" href="insights/insight-pipe-sizing.html">The method, worked by hand <span class="btn__arrow" aria-hidden="true"></span></a>
-      </article>
-
-      <article class="swp-sheet" data-reveal aria-labelledby="sheet-duct">
-        <p class="swp-sheet__status">In development. Preview in our guide</p>
-        <h3 class="swp-sheet__name" id="sheet-duct">Duct Calculator</h3>
-        <p class="swp-sheet__body">Equal-friction and velocity duct sizing with equivalent diameters and a live velocity check. A working version is embedded in our duct-sizing guide; the standalone app is still being built.</p>
-        <p class="swp-sheet__spec">HVAC. Sizes and velocity.</p>
-        <a class="link-arrow" href="insights/insight-duct-sizing.html#calc">Try it in the guide <span class="btn__arrow" aria-hidden="true"></span></a>
-      </article>
-    </div>
+    <ul class="swp-dev" role="list">
+      <li>BOQ extractor from drawings</li>
+      <li>Annotation and tagging tools</li>
+    </ul>
   </div>
 </section>
 
@@ -32,34 +16,33 @@
     <div class="swp-faq__grid">
       <div class="swp-faq__aside">
         <h2 class="h2" id="swp-faq-title" data-split="lines">Questions</h2>
-        <p data-reveal="up">Answers are taken from what the toolkit actually is. If yours is not here, write to the studio.</p>
-        <a class="btn btn--ink btn--sm" href="contact.html" data-reveal="up">Contact the studio <span class="btn__arrow" aria-hidden="true"></span></a>
+        <p data-reveal="up">If yours is not here, write to the studio.</p>
+        <a class="btn btn--ink btn--sm" href="contact.html?product=toolkit-interest" data-reveal="up">Contact the studio <span class="btn__arrow" aria-hidden="true"></span></a>
       </div>
-
       <div class="swp-acc" id="swp-acc" data-reveal="up">
         <div class="swp-acc__item">
-          <h3 class="swp-acc__h"><button class="swp-acc__btn" type="button" id="faq-b1" aria-expanded="true" aria-controls="faq-p1"><span class="swp-acc__q">Which CAD platforms and versions does it run on?</span><span class="swp-acc__i" aria-hidden="true"></span></button></h3>
-          <div class="swp-acc__panel" id="faq-p1" role="region" aria-labelledby="faq-b1"><div class="swp-acc__in"><p>AutoCAD and ZWCAD, on recent versions, under Windows 10 or 11. The toolkit installs as AutoLISP and loads through APPLOAD or an auto-load setup; an install guide is included. BricsCAD and GstarCAD ports are available on request.</p></div></div>
+          <h3 class="swp-acc__h"><button class="swp-acc__btn" type="button" id="faq-b1" aria-expanded="true" aria-controls="faq-p1"><span class="swp-acc__q">Can I buy the toolkit now?</span><span class="swp-acc__i" aria-hidden="true"></span></button></h3>
+          <div class="swp-acc__panel" id="faq-p1" role="region" aria-labelledby="faq-b1"><div class="swp-acc__in"><p>No. The toolkit is not on sale yet. We are separating our own commands from third-party code so that every command we sell is ours to license. If you want to know when it is ready, ask from the contact page and we will answer by email.</p></div></div>
         </div>
         <div class="swp-acc__item">
-          <h3 class="swp-acc__h"><button class="swp-acc__btn" type="button" id="faq-b2" aria-expanded="true" aria-controls="faq-p2"><span class="swp-acc__q">How is it licensed? Is it a subscription?</span><span class="swp-acc__i" aria-hidden="true"></span></button></h3>
-          <div class="swp-acc__panel" id="faq-p2" role="region" aria-labelledby="faq-b2"><div class="swp-acc__in"><p>Per user, as a named licence. The Discipline Pack ($79 to $115 depending on the pack) is a perpetual single-user licence with one year of updates. The Full MEP Suite is $119 per user / year, billed annually, or $299 as a perpetual licence with one year of updates. In India the prices are &#8377;6,500 to 9,500 per pack, &#8377;9,900 a year or &#8377;24,900 perpetual, plus. Multi-seat and floating licences are available under Studio / Enterprise. Prices in USD exclude applicable taxes; international invoicing in US$ is available.</p></div></div>
+          <h3 class="swp-acc__h"><button class="swp-acc__btn" type="button" id="faq-b2" aria-expanded="true" aria-controls="faq-p2"><span class="swp-acc__q">Are the calculators really free?</span><span class="swp-acc__i" aria-hidden="true"></span></button></h3>
+          <div class="swp-acc__panel" id="faq-p2" role="region" aria-labelledby="faq-b2"><div class="swp-acc__in"><p>Yes. The five calculators run in your browser, are free to use, and let you print or save the report as PDF. No licence is needed.</p></div></div>
         </div>
         <div class="swp-acc__item">
-          <h3 class="swp-acc__h"><button class="swp-acc__btn" type="button" id="faq-b3" aria-expanded="true" aria-controls="faq-p3"><span class="swp-acc__q">What happens when the year of updates ends?</span><span class="swp-acc__i" aria-hidden="true"></span></button></h3>
-          <div class="swp-acc__panel" id="faq-p3" role="region" aria-labelledby="faq-b3"><div class="swp-acc__in"><p>Perpetual licences keep working: the commands you have continue to load. Each licence includes one year of updates; we do not publish terms beyond that, so ask us when you enquire.</p></div></div>
+          <h3 class="swp-acc__h"><button class="swp-acc__btn" type="button" id="faq-b3" aria-expanded="true" aria-controls="faq-p3"><span class="swp-acc__q">Which CAD platforms does the toolkit target?</span><span class="swp-acc__i" aria-hidden="true"></span></button></h3>
+          <div class="swp-acc__panel" id="faq-p3" role="region" aria-labelledby="faq-b3"><div class="swp-acc__in"><p>AutoCAD and ZWCAD, on recent versions, under Windows 10 or 11, loaded as AutoLISP through APPLOAD or an auto-load setup.</p></div></div>
         </div>
         <div class="swp-acc__item">
-          <h3 class="swp-acc__h"><button class="swp-acc__btn" type="button" id="faq-b4" aria-expanded="true" aria-controls="faq-p4"><span class="swp-acc__q">Can I try it before buying?</span><span class="swp-acc__i" aria-hidden="true"></span></button></h3>
-          <div class="swp-acc__panel" id="faq-p4" role="region" aria-labelledby="faq-b4"><div class="swp-acc__in"><p>There is no self-serve trial download and no online checkout. Ask for a demo from the contact page. The command reference lists every command by discipline so you know the value before you ask.</p></div></div>
+          <h3 class="swp-acc__h"><button class="swp-acc__btn" type="button" id="faq-b4" aria-expanded="true" aria-controls="faq-p4"><span class="swp-acc__q">How will licences be delivered?</span><span class="swp-acc__i" aria-hidden="true"></span></button></h3>
+          <div class="swp-acc__panel" id="faq-p4" role="region" aria-labelledby="faq-b4"><div class="swp-acc__in"><p>That is not settled, so we make no promise about it. Today there is nothing to buy. When there is, this page will say how it works.</p></div></div>
         </div>
         <div class="swp-acc__item">
-          <h3 class="swp-acc__h"><button class="swp-acc__btn" type="button" id="faq-b5" aria-expanded="true" aria-controls="faq-p5"><span class="swp-acc__q">What support comes with it?</span><span class="swp-acc__i" aria-hidden="true"></span></button></h3>
-          <div class="swp-acc__panel" id="faq-p5" role="region" aria-labelledby="faq-b5"><div class="swp-acc__in"><p>Email support on the Discipline Pack; priority support on the Full MEP Suite and Studio / Enterprise. The Suite adds a guided onboarding session. Studio / Enterprise adds team training and onboarding for your own drawing standards.</p></div></div>
+          <h3 class="swp-acc__h"><button class="swp-acc__btn" type="button" id="faq-b5" aria-expanded="true" aria-controls="faq-p5"><span class="swp-acc__q">Is this a substitute for engineering judgement?</span><span class="swp-acc__i" aria-hidden="true"></span></button></h3>
+          <div class="swp-acc__panel" id="faq-p5" role="region" aria-labelledby="faq-b5"><div class="swp-acc__in"><p>No. The calculators and commands are design aids. They speed up drafting and first-pass sizing, but the design, the choice of method and the check against the applicable code remain the engineer&rsquo;s responsibility. Verify results before they go on a drawing.</p></div></div>
         </div>
         <div class="swp-acc__item">
-          <h3 class="swp-acc__h"><button class="swp-acc__btn" type="button" id="faq-b6" aria-expanded="true" aria-controls="faq-p6"><span class="swp-acc__q">Can you add a command, or share the source?</span><span class="swp-acc__i" aria-hidden="true"></span></button></h3>
-          <div class="swp-acc__panel" id="faq-p6" role="region" aria-labelledby="faq-b6"><div class="swp-acc__in"><p>Custom commands and tweaks are part of Studio / Enterprise, and source code is available under that plan on request. The single-user plans do not include source code.</p></div></div>
+          <h3 class="swp-acc__h"><button class="swp-acc__btn" type="button" id="faq-b6" aria-expanded="true" aria-controls="faq-p6"><span class="swp-acc__q">Can you build a command for my workflow?</span><span class="swp-acc__i" aria-hidden="true"></span></button></h3>
+          <div class="swp-acc__panel" id="faq-p6" role="region" aria-labelledby="faq-b6"><div class="swp-acc__in"><p>Describe it on the contact page and we will tell you whether and at what cost we can build it.</p></div></div>
         </div>
       </div>
     </div>

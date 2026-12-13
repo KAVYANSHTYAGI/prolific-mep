@@ -1,0 +1,19 @@
+<!--#var title=Duct Size Calculator (CFM and m³/h, Equal Friction) | Prolific MEP Consultant-->
+<!--#var description=Free duct size calculator. Enter airflow in m³/h or CFM and a friction rate to get the round diameter, the equal rectangular size and the air velocity. Print or save a PDF report.-->
+<!--#var og_path=tools-duct-sizing.html-->
+<!--#include partials/head.html-->
+<link rel="canonical" href="{{site_url}}tools-duct-sizing.html">
+<link rel="stylesheet" href="assets/css/sections/tools.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Duct size calculator","description":"Free duct size calculator. Enter airflow in m³/h or CFM and a friction rate to get the round diameter, the equal rectangular size and the air velocity. Print or save a PDF report.","url":"{ {site_url}}tools-duct-sizing.html","applicationCategory":"EngineeringApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Prolific MEP Consultant"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What friction rate should I use?","acceptedAnswer":{"@type":"Answer","text":"For comfort systems in offices and retail, 0.8 to 1.0 Pa/m (about 0.1 in.wg per 100 ft) is a common starting point for main ducts. Lower it where noise matters, such as studios and auditoria. Your specification may set its own value."}},{"@type":"Question","name":"Why does the rectangular size look different from the round one?","acceptedAnswer":{"@type":"Answer","text":"The rectangular duct is the size that has the same friction as the round duct at the same airflow, not the same area. A rectangular duct needs more cross-section than the round one for the same loss."}},{"@type":"Question","name":"Does the result include bends, dampers and grilles?","acceptedAnswer":{"@type":"Answer","text":"No. This tool sizes straight duct at a chosen friction rate. Fittings and terminals add pressure loss that you add separately, for example with the pressure drop calculator."}},{"@type":"Question","name":"What aspect ratio should I choose?","acceptedAnswer":{"@type":"Answer","text":"Keep it at 1 to 2 where space allows. Ratios above 4 increase friction, noise and sheet-metal cost. The tool accepts 1 to 6."}},{"@type":"Question","name":"Can I use this for flexible or fibreglass duct?","acceptedAnswer":{"@type":"Answer","text":"Not directly. The roughness assumption is for galvanised steel. Flexible and fibreglass ducts have higher friction, so the true loss will be higher for the same size."}}]}</script>
+</head>
+<body data-page="tools">
+<!--#include partials/header.html-->
+<main id="main">
+  <!--#include sections/tools-duct.html-->
+</main>
+<!--#include partials/footer.html-->
+<!--#include partials/scripts.html-->
+<script defer src="assets/js/calculators.js"></script>
+<script defer src="assets/js/sections/tools.js"></script>
+<!--#include partials/page-end.html-->

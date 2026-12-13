@@ -245,11 +245,15 @@ html.js:not(.reduce) .site-header__pill{animation:hd-in .8s var(--ease-out) .1s 
 body[data-page="services"] .nav a[data-nav="services"],
 body[data-page="projects"] .nav a[data-nav="projects"],
 body[data-page="experience"] .nav a[data-nav="experience"],
+body[data-page="software"] .nav a[data-nav="software"],
+body[data-page="tools"] .nav a[data-nav="software"],
 body[data-page="insights"] .nav a[data-nav="insights"],
 body[data-page="about"] .nav a[data-nav="about"]{color:var(--hd-fg)}
 body[data-page="services"] .nav a[data-nav="services"]::after,
 body[data-page="projects"] .nav a[data-nav="projects"]::after,
 body[data-page="experience"] .nav a[data-nav="experience"]::after,
+body[data-page="software"] .nav a[data-nav="software"]::after,
+body[data-page="tools"] .nav a[data-nav="software"]::after,
 body[data-page="insights"] .nav a[data-nav="insights"]::after,
 body[data-page="about"] .nav a[data-nav="about"]::after{transform:scaleX(1)}
 

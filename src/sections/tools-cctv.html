@@ -1,0 +1,87 @@
+<!-- ============================ TOOLS · CCTV ============================ -->
+<section class="section section--paper tl-hero" aria-labelledby="tl-h1">
+  <div class="container">
+    <p class="tl-crumb"><a href="tools.html">All free tools</a></p>
+    <h1 class="h1 tl-hero__title" id="tl-h1">CCTV storage calculator</h1>
+    <p class="lede tl-hero__lede">Enter the number of cameras, the bitrate per camera, the retention period and the recording hours. You get total storage, storage per day, recording bandwidth and a figure with RAID and overhead allowance.</p>
+  </div>
+</section>
+
+<section class="section section--paper-2 tl-calc" aria-label="Calculator">
+  <div class="container">
+    <div class="tool" data-tool="cctv">
+      <div class="tool__bar"><h2 class="tool__h">Enter values</h2></div>
+      <div class="tool__grid">
+        <form class="tool__form" novalidate autocomplete="off" aria-label="CCTV storage calculator inputs"><div class="tf" data-field="cams"><label for="cctv-cams">Cameras <span class="tf__u">no.</span></label><input id="cctv-cams" name="cams" type="text" inputmode="decimal" autocomplete="off" value="64" data-step-m="1" data-step-i="1" aria-describedby="cctv-cams-e"><p class="tf__err" id="cctv-cams-e" role="alert"></p></div><div class="tf" data-field="br"><label for="cctv-br">Bitrate per camera <span class="tf__u">Mbps</span></label><input id="cctv-br" name="br" type="text" inputmode="decimal" autocomplete="off" value="4" data-step-m="0.5" data-step-i="0.5" aria-describedby="cctv-br-e"><p class="tf__err" id="cctv-br-e" role="alert"></p></div><div class="tf" data-field="days"><label for="cctv-days">Retention <span class="tf__u">days</span></label><input id="cctv-days" name="days" type="text" inputmode="decimal" autocomplete="off" value="30" data-step-m="1" data-step-i="1" aria-describedby="cctv-days-e"><p class="tf__err" id="cctv-days-e" role="alert"></p></div><div class="tf" data-field="hrs"><label for="cctv-hrs">Recording hours per day <span class="tf__u">h/day</span></label><input id="cctv-hrs" name="hrs" type="text" inputmode="decimal" autocomplete="off" value="24" data-step-m="1" data-step-i="1" aria-describedby="cctv-hrs-e"><p class="tf__err" id="cctv-hrs-e" role="alert"></p></div></form>
+        <div class="tool__out">
+          <h2 class="tool__h" id="res-cctv">Results</h2>
+          <div class="tool__results" role="status" aria-live="polite" aria-labelledby="res-cctv"></div>
+          <div class="tool__acts"><button type="button" class="btn btn--ghost btn--sm" data-act="copy">Copy result</button><button type="button" class="btn btn--ghost btn--sm" data-act="print">Print / save as PDF report</button></div>
+          <p class="tool__status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="tool__disc">Indicative results for early design; verify with a full design calculation by a qualified engineer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tl-method" aria-labelledby="tl-method-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h2" id="tl-method-h">How it is calculated</h2>
+      <div class="prose tl-prose"><p>Storage is bitrate multiplied by recording time, summed over all cameras.</p>
+<ol class="tl-steps">
+<li>Data per camera per hour: <span class="tl-eq">MB/h = bitrate (Mbps) × 3600 ÷ 8</span>. This is 450 MB per hour for each Mbps.</li>
+<li>Total storage: <span class="tl-eq">TB = MB/h × hours per day × days × cameras ÷ 1,000,000</span>.</li>
+<li>Storage per day: <span class="tl-eq">MB/h × hours per day × cameras ÷ 1,000,000</span>.</li>
+<li>Recording bandwidth into the recorder: <span class="tl-eq">cameras × bitrate</span>.</li>
+<li>Allowance for RAID and overhead: total storage × 1.25.</li>
+</ol>
+<h3>Assumptions</h3>
+<ul><li>Constant bitrate with decimal units (1 TB = 1,000,000 MB). Real drives are sold in decimal TB, but an operating system may show binary TiB, which reads about 9% lower.</li><li>Variable-bitrate and smart codecs usually need less than a constant-bitrate figure, and busy scenes need more.</li><li>The 25% allowance is a planning value for parity, hot spares and file-system overhead. Your RAID level and drive count decide the real figure.</li><li>Bandwidth is the recording stream only. Add viewing and playback streams separately.</li></ul>
+<p>Method references: ITU-T H.264 and H.265 for the video coding; IEC/EN 62676 for the video surveillance systems.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper-2 tl-example" aria-labelledby="tl-ex-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h2" id="tl-ex-h">Worked example</h2>
+      <div class="prose tl-prose"><p><b>64</b> cameras at <b>4 Mbps</b> each, recording <b>24 hours</b> a day for <b>30 days</b>.</p>
+<ol class="tl-steps"><li>Per camera: 4 × 3600 ÷ 8 = 1,800 MB per hour.</li><li>Storage per day: 1,800 × 24 × 64 ÷ 1,000,000 = <b>2.76 TB/day</b>.</li><li>Over 30 days: <b>82.9 TB</b>.</li><li>With the 25% allowance: <b>104 TB</b>. Recording bandwidth is 64 × 4 = <b>256 Mbps</b>.</li></ol><p>Enter the same values above to reproduce these figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tl-faq" aria-labelledby="tl-faq-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h2" id="tl-faq-h">Questions</h2>
+      <div class="tl-faq__list"><details class="tl-faq__item"><summary>What bitrate should I enter?</summary><p>Use the figure from the camera datasheet or the configured stream, for example 2 to 4 Mbps for a 4 MP H.265 camera. Higher resolution, frame rate and busy scenes raise it.</p></details><details class="tl-faq__item"><summary>Why is my recorder reporting less than this?</summary><p>Motion-triggered recording, smart codecs and variable bitrate all reduce real storage below a constant-bitrate figure. Use this result as a safe planning value.</p></details><details class="tl-faq__item"><summary>How much overhead should I add?</summary><p>The tool adds 25% as a planning allowance. With RAID 5 or 6 the usable space is lower than the raw drive total, so confirm with the recorder vendor.</p></details><details class="tl-faq__item"><summary>Does it include the network?</summary><p>It gives the recording bandwidth. The switch uplinks also carry live viewing and playback, and PoE budget is separate, so size them with margin.</p></details><details class="tl-faq__item"><summary>What about power and cooling for the recorders?</summary><p>A recorder stack and video wall is real IT load. Include it in the UPS and cooling design for the control room.</p></details></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper-2 tl-rel section--tight" aria-labelledby="tl-rel-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h3" id="tl-rel-h">Related tools</h2>
+      <div><ul class="tl-list tl-list--sm"><li><a href="tools-pue.html"><span class="tl-list__name">PUE calculator</span><span class="tl-list__use">Total facility power for a data hall under five cooling approaches.</span></a></li><li><a href="tools-duct-sizing.html"><span class="tl-list__name">Duct size calculator</span><span class="tl-list__use">Round and rectangular duct size from airflow and friction rate.</span></a></li></ul><p class="tl-all"><a class="link-arrow" href="tools.html">All five free tools <span class="btn__arrow" aria-hidden="true"></span></a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink tl-cta section--tight" data-theme="dark" aria-labelledby="tl-cta-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h3" id="tl-cta-h">Take it further</h2>
+      <div>
+        <p class="tl-cta__p">We are building AutoCAD commands for the drawing work that follows these calculations. Tell us what you would use.</p>
+        <div class="cluster"><a class="btn btn--primary" href="contact.html?product=toolkit-interest">Ask about the AutoCAD toolkit <span class="btn__arrow" aria-hidden="true"></span></a><a class="link-arrow" href="tools.html">More free tools <span class="btn__arrow" aria-hidden="true"></span></a></div>
+        <p class="tl-cta__disc">Indicative results for early design; verify with a full design calculation by a qualified engineer. The calculators are free to use. Results are not a substitute for a design by a qualified engineer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="tool-report" id="tool-report" aria-hidden="true"></div>

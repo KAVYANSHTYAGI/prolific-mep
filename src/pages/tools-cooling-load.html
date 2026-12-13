@@ -1,0 +1,19 @@
+<!--#var title=Cooling Load Calculator (kW, TR and BTU/h by Building Type) | Prolific MEP Consultant-->
+<!--#var description=Free cooling load calculator. Enter floor area and building type to get an indicative peak cooling load in kW, tons of refrigeration (TR) and BTU/h. Rule-of-thumb for early design, with a printable report.-->
+<!--#var og_path=tools-cooling-load.html-->
+<!--#include partials/head.html-->
+<link rel="canonical" href="{{site_url}}tools-cooling-load.html">
+<link rel="stylesheet" href="assets/css/sections/tools.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cooling load calculator","description":"Free cooling load calculator. Enter floor area and building type to get an indicative peak cooling load in kW, tons of refrigeration (TR) and BTU/h. Rule-of-thumb for early design, with a printable report.","url":"{ {site_url}}tools-cooling-load.html","applicationCategory":"EngineeringApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Prolific MEP Consultant"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate is this?","acceptedAnswer":{"@type":"Answer","text":"It is a screening figure. Actual loads vary by a wide margin with glazing, orientation, occupancy, lighting, equipment and fresh air. Treat it as a starting point for plant room space and budget, not for equipment selection."}},{"@type":"Question","name":"What is a TR?","acceptedAnswer":{"@type":"Answer","text":"A ton of refrigeration is 12,000 BTU/h, or 3.517 kW of heat removal. It is the usual unit for chiller and AC capacity in India."}},{"@type":"Question","name":"Does it include fresh air?","acceptedAnswer":{"@type":"Answer","text":"The densities are typical all-in figures for the building type and assume normal fresh-air provision. A heat-load calculation treats fresh air explicitly, and for hospitals and high-occupancy halls it can be a large part of the load."}},{"@type":"Question","name":"Why is a server room so much higher?","acceptedAnswer":{"@type":"Answer","text":"IT equipment turns almost all its electrical input into heat, so the load is set by the equipment kW, not by the building. 600 W/m² is a typical figure for a modest room; high-density rooms are far above it. Use the PUE calculator and the equipment schedule instead."}},{"@type":"Question","name":"Can I use this for a single room?","acceptedAnswer":{"@type":"Answer","text":"Use it only for a rough size. Small rooms depend heavily on orientation, windows and occupancy, so the area method can be well off."}}]}</script>
+</head>
+<body data-page="tools">
+<!--#include partials/header.html-->
+<main id="main">
+  <!--#include sections/tools-cool.html-->
+</main>
+<!--#include partials/footer.html-->
+<!--#include partials/scripts.html-->
+<script defer src="assets/js/calculators.js"></script>
+<script defer src="assets/js/sections/tools.js"></script>
+<!--#include partials/page-end.html-->

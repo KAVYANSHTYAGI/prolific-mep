@@ -1,0 +1,19 @@
+<!--#var title=CCTV Storage Calculator (TB and Bandwidth from Bitrate) | Prolific MEP Consultant-->
+<!--#var description=Free CCTV storage calculator. Enter number of cameras, bitrate, retention days and recording hours to get storage in TB, daily volume, recording bandwidth and a RAID allowance. Printable report.-->
+<!--#var og_path=tools-cctv-storage.html-->
+<!--#include partials/head.html-->
+<link rel="canonical" href="{{site_url}}tools-cctv-storage.html">
+<link rel="stylesheet" href="assets/css/sections/tools.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CCTV storage calculator","description":"Free CCTV storage calculator. Enter number of cameras, bitrate, retention days and recording hours to get storage in TB, daily volume, recording bandwidth and a RAID allowance. Printable report.","url":"{ {site_url}}tools-cctv-storage.html","applicationCategory":"EngineeringApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Prolific MEP Consultant"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What bitrate should I enter?","acceptedAnswer":{"@type":"Answer","text":"Use the figure from the camera datasheet or the configured stream, for example 2 to 4 Mbps for a 4 MP H.265 camera. Higher resolution, frame rate and busy scenes raise it."}},{"@type":"Question","name":"Why is my recorder reporting less than this?","acceptedAnswer":{"@type":"Answer","text":"Motion-triggered recording, smart codecs and variable bitrate all reduce real storage below a constant-bitrate figure. Use this result as a safe planning value."}},{"@type":"Question","name":"How much overhead should I add?","acceptedAnswer":{"@type":"Answer","text":"The tool adds 25% as a planning allowance. With RAID 5 or 6 the usable space is lower than the raw drive total, so confirm with the recorder vendor."}},{"@type":"Question","name":"Does it include the network?","acceptedAnswer":{"@type":"Answer","text":"It gives the recording bandwidth. The switch uplinks also carry live viewing and playback, and PoE budget is separate, so size them with margin."}},{"@type":"Question","name":"What about power and cooling for the recorders?","acceptedAnswer":{"@type":"Answer","text":"A recorder stack and video wall is real IT load. Include it in the UPS and cooling design for the control room."}}]}</script>
+</head>
+<body data-page="tools">
+<!--#include partials/header.html-->
+<main id="main">
+  <!--#include sections/tools-cctv.html-->
+</main>
+<!--#include partials/footer.html-->
+<!--#include partials/scripts.html-->
+<script defer src="assets/js/calculators.js"></script>
+<script defer src="assets/js/sections/tools.js"></script>
+<!--#include partials/page-end.html-->

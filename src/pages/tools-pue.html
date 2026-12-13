@@ -1,0 +1,19 @@
+<!--#var title=PUE Calculator (Power Usage Effectiveness and Facility Power) | Prolific MEP Consultant-->
+<!--#var description=Free PUE calculator. Enter IT load in kW and pick a cooling approach to see typical PUE, total facility power and cooling overhead against a legacy air-cooled hall. Printable report.-->
+<!--#var og_path=tools-pue.html-->
+<!--#include partials/head.html-->
+<link rel="canonical" href="{{site_url}}tools-pue.html">
+<link rel="stylesheet" href="assets/css/sections/tools.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PUE calculator","description":"Free PUE calculator. Enter IT load in kW and pick a cooling approach to see typical PUE, total facility power and cooling overhead against a legacy air-cooled hall. Printable report.","url":"{ {site_url}}tools-pue.html","applicationCategory":"EngineeringApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Prolific MEP Consultant"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good PUE?","acceptedAnswer":{"@type":"Answer","text":"Values near 1.1 to 1.2 are very efficient and need liquid or highly optimised cooling. Many existing air-cooled halls sit between 1.5 and 2.0. A new design in a warm climate is often between 1.3 and 1.5."}},{"@type":"Question","name":"Why are the PUE values fixed per cooling type?","acceptedAnswer":{"@type":"Answer","text":"The tool is for comparing approaches at early planning. Your own measured or designed PUE can be applied by multiplying your IT load by it."}},{"@type":"Question","name":"Does PUE include the water used for cooling?","acceptedAnswer":{"@type":"Answer","text":"No. PUE is about electrical power only. Water use is a separate metric (WUE)."}},{"@type":"Question","name":"Can I use this for a small server room?","acceptedAnswer":{"@type":"Answer","text":"Yes, for a rough estimate of total power. Small rooms often have worse PUE than the table because of UPS losses and oversized cooling."}},{"@type":"Question","name":"How do I turn kW into energy cost?","acceptedAnswer":{"@type":"Answer","text":"Multiply the kW by the operating hours and the tariff. For a hall that runs all year, 8,760 hours multiplied by the facility kW gives annual kWh."}}]}</script>
+</head>
+<body data-page="tools">
+<!--#include partials/header.html-->
+<main id="main">
+  <!--#include sections/tools-pue.html-->
+</main>
+<!--#include partials/footer.html-->
+<!--#include partials/scripts.html-->
+<script defer src="assets/js/calculators.js"></script>
+<script defer src="assets/js/sections/tools.js"></script>
+<!--#include partials/page-end.html-->

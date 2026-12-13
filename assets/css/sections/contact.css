@@ -266,3 +266,4 @@
   grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .55s var(--ease-out),visibility 0s;
 }
 .ct-acc.is-ready .ct-acc__item.is-open .ct-acc__inner{opacity:1;transition-delay:.12s}
+.ct-prodnote{margin:0 0 var(--s4);padding:var(--s3) var(--s4);max-width:62ch;border:1px solid var(--ln-2);border-left:3px solid var(--orange);font-size:.9375rem;line-height:1.5;color:var(--fg)}

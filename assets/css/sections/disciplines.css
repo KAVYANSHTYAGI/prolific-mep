@@ -123,3 +123,8 @@
 @keyframes fx-rays{0%,50%{opacity:.32}60%,74%{opacity:1}88%,100%{opacity:.32}}
 
 /* touch: nothing animates on its own, the drawings stay still */
+
+/* ---------- five-category overview: text-only rows ---------- */
+.disc--plain{grid-template-columns:minmax(0,1fr) auto!important}
+.disc--plain .disc__arrow{align-self:start;margin-top:.15em}
+.disciplines__legal{margin:var(--s5) 0 0;max-width:56ch;font-size:.9375rem;line-height:1.55;color:var(--fg-2)}

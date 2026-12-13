@@ -295,3 +295,26 @@
   .swp-faq__aside{position:static}
   .swp-acc__in{padding-right:8px}
 }
+
+/* ---- Phase 3 store additions ---- */
+.swp-free__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s3)}
+.swp-free__lede{margin:var(--s4) 0 0;max-width:62ch}
+.swp-free__list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 var(--col-gap);margin:var(--s6) 0 0;padding:0;list-style:none;border-top:1px solid var(--ln-2)}
+.swp-free__a{display:flex;flex-direction:column;gap:6px;min-height:44px;padding:var(--s4) 0;height:100%;color:var(--fg);border-bottom:1px solid var(--ln)}
+.swp-free__n{font-family:var(--display);font-weight:500;font-size:1.125rem;letter-spacing:-.01em;transition:color .2s var(--ease)}
+.swp-free__d{font-size:.875rem;line-height:1.5;color:var(--fg-2)}
+.swp-free__a:hover .swp-free__n{color:var(--accent-text)}
+.swp-buy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto}
+.swp-buy .btn{min-height:44px;justify-content:center;text-align:center}
+.swp-tier__alt2{align-self:center;display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem}
+.swp-policy{display:flex;flex-direction:column;gap:var(--s2);width:100%}
+.swp-policy p{margin:0;max-width:56ch;color:var(--fg-2);font-size:.9375rem;line-height:1.6}
+.swp-dev{margin:var(--s6) 0 0;padding:0;list-style:none;border-top:1px solid var(--ln-2);max-width:680px}
+.swp-dev li{padding:var(--s4) 0;border-bottom:1px solid var(--ln-2);font-family:var(--display);font-size:clamp(1.125rem,1.6vw,1.375rem);letter-spacing:-.01em}
+@media (max-width:1099.98px){.swp-free__list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.swp-free__list{grid-template-columns:minmax(0,1fr)}}
+.swp-tk__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s7) clamp(32px,6vw,96px);align-items:start}
+.swp-tk__copy{display:flex;flex-direction:column;gap:var(--s4);align-items:flex-start}
+.swp-tk__copy > *{margin:0}
+.swp-tk__req{margin-top:clamp(48px,6vw,80px);display:flex;flex-direction:column;gap:var(--s4);max-width:640px}
+@media (max-width:899.98px){.swp-tk__grid{grid-template-columns:minmax(0,1fr)}}

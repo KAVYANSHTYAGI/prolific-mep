@@ -1,15 +1,17 @@
 /* services.js — A-2xx · Services page
-   Sticky discipline nav: shows over the six sheets, scroll-spy highlights the active
-   discipline, docks under the header pill (and slides to the top when the pill hides).
+   Sticky category nav: shows over the five category sections, scroll-spy highlights the active
+   category, docks under the header pill (and slides to the top when the pill hides).
    Everything else (reveals, split, draw-on-scroll, magnetic) is core.js + data- attributes. */
 PM.onReady(function () {
-  var root = PM.qs('#disciplines');
+  var first = PM.qs('#design');
+  var discs = PM.qs('#disciplines');
+  var last = PM.qs('#handover');
   var dnav = PM.qs('#dnav');
-  if (!root || !dnav) return;
+  if (!first || !last || !dnav) return;
 
   var chips = PM.qsa('.dnav__chip', dnav);
   var list = PM.qs('.dnav__list', dnav);
-  var sheets = PM.qsa('#disciplines > section[id]');
+  var sheets = ['design', 'chains', 'review', 'existing', 'handover'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
   if (!chips.length || !sheets.length) return;
 
   var header = PM.qs('.site-header');
@@ -55,8 +57,8 @@ PM.onReady(function () {
   function update() {
     ticking = false;
     var vh = window.innerHeight;
-    var r = root.getBoundingClientRect();
-    /* bar is shown once the sheets start under the header and until the last one has gone */
+    var r = { top: first.getBoundingClientRect().top, bottom: last.getBoundingClientRect().bottom };
+    /* bar is shown once the sections start under the header and until the last one has gone */
     var show = r.top < 140 && r.bottom > 220;
     dnav.classList.toggle('is-on', show);
     if (!show) { if (performance.now() > lockUntil) clearActive(); return; }
@@ -64,7 +66,8 @@ PM.onReady(function () {
     var probe = vh * 0.42, found = '';
     for (var i = 0; i < sheets.length; i++) {
       var s = sheets[i].getBoundingClientRect();
-      if (s.top <= probe && s.bottom > probe) { found = sheets[i].id; break; }
+      var bottom = (sheets[i] === first && discs) ? discs.getBoundingClientRect().bottom : s.bottom; /* design spans its six discipline sheets */
+      if (s.top <= probe && bottom > probe) { found = sheets[i].id; break; }
     }
     if (found) setActive(found);
   }

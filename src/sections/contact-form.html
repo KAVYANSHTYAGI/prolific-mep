@@ -16,6 +16,8 @@
         <h2 class="h2 ct-h" id="ct-form-h" data-split="lines">Send an enquiry</h2>
         <p class="lede ct-lede" data-reveal="up">Give us the essentials and we will take it from there. All fields are required unless marked optional.</p>
 
+        <p class="ct-prodnote" id="ct-prodnote" role="status" hidden>Online checkout opens soon &mdash; send this and we will send the invoice and licence.</p>
+
         <div class="ct-formwrap" data-reveal="up">
           <form id="enquiry-form" class="ct-form" method="post" action="#" novalidate data-endpoint="" data-format="formdata" aria-labelledby="ct-form-h">
 
@@ -53,15 +55,27 @@
                 <label class="ct-label" for="f-type">Project type</label>
                 <div class="ct-select">
                   <select class="ct-input" id="f-type" name="project_type" required aria-describedby="f-type-err">
-                    <option value="">Select a discipline&hellip;</option>
-                    <option>Full MEP (all disciplines)</option>
-                    <option>HVAC</option>
-                    <option>Electrical</option>
-                    <option>Plumbing &amp; PHE</option>
-                    <option>Fire protection</option>
-                    <option>ELV / BMS</option>
-                    <option>Industrial &amp; process piping</option>
-                    <option>Software / LISP toolkit</option>
+                    <option value="">Select a discipline or service&hellip;</option>
+                    <optgroup label="Services">
+                      <option data-id="building-services-design">Building services design</option>
+                      <option data-id="chains-roll-outs">Chains and roll-outs</option>
+                      <option data-id="review-estimating-tender">Review, estimating and tender</option>
+                      <option data-id="existing-buildings">Existing buildings</option>
+                      <option data-id="handover-compliance">Handover and compliance support</option>
+                    </optgroup>
+                    <optgroup label="Discipline">
+                      <option>Full MEP (all disciplines)</option>
+                      <option>HVAC</option>
+                      <option>Electrical</option>
+                      <option>Plumbing &amp; PHE</option>
+                      <option>Fire protection</option>
+                      <option>ELV / BMS</option>
+                      <option>Industrial &amp; process piping</option>
+                    </optgroup>
+                    <optgroup label="Software">
+                      <option data-id="toolkit-interest">Software: Toolkit enquiry</option>
+                      <option data-id="software-order">Software: other enquiry</option>
+                    </optgroup>
                     <option>Other / not sure yet</option>
                   </select>
                 </div>

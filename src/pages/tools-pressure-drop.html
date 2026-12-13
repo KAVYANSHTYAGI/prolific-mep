@@ -1,0 +1,19 @@
+<!--#var title=Duct Pressure Drop Calculator (Pa and in.wg) | Prolific MEP Consultant-->
+<!--#var description=Free duct pressure drop calculator. Enter airflow, round duct diameter, run length and number of fittings to get friction rate, velocity and total static pressure loss. Metric and imperial.-->
+<!--#var og_path=tools-pressure-drop.html-->
+<!--#include partials/head.html-->
+<link rel="canonical" href="{{site_url}}tools-pressure-drop.html">
+<link rel="stylesheet" href="assets/css/sections/tools.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Duct pressure drop calculator","description":"Free duct pressure drop calculator. Enter airflow, round duct diameter, run length and number of fittings to get friction rate, velocity and total static pressure loss. Metric and imperial.","url":"{ {site_url}}tools-pressure-drop.html","applicationCategory":"EngineeringApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Prolific MEP Consultant"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this for water pipes?","acceptedAnswer":{"@type":"Answer","text":"No. It is for air in round ducts. Water pipe friction uses different equations and a different set of inputs."}},{"@type":"Question","name":"How do I use the result to choose a fan?","acceptedAnswer":{"@type":"Answer","text":"Add the loss of every item on the index run (the path with the highest loss), including the coil, filter, grilles and silencers, then choose a fan that delivers the airflow at that total static pressure with a margin."}},{"@type":"Question","name":"Why use one K value for all fittings?","acceptedAnswer":{"@type":"Answer","text":"It keeps the tool quick for early design. K = 0.25 is a typical average for smooth elbows and branches. For design, take the coefficient of each fitting from the ASHRAE fitting database or the manufacturer."}},{"@type":"Question","name":"What is a sensible total pressure loss?","acceptedAnswer":{"@type":"Answer","text":"It depends on the system. Branches in comfort systems are often a few tens of Pa, and a full index run including the air handler is commonly several hundred Pa. Compare with the fan or air handler specification."}},{"@type":"Question","name":"Why do the numbers change when I switch to imperial?","acceptedAnswer":{"@type":"Answer","text":"They should not. The tool converts your inputs to metric, calculates, and converts back, so the same duct gives the same result in either unit system, apart from rounding."}}]}</script>
+</head>
+<body data-page="tools">
+<!--#include partials/header.html-->
+<main id="main">
+  <!--#include sections/tools-pdrop.html-->
+</main>
+<!--#include partials/footer.html-->
+<!--#include partials/scripts.html-->
+<script defer src="assets/js/calculators.js"></script>
+<script defer src="assets/js/sections/tools.js"></script>
+<!--#include partials/page-end.html-->

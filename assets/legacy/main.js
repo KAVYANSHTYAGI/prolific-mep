@@ -76,6 +76,14 @@
     'Office': 110, 'IT office / BPO': 150, 'Retail / showroom': 160, 'Shopping mall': 175,
     'Restaurant': 230, 'Hospital': 150, 'Hotel guest room': 120, 'Auditorium / cinema': 260,
     'Classroom / school': 130, 'Server / IT room': 600 };
+  /* Darcy-Weisbach + Altshul-Tsal friction (ASHRAE Fundamentals); same as assets/js/calculators.js */
+  const fricPa = (Qs, D) => {
+    const V = Qs / (Math.PI * D * D / 4), Re = 1.2 * V * D / 1.81e-5;
+    let f = 0.11 * Math.pow(0.00009 / D + 68 / Re, 0.25);
+    if (f < 0.018) f = 0.85 * f + 0.0028;
+    return f / D * 0.6 * V * V;
+  };
+  const diaFor = (Qs, fr) => { let lo = 0.01, hi = 6; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (fricPa(Qs, m) > fr) lo = m; else hi = m; } return (lo + hi) / 2; };
   function compute(el) {
     const f = k => parseFloat((el.querySelector(`[data-field="${k}"]`) || {}).value);
     const sel = k => (el.querySelector(`[data-field="${k}"]`) || {}).value;
@@ -85,7 +93,7 @@
       const q = f('q'), fr = f('f'), ar = Math.max(1, f('ar'));
       if (!(q > 0) || !(fr > 0)) { return; }
       const Qs = q / 3600;
-      const D = Math.pow(0.022243 * Math.pow(Qs, 1.852) / fr, 1 / 4.973); // m
+      const D = diaFor(Qs, fr); // m
       const Dr = round(D * 1000, 25);
       const Vr = Qs / (PI * Math.pow(Dr / 1000, 2) / 4);
       const De = D * 1000;
@@ -102,7 +110,7 @@
       const q = f('q'), dia = f('dia'), L = f('len'), n = f('fit') || 0;
       if (!(q > 0) || !(dia > 0)) { return; }
       const Qs = q / 3600, Dm = dia / 1000;
-      const fr = 0.022243 * Math.pow(Qs, 1.852) / Math.pow(Dm, 4.973);
+      const fr = fricPa(Qs, Dm);
       const V = Qs / (PI * Math.pow(Dm, 2) / 4);
       const Pv = 0.6 * V * V;
       const straight = fr * L, fitloss = n * 0.25 * Pv, total = straight + fitloss;

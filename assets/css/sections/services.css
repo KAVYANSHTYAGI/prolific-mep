@@ -249,3 +249,34 @@ html.js .dnav.is-on .dnav__bar{
 @media (max-width:899.98px){
   .svc-cta__head,.svc-cta__body{grid-column:1 / -1}
 }
+
+/* ==========================================================================
+   CATEGORY SECTIONS  (#design #chains #review #existing #handover)
+   intro left (h2, lede, actions), hairline blocks right. Flat, no cards.
+   ========================================================================== */
+.cat{padding-block:clamp(64px,8vw,112px);scroll-margin-top:56px}
+.dsc,#hvac,#electrical,#plumbing,#fire,#elv,#industrial{scroll-margin-top:56px}
+.cat__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);row-gap:var(--s7);align-items:start}
+.cat__intro{grid-column:1 / span 5;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5);position:sticky;top:calc(var(--header-h) + 76px)}
+.cat__intro > *{margin:0}
+.cat__intro .lede{max-width:44ch}
+.cat__claim{font-family:var(--display);font-weight:500;font-size:clamp(1.375rem,2.2vw,1.875rem);line-height:1.2;letter-spacing:-.015em;color:var(--fg)}
+.cat__body{grid-column:7 / span 6;min-width:0}
+.cat__blk{padding:var(--s5) 0;border-top:1px solid var(--ln-2)}
+.cat__blk:last-of-type{border-bottom:1px solid var(--ln-2)}
+.cat__blk h3{margin:0 0 var(--s3);font-family:var(--sans);font-size:.8125rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--fg-3)}
+.cat__blk p{margin:0;max-width:56ch;line-height:1.55;color:var(--fg)}
+.cat__list,.cat__steps{margin:0;padding:0;list-style:none}
+.cat__list li{padding:10px 0;border-top:1px solid var(--ln);line-height:1.45;color:var(--fg)}
+.cat__list li:first-child{border-top:0;padding-top:0}
+.cat__steps{counter-reset:st}
+.cat__steps li{counter-increment:st;display:grid;grid-template-columns:1.75rem minmax(0,1fr);padding:10px 0;border-top:1px solid var(--ln);line-height:1.45;color:var(--fg)}
+.cat__steps li:first-child{border-top:0;padding-top:0}
+.cat__steps li::before{content:counter(st);font-variant-numeric:tabular-nums;color:var(--fg-3)}
+.cat__legal{margin:var(--s5) 0 0;max-width:56ch;font-size:.9375rem;line-height:1.55;color:var(--fg-2)}
+.cat__disc{display:flex;flex-wrap:wrap;gap:0 var(--s5)}
+.cat__disc a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;font-size:.9375rem;color:var(--fg);border-bottom:1px solid var(--ln-2)}
+.cat__disc a:hover,.cat__disc a:focus-visible{color:var(--accent-text)}
+@media (max-width:899.98px){
+  .cat__intro,.cat__body{grid-column:1 / -1;position:static}
+}

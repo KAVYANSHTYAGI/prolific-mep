@@ -1,0 +1,86 @@
+<!-- ============================ TOOLS · COOL ============================ -->
+<section class="section section--paper tl-hero" aria-labelledby="tl-h1">
+  <div class="container">
+    <p class="tl-crumb"><a href="tools.html">All free tools</a></p>
+    <h1 class="h1 tl-hero__title" id="tl-h1">Cooling load calculator</h1>
+    <p class="lede tl-hero__lede">Enter floor area and building type. You get a first-pass peak cooling load in kW and tons of refrigeration, and the area per ton, from typical W/m² values. Use it to size up a plant room before a heat-load calculation exists.</p>
+  </div>
+</section>
+
+<section class="section section--paper-2 tl-calc" aria-label="Calculator">
+  <div class="container">
+    <div class="tool" data-tool="cool">
+      <div class="tool__bar"><h2 class="tool__h">Enter values</h2><div class="seg" role="group" aria-label="Units"><button type="button" data-units="metric" aria-pressed="true">Metric</button><button type="button" data-units="imperial" aria-pressed="false">Imperial</button></div></div>
+      <div class="tool__grid">
+        <form class="tool__form" novalidate autocomplete="off" aria-label="Cooling load calculator inputs"><div class="tf" data-field="area"><label for="cool-area">Floor area <span class="tf__u">m²</span></label><input id="cool-area" name="area" type="text" inputmode="decimal" autocomplete="off" value="5000" data-step-m="any" data-step-i="any" aria-describedby="cool-area-e"><p class="tf__err" id="cool-area-e" role="alert"></p></div><div class="tf" data-field="type"><label for="cool-type">Building type</label><select id="cool-type" name="type" aria-describedby="cool-type-e"><option selected>Office</option><option>IT office / BPO</option><option>Retail / showroom</option><option>Shopping mall</option><option>Restaurant</option><option>Hospital</option><option>Hotel guest room</option><option>Auditorium / cinema</option><option>Classroom / school</option><option>Server / IT room</option></select><p class="tf__err" id="cool-type-e" role="alert"></p></div></form>
+        <div class="tool__out">
+          <h2 class="tool__h" id="res-cool">Results</h2>
+          <div class="tool__results" role="status" aria-live="polite" aria-labelledby="res-cool"></div>
+          <div class="tool__acts"><button type="button" class="btn btn--ghost btn--sm" data-act="copy">Copy result</button><button type="button" class="btn btn--ghost btn--sm" data-act="print">Print / save as PDF report</button></div>
+          <p class="tool__status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="tool__disc">Indicative results for early design; verify with a full design calculation by a qualified engineer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tl-method" aria-labelledby="tl-method-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h2" id="tl-method-h">How it is calculated</h2>
+      <div class="prose tl-prose"><p>This is a rule-of-thumb estimate, not a heat-load calculation.</p>
+<ol class="tl-steps">
+<li>Pick the typical peak cooling density for the building type, in W/m² of floor area (table below).</li>
+<li>Load in kW: <span class="tl-eq">kW = area × density ÷ 1000</span>.</li>
+<li>Tons of refrigeration: <span class="tl-eq">TR = kW ÷ 3.517</span>. One TR is 12,000 BTU/h, which is 3.517 kW.</li>
+<li>Area per ton: <span class="tl-eq">area ÷ TR</span>. Imperial results convert kW to BTU/h (1 kW = 3,412 BTU/h) and m² to ft² (1 m² = 10.764 ft²).</li>
+</ol>
+<div class="tl-table-wrap"><table class="tl-table"><caption>Typical peak cooling density used</caption><thead><tr><th scope="col">Building type</th><th scope="col" class="num">W/m²</th></tr></thead><tbody><tr><th scope="row">Office</th><td class="num">110</td></tr><tr><th scope="row">IT office / BPO</th><td class="num">150</td></tr><tr><th scope="row">Retail / showroom</th><td class="num">160</td></tr><tr><th scope="row">Shopping mall</th><td class="num">175</td></tr><tr><th scope="row">Restaurant</th><td class="num">230</td></tr><tr><th scope="row">Hospital</th><td class="num">150</td></tr><tr><th scope="row">Hotel guest room</th><td class="num">120</td></tr><tr><th scope="row">Auditorium / cinema</th><td class="num">260</td></tr><tr><th scope="row">Classroom / school</th><td class="num">130</td></tr><tr><th scope="row">Server / IT room</th><td class="num">600</td></tr></tbody></table></div>
+<h3>Assumptions</h3>
+<ul><li>The densities are typical values for air-conditioned buildings in warm climates, for early planning. They are not taken from a standard.</li><li>They do not account for glazing ratio, orientation, fresh-air load, diversity, or high process or equipment loads.</li><li>Always replace this figure with a heat-load calculation (for example by the ASHRAE heat balance or radiant time series method) before selecting equipment.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper-2 tl-example" aria-labelledby="tl-ex-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h2" id="tl-ex-h">Worked example</h2>
+      <div class="prose tl-prose"><p>A <b>5,000 m²</b> office floor plate.</p>
+<ol class="tl-steps"><li>Office density: <b>110 W/m²</b>.</li><li>Load: 5,000 × 110 ÷ 1000 = <b>550.0 kW</b>.</li><li>Tons: 550 ÷ 3.517 = <b>156.4 TR</b>.</li><li>Area per ton: <b>32.0 m²/TR</b>, a quick sanity check against your own experience of similar buildings.</li></ol><p>Enter the same values above to reproduce these figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tl-faq" aria-labelledby="tl-faq-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h2" id="tl-faq-h">Questions</h2>
+      <div class="tl-faq__list"><details class="tl-faq__item"><summary>How accurate is this?</summary><p>It is a screening figure. Actual loads vary by a wide margin with glazing, orientation, occupancy, lighting, equipment and fresh air. Treat it as a starting point for plant room space and budget, not for equipment selection.</p></details><details class="tl-faq__item"><summary>What is a TR?</summary><p>A ton of refrigeration is 12,000 BTU/h, or 3.517 kW of heat removal. It is the usual unit for chiller and AC capacity in India.</p></details><details class="tl-faq__item"><summary>Does it include fresh air?</summary><p>The densities are typical all-in figures for the building type and assume normal fresh-air provision. A heat-load calculation treats fresh air explicitly, and for hospitals and high-occupancy halls it can be a large part of the load.</p></details><details class="tl-faq__item"><summary>Why is a server room so much higher?</summary><p>IT equipment turns almost all its electrical input into heat, so the load is set by the equipment kW, not by the building. 600 W/m² is a typical figure for a modest room; high-density rooms are far above it. Use the PUE calculator and the equipment schedule instead.</p></details><details class="tl-faq__item"><summary>Can I use this for a single room?</summary><p>Use it only for a rough size. Small rooms depend heavily on orientation, windows and occupancy, so the area method can be well off.</p></details></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper-2 tl-rel section--tight" aria-labelledby="tl-rel-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h3" id="tl-rel-h">Related tools</h2>
+      <div><ul class="tl-list tl-list--sm"><li><a href="tools-pue.html"><span class="tl-list__name">PUE calculator</span><span class="tl-list__use">Total facility power for a data hall under five cooling approaches.</span></a></li><li><a href="tools-duct-sizing.html"><span class="tl-list__name">Duct size calculator</span><span class="tl-list__use">Round and rectangular duct size from airflow and friction rate.</span></a></li></ul><p class="tl-all"><a class="link-arrow" href="tools.html">All five free tools <span class="btn__arrow" aria-hidden="true"></span></a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink tl-cta section--tight" data-theme="dark" aria-labelledby="tl-cta-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h3" id="tl-cta-h">Take it further</h2>
+      <div>
+        <p class="tl-cta__p">We are building AutoCAD commands for the drawing work that follows these calculations. Tell us what you would use.</p>
+        <div class="cluster"><a class="btn btn--primary" href="contact.html?product=toolkit-interest">Ask about the AutoCAD toolkit <span class="btn__arrow" aria-hidden="true"></span></a><a class="link-arrow" href="tools.html">More free tools <span class="btn__arrow" aria-hidden="true"></span></a></div>
+        <p class="tl-cta__disc">Indicative results for early design; verify with a full design calculation by a qualified engineer. The calculators are free to use. Results are not a substitute for a design by a qualified engineer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="tool-report" id="tool-report" aria-hidden="true"></div>

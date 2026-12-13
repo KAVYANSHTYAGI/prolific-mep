@@ -86,9 +86,9 @@ setTimeout(function(){if(!window.PM)h.classList.remove('js')},7000);})(document)
 
     <nav class="nav" aria-label="Primary">
       <a href="services.html" data-nav="services">Services</a>
+      <a href="software.html" data-nav="software">Software</a>
       <a href="projects.html" data-nav="projects">Projects</a>
       <a href="experience.html" data-nav="experience">Track record</a>
-      <a href="insights.html" data-nav="insights">Insights</a>
       <a href="about.html" data-nav="about">About</a>
     </nav>
 
@@ -106,12 +106,13 @@ setTimeout(function(){if(!window.PM)h.classList.remove('js')},7000);})(document)
   <div class="container m-menu__inner">
     <nav class="m-menu__nav" aria-label="Mobile">
       <a class="m-link" style="--i:0" href="services.html" data-nav="services"><span class="m-link__t">Services</span></a>
-      <a class="m-link" style="--i:1" href="projects.html" data-nav="projects"><span class="m-link__t">Projects</span></a>
-      <a class="m-link" style="--i:2" href="experience.html" data-nav="experience"><span class="m-link__t">Track record</span></a>
-      <a class="m-link" style="--i:3" href="insights.html" data-nav="insights"><span class="m-link__t">Insights</span></a>
-      <a class="m-link" style="--i:4" href="about.html" data-nav="about"><span class="m-link__t">About</span></a>
-      <a class="m-link" style="--i:5" href="software.html" data-nav="software"><span class="m-link__t">Software</span></a>
-      <a class="m-link" style="--i:6" href="contact.html" data-nav="contact"><span class="m-link__t">Contact</span></a>
+      <a class="m-link" style="--i:1" href="software.html" data-nav="software"><span class="m-link__t">Software</span></a>
+      <a class="m-link" style="--i:2" href="tools.html" data-nav="tools"><span class="m-link__t">Free tools</span></a>
+      <a class="m-link" style="--i:3" href="projects.html" data-nav="projects"><span class="m-link__t">Projects</span></a>
+      <a class="m-link" style="--i:4" href="experience.html" data-nav="experience"><span class="m-link__t">Track record</span></a>
+      <a class="m-link" style="--i:5" href="about.html" data-nav="about"><span class="m-link__t">About</span></a>
+      <a class="m-link" style="--i:6" href="insights.html" data-nav="insights"><span class="m-link__t">Insights</span></a>
+      <a class="m-link" style="--i:7" href="contact.html" data-nav="contact"><span class="m-link__t">Contact</span></a>
     </nav>
     <div class="m-menu__foot">
       <a class="btn btn--primary btn--lg btn--block" href="contact.html">Start a project <span class="btn__arrow" aria-hidden="true"></span></a>
@@ -174,6 +175,8 @@ setTimeout(function(){if(!window.PM)h.classList.remove('js')},7000);})(document)
         <h2 class="h2 ct-h" id="ct-form-h" data-split="lines">Send an enquiry</h2>
         <p class="lede ct-lede" data-reveal="up">Give us the essentials and we will take it from there. All fields are required unless marked optional.</p>
 
+        <p class="ct-prodnote" id="ct-prodnote" role="status" hidden>Online checkout opens soon &mdash; send this and we will send the invoice and licence.</p>
+
         <div class="ct-formwrap" data-reveal="up">
           <form id="enquiry-form" class="ct-form" method="post" action="#" novalidate data-endpoint="" data-format="formdata" aria-labelledby="ct-form-h">
 
@@ -211,15 +214,27 @@ setTimeout(function(){if(!window.PM)h.classList.remove('js')},7000);})(document)
                 <label class="ct-label" for="f-type">Project type</label>
                 <div class="ct-select">
                   <select class="ct-input" id="f-type" name="project_type" required aria-describedby="f-type-err">
-                    <option value="">Select a discipline&hellip;</option>
-                    <option>Full MEP (all disciplines)</option>
-                    <option>HVAC</option>
-                    <option>Electrical</option>
-                    <option>Plumbing &amp; PHE</option>
-                    <option>Fire protection</option>
-                    <option>ELV / BMS</option>
-                    <option>Industrial &amp; process piping</option>
-                    <option>Software / LISP toolkit</option>
+                    <option value="">Select a discipline or service&hellip;</option>
+                    <optgroup label="Services">
+                      <option data-id="building-services-design">Building services design</option>
+                      <option data-id="chains-roll-outs">Chains and roll-outs</option>
+                      <option data-id="review-estimating-tender">Review, estimating and tender</option>
+                      <option data-id="existing-buildings">Existing buildings</option>
+                      <option data-id="handover-compliance">Handover and compliance support</option>
+                    </optgroup>
+                    <optgroup label="Discipline">
+                      <option>Full MEP (all disciplines)</option>
+                      <option>HVAC</option>
+                      <option>Electrical</option>
+                      <option>Plumbing &amp; PHE</option>
+                      <option>Fire protection</option>
+                      <option>ELV / BMS</option>
+                      <option>Industrial &amp; process piping</option>
+                    </optgroup>
+                    <optgroup label="Software">
+                      <option data-id="toolkit-interest">Software: Toolkit enquiry</option>
+                      <option data-id="software-order">Software: other enquiry</option>
+                    </optgroup>
                     <option>Other / not sure yet</option>
                   </select>
                 </div>
@@ -392,8 +407,8 @@ setTimeout(function(){if(!window.PM)h.classList.remove('js')},7000);})(document)
           <div class="ct-acc__panel" id="faq-a4" role="region" aria-labelledby="faq-q4"><div class="ct-acc__inner"><p>No. We have delivered across India (Delhi-NCR, Jaipur, Lucknow, Pune, Goa, Chennai) and internationally in Nepal and Nigeria.</p></div></div>
         </div>
         <div class="ct-acc__item">
-          <h3 class="ct-acc__h"><button class="ct-acc__btn" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span class="ct-acc__q">Can I buy just the MEP LISP toolkit?</span><span class="ct-acc__icon" aria-hidden="true"></span></button></h3>
-          <div class="ct-acc__panel" id="faq-a5" role="region" aria-labelledby="faq-q5"><div class="ct-acc__inner"><p>Yes. See the <a class="link-u" href="software.html#pricing">Software page</a> for discipline packs and the full suite, or choose &lsquo;Software / LISP toolkit&rsquo; as the project type above and we will send access details.</p></div></div>
+          <h3 class="ct-acc__h"><button class="ct-acc__btn" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span class="ct-acc__q">Can I buy the MEP LISP toolkit?</span><span class="ct-acc__icon" aria-hidden="true"></span></button></h3>
+          <div class="ct-acc__panel" id="faq-a5" role="region" aria-labelledby="faq-q5"><div class="ct-acc__inner"><p>Not yet. The AutoCAD toolkit is not on sale while we separate our own commands from third-party code. The calculators are free; see the <a class="link-u" href="software.html">Software page</a>, or choose &lsquo;Software: Toolkit enquiry&rsquo; as the project type above and we will reply by email.</p></div></div>
         </div>
       </div>
     </div>
@@ -405,7 +420,7 @@ setTimeout(function(){if(!window.PM)h.classList.remove('js')},7000);})(document)
 <footer class="site-footer surface--ink" data-theme="dark">
   <div class="container">
     <div class="site-footer__top grid">
-      <div class="site-footer__brand col-5">
+      <div class="site-footer__brand col-4">
         <a class="brand" href="index.html" aria-label="Prolific MEP Consultant — home">
           <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#pm-mark"/></svg>
           <span class="brand__wm"><b>Prolific</b><span>MEP Consultant</span></span>
@@ -419,27 +434,42 @@ setTimeout(function(){if(!window.PM)h.classList.remove('js')},7000);})(document)
         </address>
       </div>
 
-      <nav class="col-start-7 col-3" aria-label="Services">
+      <nav class="col-start-5 col-2" aria-label="Services">
         <h2 class="site-footer__h">Services</h2>
         <ul class="site-footer__list">
-          <li><a href="services.html#hvac">HVAC &amp; ventilation</a></li>
-          <li><a href="services.html#electrical">Electrical</a></li>
-          <li><a href="services.html#plumbing">Plumbing &amp; PHE</a></li>
-          <li><a href="services.html#fire">Fire protection</a></li>
-          <li><a href="services.html#elv">ELV &amp; BMS</a></li>
-          <li><a href="services.html#industrial">Industrial MEP</a></li>
+          <li><a href="services.html#design">Building services design</a></li>
+          <li><a href="services.html#chains">Chains and roll-outs</a></li>
+          <li><a href="services.html#review">Review, estimating and tender</a></li>
+          <li><a href="services.html#existing">Existing buildings</a></li>
+          <li><a href="services.html#handover">Handover and compliance</a></li>
         </ul>
       </nav>
 
-      <nav class="col-3" aria-label="Company">
+      <nav class="col-2" aria-label="Software">
+        <h2 class="site-footer__h">Software</h2>
+        <ul class="site-footer__list">
+          <li><a href="software.html">Packs and pricing</a></li>
+          <li><a href="tools.html">Free tools</a></li>
+        </ul>
+      </nav>
+
+      <nav class="col-2" aria-label="Company">
         <h2 class="site-footer__h">Company</h2>
         <ul class="site-footer__list">
           <li><a href="about.html">About</a></li>
-          <li><a href="projects.html">Projects</a></li>
           <li><a href="experience.html">Track record</a></li>
           <li><a href="insights.html">Insights</a></li>
-          <li><a href="software.html">Software</a></li>
           <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <nav class="col-2" aria-label="Legal">
+        <h2 class="site-footer__h">Legal</h2>
+        <ul class="site-footer__list">
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="refunds.html">Refunds</a></li>
+          <li><a href="eula.html">Software licence</a></li>
         </ul>
       </nav>
     </div>

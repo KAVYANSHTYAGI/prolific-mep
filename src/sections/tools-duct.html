@@ -1,0 +1,87 @@
+<!-- ============================ TOOLS · DUCT ============================ -->
+<section class="section section--paper tl-hero" aria-labelledby="tl-h1">
+  <div class="container">
+    <p class="tl-crumb"><a href="tools.html">All free tools</a></p>
+    <h1 class="h1 tl-hero__title" id="tl-h1">Duct size calculator</h1>
+    <p class="lede tl-hero__lede">Enter the airflow and a friction rate. You get the round duct diameter, an equivalent rectangular size at your aspect ratio, and the air velocity with a plain check against usual limits. Metric or imperial.</p>
+  </div>
+</section>
+
+<section class="section section--paper-2 tl-calc" aria-label="Calculator">
+  <div class="container">
+    <div class="tool" data-tool="duct">
+      <div class="tool__bar"><h2 class="tool__h">Enter values</h2><div class="seg" role="group" aria-label="Units"><button type="button" data-units="metric" aria-pressed="true">Metric</button><button type="button" data-units="imperial" aria-pressed="false">Imperial</button></div></div>
+      <div class="tool__grid">
+        <form class="tool__form" novalidate autocomplete="off" aria-label="Duct size calculator inputs"><div class="tf" data-field="q"><label for="duct-q">Airflow <span class="tf__u">m³/h</span></label><input id="duct-q" name="q" type="text" inputmode="decimal" autocomplete="off" value="2400" data-step-m="any" data-step-i="any" aria-describedby="duct-q-e"><p class="tf__err" id="duct-q-e" role="alert"></p></div><div class="tf" data-field="f"><label for="duct-f">Friction rate <span class="tf__u">Pa/m</span></label><input id="duct-f" name="f" type="text" inputmode="decimal" autocomplete="off" value="0.8" data-step-m="any" data-step-i="any" aria-describedby="duct-f-e"><p class="tf__err" id="duct-f-e" role="alert"></p></div><div class="tf" data-field="ar"><label for="duct-ar">Aspect ratio (W:H) <span class="tf__u">W:H</span></label><input id="duct-ar" name="ar" type="text" inputmode="decimal" autocomplete="off" value="1.5" data-step-m="any" data-step-i="any" aria-describedby="duct-ar-e"><p class="tf__err" id="duct-ar-e" role="alert"></p></div></form>
+        <div class="tool__out">
+          <h2 class="tool__h" id="res-duct">Results</h2>
+          <div class="tool__results" role="status" aria-live="polite" aria-labelledby="res-duct"></div>
+          <div class="tool__acts"><button type="button" class="btn btn--ghost btn--sm" data-act="copy">Copy result</button><button type="button" class="btn btn--ghost btn--sm" data-act="print">Print / save as PDF report</button></div>
+          <p class="tool__status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="tool__disc">Indicative results for early design; verify with a full design calculation by a qualified engineer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tl-method" aria-labelledby="tl-method-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h2" id="tl-method-h">How it is calculated</h2>
+      <div class="prose tl-prose"><p>The tool uses the equal-friction method: pick one friction rate for the whole system, size every duct to it, then check velocity. The steps for one duct are:</p>
+<ol class="tl-steps">
+<li>Convert airflow to m³/s: <span class="tl-eq">Q = airflow ÷ 3600</span> (CFM is converted to m³/h first).</li>
+<li>Solve for the round diameter <span class="tl-eq">D</span> that gives your friction rate, using the Darcy-Weisbach equation <span class="tl-eq">Δp/L = f × (1/D) × (ρV²/2)</span> with the Altshul-Tsal friction factor <span class="tl-eq">f′ = 0.11 (ε/D + 68/Re)^0.25</span> (for f′ below 0.018: <span class="tl-eq">f = 0.85 f′ + 0.0028</span>). The tool solves this numerically.</li>
+<li>Round the diameter to the nearest 25 mm (1 in in imperial) and recompute the velocity <span class="tl-eq">V = Q ÷ (πD²/4)</span>.</li>
+<li>Convert to a rectangular duct with the same friction using the Huebscher equivalent diameter <span class="tl-eq">De = 1.30 (ab)^0.625 ÷ (a+b)^0.25</span>, where a:b is your aspect ratio. Sizes round to 50 mm (1 in) with a 100 mm minimum.</li>
+<li>Check velocity: under 3 m/s is flagged oversized, 3 to 7 m/s optimal, 7 to 9 m/s high, above 9 m/s too high.</li>
+</ol>
+<h3>Assumptions</h3>
+<ul><li>Clean galvanised steel, roughness ε = 0.09 mm.</li><li>Air at 1.2 kg/m³ and 20 °C, dynamic viscosity 1.81 × 10⁻⁵ Pa·s.</li><li>Straight duct only. Fittings, dampers and coils are not included; use the <a href="tools-pressure-drop.html">pressure drop calculator</a> for a run with fittings.</li><li>Velocity limits are common comfort guidance for main ducts. Your project acoustic criteria and specification take priority.</li></ul>
+<p>Method references: ASHRAE Handbook, Fundamentals (duct design); SMACNA HVAC duct construction standards for pressure classes and construction.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper-2 tl-example" aria-labelledby="tl-ex-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h2" id="tl-ex-h">Worked example</h2>
+      <div class="prose tl-prose"><p>An office branch carries <b>2,400 m³/h</b>. The design friction rate is <b>0.8 Pa/m</b> and the duct should be about 1.5 times wider than high.</p>
+<ol class="tl-steps"><li>Q = 2,400 ÷ 3,600 = 0.667 m³/s.</li><li>Solving the friction equation for 0.8 Pa/m gives an exact diameter of 396 mm, which rounds to <b>Ø400 mm</b>.</li><li>The velocity in the rounded duct is <b>5.3 m/s</b>, which falls in the optimal band.</li><li>At a 1.5 aspect ratio the equivalent rectangular duct is <b>450 × 300 mm</b>.</li></ol><p>Enter the same values above to reproduce these figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tl-faq" aria-labelledby="tl-faq-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h2" id="tl-faq-h">Questions</h2>
+      <div class="tl-faq__list"><details class="tl-faq__item"><summary>What friction rate should I use?</summary><p>For comfort systems in offices and retail, 0.8 to 1.0 Pa/m (about 0.1 in.wg per 100 ft) is a common starting point for main ducts. Lower it where noise matters, such as studios and auditoria. Your specification may set its own value.</p></details><details class="tl-faq__item"><summary>Why does the rectangular size look different from the round one?</summary><p>The rectangular duct is the size that has the same friction as the round duct at the same airflow, not the same area. A rectangular duct needs more cross-section than the round one for the same loss.</p></details><details class="tl-faq__item"><summary>Does the result include bends, dampers and grilles?</summary><p>No. This tool sizes straight duct at a chosen friction rate. Fittings and terminals add pressure loss that you add separately, for example with the pressure drop calculator.</p></details><details class="tl-faq__item"><summary>What aspect ratio should I choose?</summary><p>Keep it at 1 to 2 where space allows. Ratios above 4 increase friction, noise and sheet-metal cost. The tool accepts 1 to 6.</p></details><details class="tl-faq__item"><summary>Can I use this for flexible or fibreglass duct?</summary><p>Not directly. The roughness assumption is for galvanised steel. Flexible and fibreglass ducts have higher friction, so the true loss will be higher for the same size.</p></details></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper-2 tl-rel section--tight" aria-labelledby="tl-rel-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h3" id="tl-rel-h">Related tools</h2>
+      <div><ul class="tl-list tl-list--sm"><li><a href="tools-pressure-drop.html"><span class="tl-list__name">Pressure drop calculator</span><span class="tl-list__use">Straight-run and fitting loss for a round duct, to size the fan.</span></a></li><li><a href="tools-cooling-load.html"><span class="tl-list__name">Cooling load calculator</span><span class="tl-list__use">First-pass kW and TR from floor area and building type.</span></a></li></ul><p class="tl-all"><a class="link-arrow" href="tools.html">All five free tools <span class="btn__arrow" aria-hidden="true"></span></a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink tl-cta section--tight" data-theme="dark" aria-labelledby="tl-cta-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h3" id="tl-cta-h">Take it further</h2>
+      <div>
+        <p class="tl-cta__p">We are building AutoCAD commands for the drawing work that follows these calculations. Tell us what you would use.</p>
+        <div class="cluster"><a class="btn btn--primary" href="contact.html?product=toolkit-interest">Ask about the AutoCAD toolkit <span class="btn__arrow" aria-hidden="true"></span></a><a class="link-arrow" href="tools.html">More free tools <span class="btn__arrow" aria-hidden="true"></span></a></div>
+        <p class="tl-cta__disc">Indicative results for early design; verify with a full design calculation by a qualified engineer. The calculators are free to use. Results are not a substitute for a design by a qualified engineer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="tool-report" id="tool-report" aria-hidden="true"></div>

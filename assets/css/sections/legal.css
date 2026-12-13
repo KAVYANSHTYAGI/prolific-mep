@@ -1,0 +1,28 @@
+/* LEGAL pages: calm single-column prose, hairline TOC, print stylesheet */
+.lg{padding-top:calc(var(--header-h) + clamp(48px,7vw,96px));padding-bottom:clamp(64px,8vw,112px)}
+.lg__head{max-width:var(--prose);padding-bottom:var(--s5);border-bottom:1px solid var(--ln)}
+.lg__note{margin-top:var(--s3);color:var(--fg-2);font-size:1.0625rem;line-height:1.55}
+.lg__date{margin-top:var(--s2);color:var(--fg-3);font-size:var(--fs-label);font-weight:500}
+.lg-toc{max-width:var(--prose);margin-top:var(--s5);padding-bottom:var(--s5);border-bottom:1px solid var(--ln)}
+.lg-toc h2{font-family:var(--sans);font-size:var(--fs-label);font-weight:500;color:var(--fg-3);margin:0 0 var(--s2);letter-spacing:0}
+.lg-toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:var(--s6)}
+.lg-toc li{break-inside:avoid}
+.lg-toc a{display:inline-flex;align-items:center;min-height:36px;font-size:.9375rem;color:var(--fg-2);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.2em}
+.lg-toc a:hover,.lg-toc a:focus-visible{color:var(--fg);text-decoration-color:currentColor}
+.lg__prose{margin-top:var(--s5)}
+.lg__prose h2{scroll-margin-top:calc(var(--header-h) + 24px);font-size:clamp(1.25rem,1.9vw,1.5rem);margin-top:1.8em}
+.lg__prose h2:first-child{margin-top:0}
+.lg__prose table{width:100%;border-collapse:collapse;font-size:.9375rem}
+.lg__prose th,.lg__prose td{text-align:left;vertical-align:top;padding:.6em .8em .6em 0;border-bottom:1px solid var(--ln)}
+.lg__prose th{color:var(--fg);font-weight:500}
+.lg__q{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--ln)}
+@media (max-width:640px){.lg-toc ol{columns:1}.lg__prose table{display:block;overflow-x:auto}}
+@media print{
+  .site-header,.m-menu,.bottom-bar,.site-footer,.float-actions,.skip-link,.lg-toc{display:none !important}
+  body,.lg{background:#fff !important;color:#000 !important}
+  .lg{padding:0}
+  .lg__prose,.lg__prose *,.lg__note,.lg__date{color:#000 !important}
+  .lg__prose a{text-decoration:underline}
+  .lg__prose a[href^="mailto:"]::after,.lg__prose a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em}
+  .lg__prose h2{break-after:avoid}.lg__prose p,.lg__prose li{orphans:3;widows:3}
+}

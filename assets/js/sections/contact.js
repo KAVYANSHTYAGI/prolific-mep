@@ -449,7 +449,35 @@
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') off(); });
   }
 
-  function boot() { initForm(); initAccordion(); initMap(); }
+  function prefill() {
+    var sel = $('#f-type'), msg = $('#f-message'), note = $('#ct-prodnote');
+    if (!sel) return;
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    function pick(id) {
+      var opts = $$('option[data-id]', sel), i;
+      for (i = 0; i < opts.length; i++) {
+        if (opts[i].getAttribute('data-id') === id) { sel.value = opts[i].value || opts[i].textContent; return opts[i]; }
+      }
+      return null;
+    }
+    var product = (q.get('product') || '').toLowerCase();
+    var service = (q.get('service') || '').toLowerCase();
+    var opt = null;
+    if (product) {
+      opt = pick(product);
+      if (opt && note && product !== 'toolkit-interest' && product !== 'software-order') note.hidden = false;
+    } else if (service) {
+      opt = pick(service);
+    }
+    if (opt && msg && !msg.value) {
+      if (product === 'toolkit-interest') msg.value = 'I would like to ask about the Prolific AutoCAD toolkit.\n';
+      else if (product === 'software-order') msg.value = '';
+      else if (product) msg.value = 'I would like to order: ' + opt.textContent.replace(/^Software: /, '') + '.\nNumber of users: ';
+    }
+  }
+
+  function boot() { prefill(); initForm(); initAccordion(); initMap(); }
   if (window.PM && window.PM.onReady) window.PM.onReady(boot);
   else if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot);
   else boot();

@@ -1,0 +1,87 @@
+<!-- ============================ TOOLS · PDROP ============================ -->
+<section class="section section--paper tl-hero" aria-labelledby="tl-h1">
+  <div class="container">
+    <p class="tl-crumb"><a href="tools.html">All free tools</a></p>
+    <h1 class="h1 tl-hero__title" id="tl-h1">Duct pressure drop calculator</h1>
+    <p class="lede tl-hero__lede">Enter airflow, round duct diameter, run length and the number of bends and fittings. You get the friction rate, the velocity and the total pressure loss the fan has to overcome along that run.</p>
+  </div>
+</section>
+
+<section class="section section--paper-2 tl-calc" aria-label="Calculator">
+  <div class="container">
+    <div class="tool" data-tool="pdrop">
+      <div class="tool__bar"><h2 class="tool__h">Enter values</h2><div class="seg" role="group" aria-label="Units"><button type="button" data-units="metric" aria-pressed="true">Metric</button><button type="button" data-units="imperial" aria-pressed="false">Imperial</button></div></div>
+      <div class="tool__grid">
+        <form class="tool__form" novalidate autocomplete="off" aria-label="Duct pressure drop calculator inputs"><div class="tf" data-field="q"><label for="pdrop-q">Airflow <span class="tf__u">m³/h</span></label><input id="pdrop-q" name="q" type="text" inputmode="decimal" autocomplete="off" value="2400" data-step-m="any" data-step-i="any" aria-describedby="pdrop-q-e"><p class="tf__err" id="pdrop-q-e" role="alert"></p></div><div class="tf" data-field="dia"><label for="pdrop-dia">Round duct diameter <span class="tf__u">mm</span></label><input id="pdrop-dia" name="dia" type="text" inputmode="decimal" autocomplete="off" value="450" data-step-m="any" data-step-i="any" aria-describedby="pdrop-dia-e"><p class="tf__err" id="pdrop-dia-e" role="alert"></p></div><div class="tf" data-field="len"><label for="pdrop-len">Run length <span class="tf__u">m</span></label><input id="pdrop-len" name="len" type="text" inputmode="decimal" autocomplete="off" value="30" data-step-m="any" data-step-i="any" aria-describedby="pdrop-len-e"><p class="tf__err" id="pdrop-len-e" role="alert"></p></div><div class="tf" data-field="fit"><label for="pdrop-fit">Bends and fittings <span class="tf__u">no.</span></label><input id="pdrop-fit" name="fit" type="text" inputmode="decimal" autocomplete="off" value="4" data-step-m="1" data-step-i="1" aria-describedby="pdrop-fit-e"><p class="tf__err" id="pdrop-fit-e" role="alert"></p></div></form>
+        <div class="tool__out">
+          <h2 class="tool__h" id="res-pdrop">Results</h2>
+          <div class="tool__results" role="status" aria-live="polite" aria-labelledby="res-pdrop"></div>
+          <div class="tool__acts"><button type="button" class="btn btn--ghost btn--sm" data-act="copy">Copy result</button><button type="button" class="btn btn--ghost btn--sm" data-act="print">Print / save as PDF report</button></div>
+          <p class="tool__status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="tool__disc">Indicative results for early design; verify with a full design calculation by a qualified engineer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tl-method" aria-labelledby="tl-method-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h2" id="tl-method-h">How it is calculated</h2>
+      <div class="prose tl-prose"><p>The tool finds the pressure a fan must overcome along one round duct run:</p>
+<ol class="tl-steps">
+<li>Airflow to m³/s: <span class="tl-eq">Q = airflow ÷ 3600</span>. Velocity: <span class="tl-eq">V = Q ÷ (πD²/4)</span>.</li>
+<li>Friction rate in Pa/m from the Darcy-Weisbach equation <span class="tl-eq">Δp/L = f × (1/D) × (ρV²/2)</span>, with the Altshul-Tsal friction factor <span class="tl-eq">f′ = 0.11 (ε/D + 68/Re)^0.25</span> (for f′ below 0.018: <span class="tl-eq">f = 0.85 f′ + 0.0028</span>).</li>
+<li>Straight loss: <span class="tl-eq">Δp<sub>straight</sub> = (Δp/L) × length</span>.</li>
+<li>Fitting loss: <span class="tl-eq">Δp<sub>fit</sub> = n × K × ρV²/2</span>, with an average K = 0.25 per bend or fitting.</li>
+<li>Total: <span class="tl-eq">Δp = Δp<sub>straight</sub> + Δp<sub>fit</sub></span>. Imperial results use 249.09 Pa per in.wg.</li>
+</ol>
+<h3>Assumptions</h3>
+<ul><li>Round galvanised steel duct, ε = 0.09 mm; air at 1.2 kg/m³, 20 °C.</li><li>One average loss coefficient K = 0.25 for every fitting. Real fittings range from about 0.05 (smooth long-radius bend) to 1.5 or more (abrupt transition or damper), so use real coefficients for the design.</li><li>Dampers, coils, filters, grilles and the fan inlet and outlet are not included.</li></ul>
+<p>Method references: ASHRAE Handbook, Fundamentals (duct design and fitting loss coefficients); the ASHRAE Duct Fitting Database.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper-2 tl-example" aria-labelledby="tl-ex-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h2" id="tl-ex-h">Worked example</h2>
+      <div class="prose tl-prose"><p>A supply run carries <b>2,400 m³/h</b> in a <b>450 mm</b> round duct, <b>30 m</b> long, with <b>4</b> bends and fittings.</p>
+<ol class="tl-steps"><li>Velocity: 0.667 ÷ (π × 0.45² ÷ 4) = <b>4.2 m/s</b>.</li><li>Friction rate: <b>0.43 Pa/m</b>.</li><li>Straight loss: 0.43 Pa/m × 30 m = <b>13 Pa</b>.</li><li>Fitting loss: 4 × 0.25 × 0.6 × 4.2² (dynamic pressure about 10.5 Pa) adds the rest, giving a total of <b>23 Pa</b>.</li></ol><p>Enter the same values above to reproduce these figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tl-faq" aria-labelledby="tl-faq-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h2" id="tl-faq-h">Questions</h2>
+      <div class="tl-faq__list"><details class="tl-faq__item"><summary>Is this for water pipes?</summary><p>No. It is for air in round ducts. Water pipe friction uses different equations and a different set of inputs.</p></details><details class="tl-faq__item"><summary>How do I use the result to choose a fan?</summary><p>Add the loss of every item on the index run (the path with the highest loss), including the coil, filter, grilles and silencers, then choose a fan that delivers the airflow at that total static pressure with a margin.</p></details><details class="tl-faq__item"><summary>Why use one K value for all fittings?</summary><p>It keeps the tool quick for early design. K = 0.25 is a typical average for smooth elbows and branches. For design, take the coefficient of each fitting from the ASHRAE fitting database or the manufacturer.</p></details><details class="tl-faq__item"><summary>What is a sensible total pressure loss?</summary><p>It depends on the system. Branches in comfort systems are often a few tens of Pa, and a full index run including the air handler is commonly several hundred Pa. Compare with the fan or air handler specification.</p></details><details class="tl-faq__item"><summary>Why do the numbers change when I switch to imperial?</summary><p>They should not. The tool converts your inputs to metric, calculates, and converts back, so the same duct gives the same result in either unit system, apart from rounding.</p></details></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper-2 tl-rel section--tight" aria-labelledby="tl-rel-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h3" id="tl-rel-h">Related tools</h2>
+      <div><ul class="tl-list tl-list--sm"><li><a href="tools-duct-sizing.html"><span class="tl-list__name">Duct size calculator</span><span class="tl-list__use">Round and rectangular duct size from airflow and friction rate.</span></a></li><li><a href="tools-cooling-load.html"><span class="tl-list__name">Cooling load calculator</span><span class="tl-list__use">First-pass kW and TR from floor area and building type.</span></a></li></ul><p class="tl-all"><a class="link-arrow" href="tools.html">All five free tools <span class="btn__arrow" aria-hidden="true"></span></a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink tl-cta section--tight" data-theme="dark" aria-labelledby="tl-cta-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h3" id="tl-cta-h">Take it further</h2>
+      <div>
+        <p class="tl-cta__p">We are building AutoCAD commands for the drawing work that follows these calculations. Tell us what you would use.</p>
+        <div class="cluster"><a class="btn btn--primary" href="contact.html?product=toolkit-interest">Ask about the AutoCAD toolkit <span class="btn__arrow" aria-hidden="true"></span></a><a class="link-arrow" href="tools.html">More free tools <span class="btn__arrow" aria-hidden="true"></span></a></div>
+        <p class="tl-cta__disc">Indicative results for early design; verify with a full design calculation by a qualified engineer. The calculators are free to use. Results are not a substitute for a design by a qualified engineer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="tool-report" id="tool-report" aria-hidden="true"></div>

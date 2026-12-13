@@ -1,0 +1,87 @@
+<!-- ============================ TOOLS · PUE ============================ -->
+<section class="section section--paper tl-hero" aria-labelledby="tl-h1">
+  <div class="container">
+    <p class="tl-crumb"><a href="tools.html">All free tools</a></p>
+    <h1 class="h1 tl-hero__title" id="tl-h1">PUE calculator</h1>
+    <p class="lede tl-hero__lede">Enter the IT load and choose a cooling approach. You get the typical PUE for that approach, the total facility power, the overhead, and the difference against a legacy air-cooled hall.</p>
+  </div>
+</section>
+
+<section class="section section--paper-2 tl-calc" aria-label="Calculator">
+  <div class="container">
+    <div class="tool" data-tool="pue">
+      <div class="tool__bar"><h2 class="tool__h">Enter values</h2></div>
+      <div class="tool__grid">
+        <form class="tool__form" novalidate autocomplete="off" aria-label="PUE calculator inputs"><div class="tf" data-field="it"><label for="pue-it">IT load <span class="tf__u">kW</span></label><input id="pue-it" name="it" type="text" inputmode="decimal" autocomplete="off" value="1000" data-step-m="any" data-step-i="any" aria-describedby="pue-it-e"><p class="tf__err" id="pue-it-e" role="alert"></p></div><div class="tf" data-field="type"><label for="pue-type">Cooling approach</label><select id="pue-type" name="type" aria-describedby="pue-type-e"><option>Legacy air cooling</option><option selected>Hot-aisle containment</option><option>Rear-door heat exchanger</option><option>Direct-to-chip liquid</option><option>Immersion cooling</option></select><p class="tf__err" id="pue-type-e" role="alert"></p></div></form>
+        <div class="tool__out">
+          <h2 class="tool__h" id="res-pue">Results</h2>
+          <div class="tool__results" role="status" aria-live="polite" aria-labelledby="res-pue"></div>
+          <div class="tool__acts"><button type="button" class="btn btn--ghost btn--sm" data-act="copy">Copy result</button><button type="button" class="btn btn--ghost btn--sm" data-act="print">Print / save as PDF report</button></div>
+          <p class="tool__status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="tool__disc">Indicative results for early design; verify with a full design calculation by a qualified engineer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tl-method" aria-labelledby="tl-method-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h2" id="tl-method-h">How it is calculated</h2>
+      <div class="prose tl-prose"><p>Power Usage Effectiveness is the total power drawn by a facility divided by the power used by its IT equipment.</p>
+<ol class="tl-steps">
+<li><span class="tl-eq">PUE = total facility power ÷ IT power</span>.</li>
+<li>The tool takes a typical PUE for the cooling approach you choose (table below).</li>
+<li>Total facility power: <span class="tl-eq">IT load × PUE</span>. Overhead: <span class="tl-eq">total − IT load</span>.</li>
+<li>Comparison: the same IT load at PUE 1.6 (legacy air cooling) is the baseline. The difference is shown as a percentage of that total.</li>
+</ol>
+<div class="tl-table-wrap"><table class="tl-table"><caption>Typical PUE used</caption><thead><tr><th scope="col">Cooling approach</th><th scope="col" class="num">PUE</th></tr></thead><tbody><tr><th scope="row">Legacy air cooling</th><td class="num">1.60</td></tr><tr><th scope="row">Hot-aisle containment</th><td class="num">1.40</td></tr><tr><th scope="row">Rear-door heat exchanger</th><td class="num">1.25</td></tr><tr><th scope="row">Direct-to-chip liquid</th><td class="num">1.10</td></tr><tr><th scope="row">Immersion cooling</th><td class="num">1.05</td></tr></tbody></table></div>
+<h3>Assumptions</h3>
+<ul><li>PUE values are typical for comparison. A real facility's PUE depends on climate, load factor, set points, power-train losses and design.</li><li>The calculator does not model seasonal change or part load.</li></ul>
+<p>Method reference: ISO/IEC 30134-2 defines PUE and how it is measured; The Green Grid published the original metric.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper-2 tl-example" aria-labelledby="tl-ex-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h2" id="tl-ex-h">Worked example</h2>
+      <div class="prose tl-prose"><p>A hall with <b>1,000 kW</b> of IT load using hot-aisle containment.</p>
+<ol class="tl-steps"><li>Typical PUE for containment: <b>1.40</b>.</li><li>Total facility power: 1,000 × 1.40 = <b>1400 kW</b>.</li><li>Overhead: <b>400 kW</b> for cooling, power losses and lighting.</li><li>Against the 1.6 air-cooled baseline of 1,600 kW this is <b>−13% vs air-cooled</b>.</li></ol><p>Enter the same values above to reproduce these figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tl-faq" aria-labelledby="tl-faq-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h2" id="tl-faq-h">Questions</h2>
+      <div class="tl-faq__list"><details class="tl-faq__item"><summary>What is a good PUE?</summary><p>Values near 1.1 to 1.2 are very efficient and need liquid or highly optimised cooling. Many existing air-cooled halls sit between 1.5 and 2.0. A new design in a warm climate is often between 1.3 and 1.5.</p></details><details class="tl-faq__item"><summary>Why are the PUE values fixed per cooling type?</summary><p>The tool is for comparing approaches at early planning. Your own measured or designed PUE can be applied by multiplying your IT load by it.</p></details><details class="tl-faq__item"><summary>Does PUE include the water used for cooling?</summary><p>No. PUE is about electrical power only. Water use is a separate metric (WUE).</p></details><details class="tl-faq__item"><summary>Can I use this for a small server room?</summary><p>Yes, for a rough estimate of total power. Small rooms often have worse PUE than the table because of UPS losses and oversized cooling.</p></details><details class="tl-faq__item"><summary>How do I turn kW into energy cost?</summary><p>Multiply the kW by the operating hours and the tariff. For a hall that runs all year, 8,760 hours multiplied by the facility kW gives annual kWh.</p></details></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper-2 tl-rel section--tight" aria-labelledby="tl-rel-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h3" id="tl-rel-h">Related tools</h2>
+      <div><ul class="tl-list tl-list--sm"><li><a href="tools-cooling-load.html"><span class="tl-list__name">Cooling load calculator</span><span class="tl-list__use">First-pass kW and TR from floor area and building type.</span></a></li><li><a href="tools-cctv-storage.html"><span class="tl-list__name">CCTV storage calculator</span><span class="tl-list__use">Storage, daily volume and bandwidth from cameras, bitrate and retention.</span></a></li></ul><p class="tl-all"><a class="link-arrow" href="tools.html">All five free tools <span class="btn__arrow" aria-hidden="true"></span></a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink tl-cta section--tight" data-theme="dark" aria-labelledby="tl-cta-h">
+  <div class="container">
+    <div class="tl-split">
+      <h2 class="h3" id="tl-cta-h">Take it further</h2>
+      <div>
+        <p class="tl-cta__p">We are building AutoCAD commands for the drawing work that follows these calculations. Tell us what you would use.</p>
+        <div class="cluster"><a class="btn btn--primary" href="contact.html?product=toolkit-interest">Ask about the AutoCAD toolkit <span class="btn__arrow" aria-hidden="true"></span></a><a class="link-arrow" href="tools.html">More free tools <span class="btn__arrow" aria-hidden="true"></span></a></div>
+        <p class="tl-cta__disc">Indicative results for early design; verify with a full design calculation by a qualified engineer. The calculators are free to use. Results are not a substitute for a design by a qualified engineer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="tool-report" id="tool-report" aria-hidden="true"></div>
